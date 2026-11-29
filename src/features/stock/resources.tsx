@@ -61,6 +61,7 @@ export function stockResource(
   { productId, categoryId, groupId, supplierId, brand }: StockFilters = {},
   openHeads: string[] = [],
   headActions?: (rows: Level[]) => ReactNode,
+  unitSymbols: ReadonlyMap<string, string> = new Map(),
 ): Resource<Level> {
   return {
     key: 'stock',
@@ -113,7 +114,7 @@ export function stockResource(
       },
       {
         key: 'onHand',
-        cell: (row) => <span className="font-semibold tabular-nums">{row.onHand}</span>,
+        cell: (row) => <OnHand level={row} symbols={unitSymbols} />,
         sortValue: (row) => row.onHand,
         align: 'right',
       },
@@ -286,4 +287,25 @@ export function stockCountResource(level: Level): Resource<never> {
       note: `Counted ${counted}, system had ${level.onHand}`,
     }),
   };
+}
+
+// What is in stock: the number of packs, and, when the pack has a size, how much that comes to — "11 kg"
+// with "0.44 × 25 kg" under it — so a part of a sack reads as what it holds.
+function OnHand({ level, symbols }: { level: Level; symbols: ReadonlyMap<string, string> }) {
+  const { packQuantity, packUnitId } = level.variant;
+  const symbol = packUnitId ? symbols.get(packUnitId) : undefined;
+  if (!packQuantity || packQuantity === 1 || !symbol || level.onHand <= 0) {
+    return <span className="font-semibold tabular-nums">{level.onHand}</span>;
+  }
+  const total = Math.round(level.onHand * packQuantity * 1000) / 1000;
+  return (
+    <div className="grid justify-items-end gap-0.5">
+      <span className="font-semibold tabular-nums">
+        {total} {symbol}
+      </span>
+      <span className="text-[0.7rem] text-muted-foreground tabular-nums">
+        {level.onHand} × {packQuantity} {symbol}
+      </span>
+    </div>
+  );
 }

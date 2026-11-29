@@ -1183,7 +1183,8 @@
         "aliases": "Other names",
         "purpose": "Used for (purpose)",
         "shortDescription": "Short description",
-        "alternative": "If not found, take instead"
+        "alternative": "If not found, take instead",
+        "howToUse": "How to use"
       },
       "hints": {
         "code": "Capital letters, digits or _, such as PRD001. It cannot change later.",
@@ -4918,6 +4919,8 @@
       "purposeHint": "What it is for, in a few words: \"for daily puja and tika\".",
       "alternative": "If not found, take instead",
       "alternativeHint": "What a shopper can take when this is out: another item or a word like \"red cloth\".",
+      "howToUse": "How to use",
+      "howToUseHint": "Shown on the item page under \"How to use\". One step to a line, such as: Clean the puja place. Offer it as the pandit says.",
       "shortDescription": "Short line",
       "shortDescriptionHint": "One line under the name in lists and cards.",
       "editTitle": "Change this item's details",

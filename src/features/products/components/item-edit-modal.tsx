@@ -34,6 +34,7 @@ const valuesOf = (product: Product, category: string): ItemValues => ({
   aliases: product.aliases.join(', '),
   purpose: product.purpose ?? '',
   alternative: product.alternative ?? '',
+  howToUse: product.howToUse ?? '',
   shortDescription: product.shortDescription ?? '',
   description: product.description ?? '',
   brand: product.brand ?? '',

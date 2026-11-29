@@ -9120,6 +9120,7 @@ export interface components {
       shortDescription: string | null;
       purpose: string | null;
       alternative: string | null;
+      howToUse: string | null;
       material: components['schemas']['MaterialSummary'];
       images: components['schemas']['ProductImageResponse'][];
       /**
@@ -9235,6 +9236,7 @@ export interface components {
       shortDescription: string | null;
       purpose: string | null;
       alternative: string | null;
+      howToUse: string | null;
       material: components['schemas']['MaterialSummary'];
       images: components['schemas']['ProductImageResponse'][];
       /**
@@ -9374,6 +9376,7 @@ export interface components {
       shortDescription: string | null;
       purpose: string | null;
       alternative: string | null;
+      howToUse: string | null;
       material: components['schemas']['MaterialSummary'];
       images: components['schemas']['ProductImageResponse'][];
       /**
@@ -9479,6 +9482,8 @@ export interface components {
       purpose?: string | null;
       /** @example Ghee lamp wicks */
       alternative?: string | null;
+      /** @example Wash the place, then offer it as the pandit says. */
+      howToUse?: string | null;
       /**
        * Format: uuid
        * @description A sellable, active material; cannot be changed later
@@ -9547,6 +9552,8 @@ export interface components {
       purpose?: string | null;
       /** @example Ghee lamp wicks */
       alternative?: string | null;
+      /** @example Wash the place, then offer it as the pandit says. */
+      howToUse?: string | null;
       images?: components['schemas']['ProductImageDto'][];
       /**
        * @description How it is sold: one by one, by weight, by volume, by length, or by size (length x breadth)
@@ -10626,6 +10633,10 @@ export interface components {
       /** @example 50 g */
       label: string;
       isActive: boolean;
+      /** @example 25 */
+      packQuantity: number | null;
+      /** Format: uuid */
+      packUnitId: string | null;
     };
     StockProductResponse: {
       /** Format: uuid */
@@ -16543,6 +16554,8 @@ export interface components {
       purpose?: string | null;
       /** @example Guggul */
       alternative?: string | null;
+      /** @example Offer it after the puja place is clean. */
+      howToUse?: string | null;
       /** @description Generated from nameEn when omitted */
       slug?: string;
       /** @example Loban for puja */

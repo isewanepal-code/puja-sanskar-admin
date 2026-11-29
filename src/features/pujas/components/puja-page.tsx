@@ -6,21 +6,19 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useId, useMemo, useState } from 'react';
 
-import { ActionModal, ResourceForm, ResourceScreen, useResourceText } from '@/components/resource';
+import { ResourceForm, useResourceText } from '@/components/resource';
 import { StepTabs } from '@/components/navigation/step-tabs';
 import { Badge } from '@/components/ui/badge';
-import { Button, buttonVariants, IconButton } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { groupChoices } from '@/features/puja-groups';
-import { request, type Schema } from '@/lib/api';
+import { request } from '@/lib/api';
 import { routes } from '@/lib/routes';
 
 import { PujaKits } from './puja-kits';
-import { requirementsResource, verifyResource } from '../requirements';
 import { pujasResource } from '../resource';
 import type { Puja } from '../types';
 
-type Requirement = Schema<'AdminRequirementResponse'>;
-const STEPS = ['details', 'samagri', 'kits'] as const;
+const STEPS = ['details', 'kits'] as const;
 type Step = (typeof STEPS)[number];
 
 function usePujaResource() {
@@ -39,7 +37,7 @@ function usePujaResource() {
   }, [groups.data, t]);
 }
 
-// Add a puja on a page of its own; once saved, its page opens to fill in the samagri list.
+// Add a puja on a page of its own; once saved, its page opens on its kits.
 export function NewPujaPage() {
   const t = useTranslations('pujaPage');
   const tf = useTranslations('forms');
@@ -79,19 +77,16 @@ export function NewPujaPage() {
   );
 }
 
-// One puja as a page: its details, and its samagri list (what the puja needs) right under it.
+// One puja as a page: its details, and its kits with the extra items.
 export function PujaPage({ id }: { id: string }) {
   const t = useTranslations('pujaPage');
   const tf = useTranslations('forms');
-  const ta = useTranslations('actions');
-  const tr = useResourceText('requirements');
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   const formId = useId();
   const resource = usePujaResource();
   const [saving, setSaving] = useState(false);
-  const [verifying, setVerifying] = useState<Requirement | null>(null);
   const puja = useQuery({
     queryKey: ['pujas', 'page', id],
     queryFn: () => request<Puja>('GET', `/admin/pujas/${id}`),
@@ -149,29 +144,10 @@ export function PujaPage({ id }: { id: string }) {
               </Button>
             </div>
           </>
-        ) : step === 'kits' ? (
-          <PujaKits pujaId={data.id} />
         ) : (
-          <div className="grid gap-4">
-            <p className="text-sm text-muted-foreground">{t('samagriNote')}</p>
-            <ResourceScreen
-              resource={requirementsResource(data.id, tr)}
-              rowActions={(row) => (
-                <IconButton icon="shield" label={ta('verify')} onClick={() => setVerifying(row)} />
-              )}
-            />
-          </div>
+          <PujaKits pujaId={data.id} />
         )}
       </section>
-
-      <ActionModal
-        resource={verifying ? verifyResource(data.id, verifying, tr) : null}
-        title={ta('verifyFor', { name: verifying?.material.nameNe ?? '' })}
-        description={ta('verifyNote')}
-        submitLabel={ta('verify')}
-        doneMessage={ta('verified')}
-        onClose={() => setVerifying(null)}
-      />
     </div>
   );
 }

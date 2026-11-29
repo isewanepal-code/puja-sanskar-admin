@@ -34,6 +34,7 @@ export type ItemValues = {
   aliases: string;
   purpose: string;
   alternative: string;
+  howToUse: string;
   shortDescription: string;
   description: string;
   brand: string;
@@ -52,6 +53,7 @@ export const emptyItem: ItemValues = {
   aliases: '',
   purpose: '',
   alternative: '',
+  howToUse: '',
   shortDescription: '',
   description: '',
   brand: '',
@@ -118,6 +120,7 @@ export function itemBody(values: ItemValues, clearing: boolean) {
     shortDescription: text(values.shortDescription),
     purpose: text(values.purpose),
     alternative: text(values.alternative),
+    howToUse: text(values.howToUse),
     metaTitle: text(values.metaTitle),
     metaDescription: text(values.metaDescription),
     brand: text(values.brand),
@@ -253,6 +256,17 @@ export function ItemForm({
             maxLength={4000}
             rows={3}
             onChange={(e) => onChange({ description: e.target.value })}
+            className="w-full rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus:border-primary"
+          />
+        </Field>
+
+        <Field label={t('howToUse')} htmlFor={id('howto')} hint={t('howToUseHint')}>
+          <textarea
+            id={id('howto')}
+            value={values.howToUse}
+            maxLength={1200}
+            rows={4}
+            onChange={(e) => onChange({ howToUse: e.target.value })}
             className="w-full rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus:border-primary"
           />
         </Field>

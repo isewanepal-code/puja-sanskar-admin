@@ -19,6 +19,7 @@ import { SearchSelect } from '@/components/controls';
 import { Modal } from '@/components/ui/modal';
 import { isApiError, request, type Schema } from '@/lib/api';
 import { formatMoney } from '@/lib/format';
+import { allUnits } from '@/features/products';
 import { choices } from '@/lib/choices';
 import { routes } from '@/lib/routes';
 
@@ -85,6 +86,16 @@ export function StockScreen({ initialShow = 'in' }: { initialShow?: StockShow })
     },
     onError: (error) => toast.error(isApiError(error) ? error.message : tw('failed')),
   });
+  // What the unit of a pack is called (kg, g, pcs), to say how much of it is in stock.
+  const units = useQuery({
+    queryKey: ['options', allUnits.key],
+    queryFn: allUnits.load,
+    staleTime: 10 * 60 * 1000,
+  });
+  const symbols = useMemo(
+    () => new Map((units.data ?? []).map((unit) => [unit.value, unit.detail ?? ''])),
+    [units.data],
+  );
   const resource = useMemo(
     () =>
       stockResource(
@@ -140,8 +151,9 @@ export function StockScreen({ initialShow = 'in' }: { initialShow?: StockShow })
                 </Button>
               </span>
             )),
+        symbols,
       ),
-    [show, productId, categoryId, groupId, supplierId, brand, openHeads],
+    [show, productId, categoryId, groupId, supplierId, brand, openHeads, symbols],
   );
   const name = open ? `${open.level.variant.sku} · ${open.level.variant.label}` : '';
 

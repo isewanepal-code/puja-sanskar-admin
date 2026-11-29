@@ -83,6 +83,7 @@ export const productsResource: Resource<Product> = {
     { name: 'purpose', kind: 'text', max: 200, wide: true },
     { name: 'shortDescription', kind: 'text', max: 200, wide: true },
     { name: 'alternative', kind: 'text', max: 200, wide: true },
+    { name: 'howToUse', kind: 'text', max: 1200, wide: true },
     { name: 'brand', kind: 'select', optionsFrom: choices.brands },
     { name: 'taxClassId', kind: 'select', optionsFrom: choices.taxClasses },
     { name: 'defaultSupplierId', kind: 'select', optionsFrom: choices.suppliers },
