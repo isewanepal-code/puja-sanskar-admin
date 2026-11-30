@@ -58,6 +58,7 @@ export function pkgFromKit(kit: Kit): Pkg {
     discount: kit.discountKind === 'PERCENT' ? kit.discountPercent : kit.discountAmount,
     packed: kit.packed,
     hawanOptional: hawan.length > 0 && hawan.every((row) => row.optional),
+    reminderListId: kit.reminderList?.id ?? '',
     rows: [
       ...items,
       ...blankRows('main', Math.max(3, OPEN_ROWS.main - items.length)),

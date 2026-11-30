@@ -3615,6 +3615,52 @@ export interface paths {
     patch: operations['AdminKitItemController_update'];
     trace?: never;
   };
+  '/api/v1/admin/reminder-lists': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Every reminder list
+     * @description What to remind the shopper of beside a kit, in Basic, Standard and Premium; newest first.
+     */
+    get: operations['AdminReminderListController_list'];
+    put?: never;
+    /** Make a reminder list with its packages */
+    post: operations['AdminReminderListController_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/reminder-lists/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get a reminder list */
+    get: operations['AdminReminderListController_get'];
+    put?: never;
+    post?: never;
+    /**
+     * Delete a reminder list
+     * @description Kits that used it simply show none.
+     */
+    delete: operations['AdminReminderListController_delete'];
+    options?: never;
+    head?: never;
+    /**
+     * Change a reminder list
+     * @description With packages, they replace the old ones whole.
+     */
+    patch: operations['AdminReminderListController_update'];
+    trace?: never;
+  };
   '/api/v1/festivals': {
     parameters: {
       query?: never;
@@ -11264,6 +11310,14 @@ export interface components {
       /** @example सत्यनारायण पूजा */
       nameNe: string;
     };
+    ReminderListRefResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @example REMIND_SATYA */
+      code: string;
+      nameEn: string;
+      nameNe: string;
+    };
     KitImageResponse: {
       /** @example https://cdn.pujasanskar.com/kits/satyanarayan.webp */
       url: string;
@@ -11331,6 +11385,17 @@ export interface components {
       /** @description Other pack sizes the customer may pick instead */
       choices: components['schemas']['KitSkuResponse'][];
     };
+    ReminderResponse: {
+      sku: components['schemas']['KitSkuResponse'];
+      product: components['schemas']['KitProductResponse'];
+      /**
+       * @description How many of the pack are suggested
+       * @example 2
+       */
+      quantity: number;
+      /** @description On sale right now */
+      onSale: boolean;
+    };
     KitResponse: {
       /** Format: uuid */
       id: string;
@@ -11350,6 +11415,8 @@ export interface components {
       aliases: string[];
       description: string | null;
       puja: components['schemas']['KitPujaResponse'] | null;
+      /** @description The list of things to remind the shopper of beside this kit */
+      reminderList: components['schemas']['ReminderListRefResponse'] | null;
       /**
        * @description Which of the puja's packages this is
        * @enum {string|null}
@@ -11397,6 +11464,8 @@ export interface components {
       /** @description Search engine description */
       metaDescription: string | null;
       items: components['schemas']['KitLineResponse'][];
+      /** @description Things to remind the shopper of, from the kit's reminder list: its part for this kit's package */
+      reminders: components['schemas']['ReminderResponse'][];
     };
     KitPackageResponse: {
       /** Format: uuid */
@@ -11430,6 +11499,8 @@ export interface components {
       aliases: string[];
       description: string | null;
       puja: components['schemas']['KitPujaResponse'] | null;
+      /** @description The list of things to remind the shopper of beside this kit */
+      reminderList: components['schemas']['ReminderListRefResponse'] | null;
       /**
        * @description Which of the puja's packages this is
        * @enum {string|null}
@@ -11477,6 +11548,8 @@ export interface components {
       /** @description Search engine description */
       metaDescription: string | null;
       items: components['schemas']['KitLineResponse'][];
+      /** @description Things to remind the shopper of, from the kit's reminder list: its part for this kit's package */
+      reminders: components['schemas']['ReminderResponse'][];
       /** @description The puja's Basic, Standard and Premium kits on sale, this one included; empty when it stands alone */
       packages: components['schemas']['KitPackageResponse'][];
     };
@@ -11572,6 +11645,8 @@ export interface components {
       aliases: string[];
       description: string | null;
       puja: components['schemas']['KitPujaResponse'] | null;
+      /** @description The list of things to remind the shopper of beside this kit */
+      reminderList: components['schemas']['ReminderListRefResponse'] | null;
       /**
        * @description Which of the puja's packages this is
        * @enum {string|null}
@@ -11721,6 +11796,11 @@ export interface components {
        */
       pujaId?: string | null;
       /**
+       * Format: uuid
+       * @description The reminder list shown with this kit (its part for the kit's tier); one list can serve many kits
+       */
+      reminderListId?: string | null;
+      /**
        * @description Which of the puja's packages this is; one kit per package and puja
        * @enum {string|null}
        */
@@ -11780,6 +11860,11 @@ export interface components {
       /** @example Everything for a home Satyanarayan puja */
       description?: string | null;
       /**
+       * Format: uuid
+       * @description The reminder list shown with this kit (its part for the kit's tier); one list can serve many kits
+       */
+      reminderListId?: string | null;
+      /**
        * @description PERCENT takes discountPercent off the items; FLAT takes discountAmount rupees
        * @default PERCENT
        * @enum {string}
@@ -11838,6 +11923,11 @@ export interface components {
       discountAmount?: string | null;
       /** @default false */
       packed: boolean;
+      /**
+       * Format: uuid
+       * @description The reminder list shown with this package (its part for this tier)
+       */
+      reminderListId?: string | null;
       items: components['schemas']['PackageItemDto'][];
     };
     KitPackagesDto: {
@@ -11951,6 +12041,11 @@ export interface components {
        */
       pujaId?: string | null;
       /**
+       * Format: uuid
+       * @description The reminder list shown with this kit (its part for the kit's tier); one list can serve many kits
+       */
+      reminderListId?: string | null;
+      /**
        * @description Which of the puja's packages this is; one kit per package and puja
        * @enum {string|null}
        */
@@ -12027,6 +12122,103 @@ export interface components {
       note?: string | null;
       /** @description New position (0 = first); the others shift */
       sortOrder?: number;
+    };
+    ReminderKitRef: {
+      /** Format: uuid */
+      id: string;
+      code: string;
+      nameNe: string;
+    };
+    ReminderPackItem: {
+      /** Format: uuid */
+      variantId: string;
+      /** @example GHI-100 */
+      sku: string;
+      /** @example 100 ml */
+      label: string;
+      /** Format: uuid */
+      productId: string;
+      nameEn: string;
+      nameNe: string;
+      quantity: number;
+      /**
+       * @description One pack's selling price
+       * @example 120.00
+       */
+      price: string;
+    };
+    ReminderPackage: {
+      /** @enum {string} */
+      tier: 'BASIC' | 'STANDARD' | 'PREMIUM';
+      items: components['schemas']['ReminderPackItem'][];
+    };
+    AdminReminderListResponse: {
+      /** Format: uuid */
+      id: string;
+      code: string;
+      nameEn: string;
+      nameNe: string;
+      description: string | null;
+      kit: components['schemas']['ReminderKitRef'] | null;
+      isActive: boolean;
+      /** @description How many kits use it */
+      kitCount: number;
+      packages: components['schemas']['ReminderPackage'][];
+      /** @description Items over every package */
+      itemCount: number;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: date-time */
+      updatedAt: string;
+    };
+    ReminderItemDto: {
+      /**
+       * Format: uuid
+       * @description The pack (product variant)
+       */
+      variantId: string;
+      /**
+       * @description Up to three decimals; whole numbers for items sold one by one
+       * @example 1
+       */
+      quantity: number;
+    };
+    ReminderPackageDto: {
+      /** @enum {string} */
+      tier: 'BASIC' | 'STANDARD' | 'PREMIUM';
+      items: components['schemas']['ReminderItemDto'][];
+    };
+    CreateReminderListDto: {
+      /** @example REMIND_SATYA */
+      code: string;
+      /** @example Satyanarayan reminders */
+      nameEn: string;
+      /** @example सत्यनारायण सम्झाउने सूची */
+      nameNe: string;
+      /** @example Fruit and flowers for the puja */
+      description?: string | null;
+      /**
+       * Format: uuid
+       * @description The kit it was made for, to find it; any kit can use it
+       */
+      kitId?: string | null;
+      /** @default true */
+      isActive: boolean;
+      /** @description Basic, Standard and Premium, each once */
+      packages: components['schemas']['ReminderPackageDto'][];
+    };
+    UpdateReminderListDto: {
+      /** @example Satyanarayan reminders */
+      nameEn?: string | null;
+      /** @example सत्यनारायण सम्झाउने सूची */
+      nameNe?: string | null;
+      /** @example Fruit and flowers for the puja */
+      description?: string | null;
+      /** Format: uuid */
+      kitId?: string | null;
+      isActive?: boolean;
+      /** @description Replaces every package; leave out to keep them */
+      packages?: components['schemas']['ReminderPackageDto'][];
     };
     OccurrenceResponse: {
       /**
@@ -24988,7 +25180,7 @@ export interface operations {
         isActive?: boolean;
         /** @description Archived items are left out; only lists just them, include both */
         archived?: 'only' | 'include';
-        /** @description Products of samagri filed in this category or below it */
+        /** @description Products of samagri filed in this category or below it; several categories, comma apart, give the products of any of them */
         categoryId?: string;
         materialId?: string;
         /** @description Products in this item group, and in every group inside it, to any depth */
@@ -25141,7 +25333,7 @@ export interface operations {
         isActive?: boolean;
         /** @description Archived items are left out; only lists just them, include both */
         archived?: 'only' | 'include';
-        /** @description Products of samagri filed in this category or below it */
+        /** @description Products of samagri filed in this category or below it; several categories, comma apart, give the products of any of them */
         categoryId?: string;
         materialId?: string;
         /** @description Products in this item group, and in every group inside it, to any depth */
@@ -33787,6 +33979,326 @@ export interface operations {
       };
       /** @description NOT_FOUND */
       404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminReminderListController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['AdminReminderListResponse'][];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminReminderListController_create: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateReminderListDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['AdminReminderListResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description CONFLICT */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminReminderListController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['AdminReminderListResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminReminderListController_delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminReminderListController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateReminderListDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['AdminReminderListResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
         headers: {
           [name: string]: unknown;
         };

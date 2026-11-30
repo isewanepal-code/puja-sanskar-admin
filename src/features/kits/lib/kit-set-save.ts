@@ -55,6 +55,7 @@ const packageBody = (tier: Tier, p: Pkg, s: SetShared) => ({
   images: imagesOf(p, s),
   ...discountBody(p),
   packed: p.packed,
+  reminderListId: p.reminderListId || null,
   items: itemsOf(p),
 });
 
@@ -101,6 +102,7 @@ export async function updateSet(
           ...sharedBody(shared),
           pujaId: shared.pujaId || null,
           images: imagesOf(p, shared),
+          reminderListId: p.reminderListId || null,
           ...discountBody(p),
         },
       });

@@ -44,7 +44,11 @@ export async function packInfo(variantId: string): Promise<PackInfo | null> {
     productId: product.id,
     sellBy: product.sellBy,
     container: measured && Boolean(variant.pack) && !known(variant),
-    containerName: variant.pack?.unit.nameEn ?? variant.pack?.unit.symbol ?? variant.label,
+    containerName:
+      variant.pack?.unit.nameNe ||
+      variant.pack?.unit.nameEn ||
+      variant.pack?.unit.symbol ||
+      variant.label,
     defaultUnitId: bigUnit?.id ?? sized?.pack?.unit.id ?? '',
   };
 }

@@ -237,7 +237,7 @@ export function RepackForm({
   const stockAfter = round(canOpen - openedNumber);
   const opensText =
     fractional && bulk
-      ? `${worked} ${label} (${readable(openedAmount, bulk.kind, sourceSymbol).value} ${readable(openedAmount, bulk.kind, sourceSymbol).symbol})`
+      ? `${worked} × ${label} = ${readable(openedAmount, bulk.kind, sourceSymbol).value} ${readable(openedAmount, bulk.kind, sourceSymbol).symbol}`
       : `${openedNumber} ${label}`;
 
   return (
@@ -285,9 +285,18 @@ export function RepackForm({
         <p className="text-sm text-muted-foreground">
           {t('stockLine', { count: stockNow, label })}
           {costOfOne > 0
-            ? ` · ${t('boughtAt', { cost: formatMoney(String(costOfOne), 'en') })}`
+            ? ` · ${t('boughtAt', { cost: formatMoney(String(costOfOne), 'en'), label })}`
             : ''}
         </p>
+        {bulk && fractional && stockNow > 0 ? (
+          <p className="text-sm font-medium">
+            {t('stockTotal', {
+              count: stockNow,
+              size: `${readable(bulk.amount, bulk.kind, sourceSymbol).value} ${readable(bulk.amount, bulk.kind, sourceSymbol).symbol}`,
+              total: `${readable(bulk.amount * stockNow, bulk.kind, sourceSymbol).value} ${readable(bulk.amount * stockNow, bulk.kind, sourceSymbol).symbol}`,
+            })}
+          </p>
+        ) : null}
 
         {needsSize ? (
           <div className="grid gap-2 rounded-lg border border-primary/30 bg-primary/5 p-3">

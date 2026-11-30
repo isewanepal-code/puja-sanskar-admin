@@ -48,6 +48,10 @@ export const routes = {
   categories: () => '/catalogue',
   materials: () => '/catalogue/samagri',
   products: () => '/items',
+  // The lists of things to remind the shopper of beside a kit.
+  reminderLists: () => '/items/reminders',
+  newReminderList: () => '/items/reminders/new',
+  reminderList: (id: string) => `/items/reminders/${id}`,
   item: (id: string) => `/items/${id}`,
   archive: () => '/archive',
   stock: (show?: 'low' | 'out') => (show ? `/stock?show=${show}` : '/stock'),

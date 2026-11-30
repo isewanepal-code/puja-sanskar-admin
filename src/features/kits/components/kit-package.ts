@@ -23,6 +23,8 @@ export type Pkg = {
   packed: boolean;
   // The hawan samagri is one set: all of it is compulsory, or all of it is optional.
   hawanOptional: boolean;
+  // The reminder list shown with this package (its part for this package); empty for none.
+  reminderListId: string;
   rows: Row[];
 };
 
@@ -41,6 +43,7 @@ export const emptyPkg = (on: boolean): Pkg => ({
   discount: '',
   packed: false,
   hawanOptional: false,
+  reminderListId: '',
   rows: SECTIONS.flatMap((section) => blankRows(section)),
 });
 

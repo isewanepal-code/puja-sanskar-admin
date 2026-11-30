@@ -8,11 +8,13 @@ import { useId, useMemo, useState } from 'react';
 
 import { ResourceForm, useResourceText } from '@/components/resource';
 import { StepTabs } from '@/components/navigation/step-tabs';
+import { ConfirmDialog } from '@/components/overlays';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { groupChoices } from '@/features/puja-groups';
 import { request } from '@/lib/api';
 import { routes } from '@/lib/routes';
+import { useUnsavedGuard } from '@/lib/use-unsaved-guard';
 
 import { PujaKits } from './puja-kits';
 import { pujasResource } from '../resource';
@@ -45,8 +47,11 @@ export function NewPujaPage() {
   const resource = usePujaResource();
   const formId = useId();
   const [saving, setSaving] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const guard = useUnsavedGuard(dirty && !saving);
   return (
     <div className="grid max-w-5xl gap-6">
+      {guard}
       <div>
         <Link href={routes.pujas()} className="text-sm text-muted-foreground hover:text-foreground">
           ← {t('back')}
@@ -59,6 +64,7 @@ export function NewPujaPage() {
           resource={resource}
           formId={formId}
           onPendingChange={setSaving}
+          onDirtyChange={setDirty}
           onDone={(saved) => {
             const id = (saved as { id?: string } | undefined)?.id;
             router.push(id ? `${routes.puja(id)}?step=kits` : routes.pujas());
@@ -87,13 +93,23 @@ export function PujaPage({ id }: { id: string }) {
   const formId = useId();
   const resource = usePujaResource();
   const [saving, setSaving] = useState(false);
+  // Unsaved work on either tab: leaving the page, or the tab, asks first.
+  const [detailsDirty, setDetailsDirty] = useState(false);
+  const [kitsDirty, setKitsDirty] = useState(false);
+  const [switching, setSwitching] = useState<Step | null>(null);
+  const guard = useUnsavedGuard(detailsDirty || kitsDirty);
+  const tg = useTranslations('common');
   const puja = useQuery({
     queryKey: ['pujas', 'page', id],
     queryFn: () => request<Puja>('GET', `/admin/pujas/${id}`),
   });
   const asked = params.get('step') as Step | null;
   const step: Step = asked && STEPS.includes(asked) ? asked : 'details';
-  const go = (next: Step) => router.replace(`${pathname}?step=${next}`, { scroll: false });
+  const open = (next: Step) => router.replace(`${pathname}?step=${next}`, { scroll: false });
+  const go = (next: Step) => {
+    if (next !== step && (step === 'details' ? detailsDirty : kitsDirty)) setSwitching(next);
+    else open(next);
+  };
 
   if (puja.isPending) return <p className="text-sm text-muted-foreground">…</p>;
   if (puja.isError || !puja.data) {
@@ -136,6 +152,7 @@ export function PujaPage({ id }: { id: string }) {
               row={data}
               formId={formId}
               onPendingChange={setSaving}
+              onDirtyChange={setDetailsDirty}
               onDone={() => void puja.refetch()}
             />
             <div className="mt-4 flex justify-end">
@@ -145,9 +162,23 @@ export function PujaPage({ id }: { id: string }) {
             </div>
           </>
         ) : (
-          <PujaKits pujaId={data.id} />
+          <PujaKits pujaId={data.id} onDirtyChange={setKitsDirty} />
         )}
       </section>
+      {guard}
+      <ConfirmDialog
+        open={switching !== null}
+        onOpenChange={(next) => (next ? undefined : setSwitching(null))}
+        title={tg('leaveTitle')}
+        description={tg('leaveBody')}
+        confirmLabel={tg('leave')}
+        keepLabel={tg('stay')}
+        danger={false}
+        onConfirm={() => {
+          if (switching) open(switching);
+          setSwitching(null);
+        }}
+      />
     </div>
   );
 }

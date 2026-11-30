@@ -50,6 +50,7 @@ describe('can', () => {
       'addItem',
       'sellPrice',
       'items',
+      'reminderLists',
       'archive',
       'newPuja',
       'pujaList',

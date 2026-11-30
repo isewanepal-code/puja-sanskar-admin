@@ -190,6 +190,8 @@ type ResourceFormProps<T> = {
   onPendingChange?: (pending: boolean) => void;
   // Told what the fields hold as they are typed (a form that shows matching records beside them).
   onValues?: (values: Record<string, unknown>) => void;
+  // Told whenever the form gains or loses unsaved changes, for a page that asks before it is left.
+  onDirtyChange?: (dirty: boolean) => void;
 };
 
 // The create and edit form of any resource, laid out from its fields.
@@ -203,6 +205,7 @@ export function ResourceForm<T>({
   onDone,
   onPendingChange,
   onValues,
+  onDirtyChange,
 }: ResourceFormProps<T>) {
   const t = useResourceText(resource.key);
   const tf = useTranslations('forms');
@@ -261,6 +264,11 @@ export function ResourceForm<T>({
 
   // A modal around this form keeps what was typed until Cancel, a confirmed discard, or a save.
   useModalDirty(form.formState.isDirty);
+  const isDirty = form.formState.isDirty;
+  useEffect(() => {
+    onDirtyChange?.(isDirty);
+    return () => onDirtyChange?.(false);
+  }, [isDirty, onDirtyChange]);
 
   // A new record's unsent work is kept as a draft in this browser: closing the modal, or the page, by
   // mistake loses nothing. A password is never kept, and an edit has no draft (the saved record is

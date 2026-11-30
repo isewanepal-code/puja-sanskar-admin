@@ -3,7 +3,7 @@
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { SearchSelect } from '@/components/controls';
 import { Icon } from '@/components/icons';
@@ -59,7 +59,14 @@ const blank = (count: number): Draft[] =>
 // The kits of one puja (picked from the kits made apart), and below them the samagri of the puja
 // that no kit already holds: the extra items. They can be bought without any kit, and more can be
 // added here, several rows at once.
-export function PujaKits({ pujaId }: { pujaId: string }) {
+export function PujaKits({
+  pujaId,
+  onDirtyChange,
+}: {
+  pujaId: string;
+  // Told when kits are picked or items typed that are not saved yet.
+  onDirtyChange?: (dirty: boolean) => void;
+}) {
   const t = useTranslations('pujaKits');
   const tf = useTranslations('forms');
   const toast = useToast();
@@ -175,6 +182,11 @@ export function PujaKits({ pujaId }: { pujaId: string }) {
   const change = (index: number, patch: Partial<Draft>) =>
     setDrafts((all) => all.map((d, i) => (i === index ? { ...d, ...patch } : d)));
   const filled = drafts.filter((d) => d.productId).length;
+  const unsaved = kitsChanged || filled > 0;
+  useEffect(() => {
+    onDirtyChange?.(unsaved);
+    return () => onDirtyChange?.(false);
+  }, [unsaved, onDirtyChange]);
 
   return (
     <div className="grid gap-6">

@@ -38,6 +38,7 @@ import { createSet, updateSet } from '../lib/kit-set-save';
 import { kitSetKey, packagesFromSet, pkgFromKit, type Kit } from '../lib/kit-set';
 import { KitRowsTable } from './kit-rows-table';
 import { KitOffersPanel } from './kit-offers-panel';
+import { KitReminders } from './kit-reminders';
 import { PriceLine } from './kit-price-line';
 
 // A kit in one page: its name once, then the Basic, Standard and Premium packages, each with its own
@@ -68,6 +69,24 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
       : { BASIC: emptyPkg(true), STANDARD: emptyPkg(false), PREMIUM: emptyPkg(false) },
   );
   const pkg = packages[tier];
+  // What the reminder list picked for this package adds up to, if the shopper takes all of it: priced
+  // apart like the optional hawan, with no discount.
+  const reminderList = useQuery({
+    queryKey: ['reminderLists', pkg.reminderListId],
+    enabled: pkg.reminderListId !== '',
+    queryFn: () =>
+      request<Schema<'AdminReminderListResponse'>>(
+        'GET',
+        `/admin/reminder-lists/${pkg.reminderListId}`,
+      ),
+  });
+  const remindersSum =
+    pkg.reminderListId === ''
+      ? 0
+      : (reminderList.data?.packages.find((p) => p.tier === tier)?.items ?? []).reduce(
+          (sum, item) => sum + Number(item.price) * item.quantity,
+          0,
+        );
   // Hawan samagri is chosen from its own category (4.4); without that category, from every pack.
   const categories = useQuery({
     queryKey: ['categories', 'hawan'],
@@ -277,16 +296,19 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
     onError: (error) => toast.error(isApiError(error) ? error.message : tf('failed')),
   });
 
-  const guard = useUnsavedGuard(
-    !save.isSuccess &&
-      !existing &&
-      (pujaId !== '' ||
-        nameNe.trim() !== '' ||
-        nameEn.trim() !== '' ||
-        aliases !== '' ||
-        nameRomanized !== '' ||
-        description.trim() !== ''),
-  );
+  // Anything changed since the page opened: the names, the puja, the photos, or any package's rows.
+  const snapshot = JSON.stringify({
+    pujaId,
+    nameNe,
+    nameEn,
+    nameRomanized,
+    aliases,
+    description,
+    images,
+    packages,
+  });
+  const [opened] = useState(snapshot);
+  const guard = useUnsavedGuard(!save.isSuccess && snapshot !== opened);
 
   return (
     <div className="grid max-w-5xl gap-6">
@@ -476,6 +498,12 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
                 />
               ))}
 
+              <KitReminders
+                tier={tier}
+                value={pkg.reminderListId}
+                onChange={(reminderListId) => change({ reminderListId })}
+              />
+
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label={t('discount')} htmlFor="pkg-discount" help={t('discountHelp')}>
                   <div className="flex gap-2">
@@ -519,6 +547,9 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
                     note={t('discountScope')}
                   />
                   <PriceLine label={t('afterDiscount')} value={salePrice} strong top />
+                  {remindersSum > 0 ? (
+                    <PriceLine label={t('remindersApart')} value={remindersSum} muted top />
+                  ) : null}
                   {optionalItemsSum + optionalHawanSum > 0 ? (
                     <>
                       <PriceLine
@@ -530,7 +561,7 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
                       <PriceLine label={t('optionalHawanApart')} value={optionalHawanSum} muted />
                       <PriceLine
                         label={t('withAllOptional')}
-                        value={salePrice + optionalItemsSum + optionalHawanSum}
+                        value={salePrice + optionalItemsSum + optionalHawanSum + remindersSum}
                         muted
                       />
                     </>

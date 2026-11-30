@@ -26,8 +26,8 @@ export function ProductsScreen() {
   const [editing, setEditing] = useState<string | null>(null);
   // Only the items in this group, and in the groups inside it.
   const [groupId, setGroupId] = useState('');
-  // Only the items in this category (one of the main five), and in the ones inside it.
-  const [categoryId, setCategoryId] = useState('');
+  // Only the items in these categories (any of the main five), and in the ones inside them.
+  const [categoryIds, setCategoryIds] = useState<string[]>([]);
   const tg = useTranslations('itemGroups');
 
   // A link from the global search (?open=<id>) opens that item's edit form.
@@ -42,7 +42,7 @@ export function ProductsScreen() {
       listQuery: {
         ...productsResource.listQuery,
         ...(groupId && { groupId }),
-        ...(categoryId && { categoryId }),
+        ...(categoryIds.length > 0 && { categoryId: categoryIds.join(',') }),
       },
       // The pen opens the same form as adding an item, filled.
       canEdit: false,
@@ -55,7 +55,7 @@ export function ProductsScreen() {
             : column,
       ),
     }),
-    [groupId, categoryId],
+    [groupId, categoryIds],
   );
 
   return (
@@ -67,12 +67,13 @@ export function ProductsScreen() {
         toolbar={
           <>
             <SearchSelect
+              multiple
               source={categoryChoices}
-              value={categoryId}
-              onChange={(value) => setCategoryId(String(value))}
+              value={categoryIds}
+              onChange={(value) => setCategoryIds(value as string[])}
               placeholder={tg('everyCategory')}
               aria-label={tg('filterCategory')}
-              className="w-52"
+              className="min-w-52"
             />
             <SearchSelect
               source={priceGroups}

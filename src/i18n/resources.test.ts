@@ -49,6 +49,7 @@ import {
   variantsResource,
   type Product,
 } from '@/features/products';
+import { reminderListsResource } from '@/features/reminder-lists';
 import { pujasResource, requirementsResource, verifyResource } from '@/features/pujas';
 import {
   businessProfileResource,
@@ -128,6 +129,7 @@ const RESOURCES: Resource<never>[] = [
   stockResource('all'),
   historyResource(LEVEL, (key) => key),
   kitsResource((key) => key),
+  reminderListsResource((key) => key),
   kitFromPujaResource((key) => key),
   kitSetResource(),
   kitTransferResource({ code: 'K', items: [] } as never),

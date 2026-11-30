@@ -13,3 +13,4 @@ export {
 } from './resources';
 export { ShortStockDialog } from './components/short-stock-dialog';
 export { groupKitSets, kitSetKey } from './lib/kit-set';
+export { codeOf, createWithFreeCode } from './components/kit-package';

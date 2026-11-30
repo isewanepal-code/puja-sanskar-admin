@@ -202,6 +202,16 @@ export const choices = {
     ],
     find: (id) => `/admin/kits/${id}`,
   }),
+  // The lists of things to remind the shopper of beside a kit, to pick one for a package.
+  reminderLists: wholeSource('reminder-lists', async () =>
+    (await request<Schema<'AdminReminderListResponse'>[]>('GET', '/admin/reminder-lists'))
+      .filter((list) => list.isActive)
+      .map((list) => ({
+        value: list.id,
+        label: list.nameNe,
+        detail: [list.nameEn, list.code].join(' · '),
+      })),
+  ),
   categories: pagedSource<CategoryRow>('categories', {
     path: '/admin/categories',
     toChoices: (c) => [{ value: c.id, label: c.nameNe, detail: c.code }],

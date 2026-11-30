@@ -48,6 +48,7 @@ export type NavSection = {
     | 'listPhotos'
     | 'messages'
     | 'reminders'
+    | 'reminderLists'
     | 'expenseCategories'
     | 'pujaList'
     | 'newPuja'
@@ -190,6 +191,12 @@ export const navigation: NavGroup[] = [
         permission: 'catalogue:write',
       },
       { key: 'items', href: routes.products(), icon: 'leaf', permission: 'catalogue:read' },
+      {
+        key: 'reminderLists',
+        href: routes.reminderLists(),
+        icon: 'list',
+        permission: 'catalogue:read',
+      },
     ],
   },
   {

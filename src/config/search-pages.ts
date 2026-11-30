@@ -53,6 +53,7 @@ export const searchPages: SearchPage[] = [
   page('pujaGroups', 'pujaGroups', 'puja tree festival group', 'catalogue:read'),
   page('pujas', 'pujas', 'ritual list', 'catalogue:read'),
   page('ritualTypes', 'ritualTypes', 'type', 'catalogue:read'),
+  page('reminderLists', 'reminderLists', 'remind suggest fruit flower', 'catalogue:read'),
   page('pujaLevels', 'pujaLevels', 'basic standard premium tier', 'catalogue:read'),
   page('mantras', 'mantras', 'audio', 'catalogue:read'),
   page('faqs', 'faqs', 'questions help content', 'catalogue:read'),

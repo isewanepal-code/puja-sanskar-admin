@@ -185,7 +185,8 @@
       "companies": "Companies",
       "losses": "Damaged and lost",
       "newPuja": "+ New puja",
-      "newKit": "+ New kit"
+      "newKit": "+ New kit",
+      "reminderLists": "Reminder lists"
     },
     "changePassword": "Change password",
     "groups": {
@@ -287,7 +288,8 @@
       "companies": "The parent companies behind the brands. Add one once, then pick it on a brand.",
       "losses": "Everything written off: damaged, expired, lost or spilled stock, with its cost.",
       "newPuja": "Add a puja: its name, group and the details shown on the website.",
-      "newKit": "Make a kit for a puja: choose its items, prices and discount."
+      "newKit": "Make a kit for a puja: choose its items, prices and discount.",
+      "reminderLists": "Lists of things to remind the shopper of beside a kit (fruit, flowers…), each with a Basic, Standard and Premium package. A kit picks one."
     },
     "sectionHint": {
       "dashboard": "Today's summary",
@@ -320,7 +322,8 @@
       "supplierPayments": "Paid out",
       "losses": "Damaged and lost",
       "newPuja": "Add a puja",
-      "newKit": "Make a puja kit"
+      "newKit": "Make a puja kit",
+      "reminderLists": "Fruit, flowers…"
     },
     "language": "Language",
     "expandAll": "Expand all",
@@ -2889,6 +2892,25 @@
       "sections": {},
       "about": "The parent companies that make the brands. Add a company once, then pick it on each of its brands. A company with brands cannot be deleted. Many at once: Excel (the same workbook as Brands).",
       "aboutForm": "Enter the company. You will pick it on its brands."
+    },
+    "reminderLists": {
+      "title": "Reminder lists",
+      "add": "Make a new list",
+      "empty": "No reminder lists yet.",
+      "none": "—",
+      "fields": {
+        "nameNe": "List",
+        "kit": "Related kit",
+        "packages": "Packages",
+        "kitCount": "Kits using it",
+        "isActive": "On"
+      },
+      "tiers": {
+        "BASIC": "Basic",
+        "STANDARD": "Standard",
+        "PREMIUM": "Premium"
+      },
+      "about": "Lists of things to remind the shopper of beside a kit."
     }
   },
   "catalogue": {
@@ -4473,7 +4495,7 @@
     "noSizes": "No size of this item is on sale yet. The sizes you sell (200 g, 500 g …) and their prices are set first, in Set quantity and price. Then come back here to fill them.",
     "setSizes": "Set the sizes and prices",
     "noSizesShort": "sizes on sale",
-    "boughtAt": "bought at about {cost} each",
+    "boughtAt": "bought at {cost} per {label}",
     "madeExample": "Example: you made 1 packet of {size} → write 1 beside {size}.",
     "colSize": "Size",
     "colSells": "Sells at",
@@ -4507,6 +4529,7 @@
     "editBanner": "Editing the packets made on {date}. Saving puts those back and makes these instead.",
     "sumOpen": "Opens {opens} · in stock {from} → {to}",
     "sumLeft": "{left} {unit} is not in any packet",
+    "stockTotal": "{count} × {size} = {total} left.",
     "stockLine": "In stock now: {count} × {label}",
     "sumMake": "You make",
     "sumUse": "Taken from stock",
@@ -4664,7 +4687,15 @@
     "copyReplace": "Replace",
     "editTitle": "Edit {name}",
     "editNote": "Change the name, photos, items or discount of each package. Add a package by ticking it; untick one to remove it when you save.",
-    "removesOnSave": "Saving removes the {tier} package. Tick it again to keep it."
+    "removesOnSave": "Saving removes the {tier} package. Tick it again to keep it.",
+    "remindersTitle": "Reminder list for the customer",
+    "remindersNote": "Things to remind the shopper of while they look at this kit (fruit, flowers…). Pick a list made before; the part for this package is shown, after the hawan list.",
+    "remindersPick": "Reminder list",
+    "remindersNone": "No reminder list",
+    "remindersShows": "The {tier} package shows {count, plural, one {# item} other {# items}}:",
+    "remindersNoPackage": "This list has no {tier} package, so nothing is shown for this kit.",
+    "remindersNew": "Make a new reminder list",
+    "remindersApart": "Reminder list items (priced apart, no discount)"
   },
   "kitEdit": {
     "back": "All kits",
@@ -5346,5 +5377,37 @@
     "removeTitle": "Remove this item from the puja?",
     "removeNote": "It leaves the puja's samagri list. The item itself is not deleted.",
     "remove": "Remove"
+  },
+  "reminderLists": {
+    "title": "Reminder lists",
+    "intro": "Things to remind the shopper of while they look at a kit: fruit, flowers, whatever the puja wants that the kit does not hold. Make a list once, with a Basic, Standard and Premium package, and use it on many kits.",
+    "newList": "Make a new list",
+    "newTitle": "New reminder list",
+    "back": "Reminder lists",
+    "notFound": "This reminder list was not found.",
+    "saved": "Reminder list saved.",
+    "note": "Name it, say which kit it was made for (only to find it again), and fill a package for each of Basic, Standard and Premium. A kit then picks this list and shows the package for its own tier.",
+    "nameNe": "Name in Nepali",
+    "nameEn": "Name in English",
+    "kit": "Related kit",
+    "kitHint": "The kit this list was made for, to find it again. Any kit can still use the list.",
+    "kitNone": "No kit chosen",
+    "description": "A few words about it",
+    "descriptionHint": "Only for staff: what this list is for.",
+    "packagesTitle": "Packages",
+    "packagesNote": "Each package has its own items. A Basic kit shows the Basic package, a Standard kit the Standard one, and so on.",
+    "tier": {
+      "BASIC": "Basic",
+      "STANDARD": "Standard",
+      "PREMIUM": "Premium"
+    },
+    "offer": "Make the {tier} package",
+    "copyFrom": "Take the items of {tier}",
+    "item": "Item",
+    "quantity": "Qty",
+    "removeRow": "Remove this row",
+    "addRows": "+ {count, plural, one {# item} other {# items}}",
+    "needItem": "at least one item in a package",
+    "missing": "Still needed: {list}"
   }
 }
