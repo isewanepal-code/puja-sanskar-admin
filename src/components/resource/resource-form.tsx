@@ -192,6 +192,8 @@ type ResourceFormProps<T> = {
   onValues?: (values: Record<string, unknown>) => void;
   // Told whenever the form gains or loses unsaved changes, for a page that asks before it is left.
   onDirtyChange?: (dirty: boolean) => void;
+  // The draft of a new record's work, for a page that offers "save draft and leave"; null while there is none.
+  onDraft?: (draft: { saveNow: () => void; clear: () => void } | null) => void;
 };
 
 // The create and edit form of any resource, laid out from its fields.
@@ -206,6 +208,7 @@ export function ResourceForm<T>({
   onPendingChange,
   onValues,
   onDirtyChange,
+  onDraft,
 }: ResourceFormProps<T>) {
   const t = useResourceText(resource.key);
   const tf = useTranslations('forms');
@@ -287,6 +290,12 @@ export function ResourceForm<T>({
     draftValue,
     form.formState.isDirty,
   );
+  const { saveNow: saveDraftNow, clear: clearDraft } = draft;
+  const draftOn = mode === 'create' && !resource.singleton;
+  useEffect(() => {
+    onDraft?.(draftOn ? { saveNow: saveDraftNow, clear: clearDraft } : null);
+    return () => onDraft?.(null);
+  }, [draftOn, saveDraftNow, clearDraft, onDraft]);
   useModalDraft(
     mode === 'create' && form.formState.isDirty
       ? { save: draft.saveNow, discard: draft.clear }

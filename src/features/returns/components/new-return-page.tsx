@@ -14,7 +14,7 @@ import { isApiError, request, type Schema } from '@/lib/api';
 import { pagedSource } from '@/lib/choices';
 import { formatMoney } from '@/lib/format';
 import { routes } from '@/lib/routes';
-import { useUnsavedGuard } from '@/lib/use-unsaved-guard';
+import { usePageDraft } from '@/lib/use-page-draft';
 import { cn } from '@/lib/utils';
 
 import { REASONS, type Reason } from '../resources';
@@ -149,7 +149,23 @@ export function NewReturnPage() {
     },
     onError: (error) => toast.error(isApiError(error) ? error.message : tf('failed')),
   });
-  const guard = useUnsavedGuard(dirty && !save.isPending && !save.isSuccess);
+  // A return half made is kept as a draft in this browser, and asked about when the page is left.
+  const page = usePageDraft({
+    key: 'new-return',
+    value: { orderId, lines, reason, note, payBack, method, amount, reference },
+    dirty: dirty && !save.isPending,
+    saved: save.isSuccess,
+    onRestore: (kept) => {
+      setOrderId(kept.orderId);
+      setLines(kept.lines);
+      setReason(kept.reason);
+      setNote(kept.note);
+      setPayBack(kept.payBack);
+      setMethod(kept.method);
+      setAmount(kept.amount);
+      setReference(kept.reference);
+    },
+  });
 
   const set = (row: Returnable['lines'][number], patch: Partial<Line>) =>
     setLines((all) => ({
@@ -167,7 +183,8 @@ export function NewReturnPage() {
 
   return (
     <div className="grid max-w-5xl gap-6">
-      {guard}
+      {page.guard}
+      {page.banner}
       <p className="text-sm text-muted-foreground">{t('note')}</p>
 
       <section className="grid gap-4 rounded-xl border border-border bg-card p-5 sm:grid-cols-2">
@@ -380,6 +397,7 @@ export function NewReturnPage() {
             >
               {firstProblem ?? t('summary', { credit: formatMoney(credit.toFixed(2), 'en') })}
             </p>
+            {page.button}
             <Button disabled={save.isPending} onClick={submit}>
               {save.isPending ? tf('saving') : t('submit')}
             </Button>

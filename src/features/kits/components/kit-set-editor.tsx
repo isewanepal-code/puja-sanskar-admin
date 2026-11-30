@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { ChipInput, SearchSelect } from '@/components/controls';
-import { Field } from '@/components/forms';
+import { DraftFound, DraftSave, Field } from '@/components/forms';
 import { ConfirmDialog, useToast } from '@/components/overlays';
 import { ImagesInput } from '@/components/resource/image-inputs';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,7 @@ import { formatMoney } from '@/lib/format';
 import { choices, packsIn } from '@/lib/choices';
 import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
+import { useDraft } from '@/lib/use-draft';
 import { useUnsavedGuard } from '@/lib/use-unsaved-guard';
 
 import {
@@ -281,21 +282,6 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
   ].filter((label): label is string => Boolean(label));
   const ready = missing.length === 0;
 
-  const save = useMutation({
-    mutationFn: () => {
-      const shared = { pujaId, nameNe, nameEn, nameRomanized, aliases, description, images };
-      return saved
-        ? updateSet(kitSetKey(saved), existing!, shared, packages)
-        : createWithFreeCode(codeOf(nameEn), (code) => createSet(code, shared, packages));
-    },
-    onSuccess: async () => {
-      toast.success(t('saved'));
-      await queryClient.invalidateQueries({ queryKey: ['kits'] });
-      router.push(routes.kits());
-    },
-    onError: (error) => toast.error(isApiError(error) ? error.message : tf('failed')),
-  });
-
   // Anything changed since the page opened: the names, the puja, the photos, or any package's rows.
   const snapshot = JSON.stringify({
     pujaId,
@@ -308,11 +294,64 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
     packages,
   });
   const [opened] = useState(snapshot);
-  const guard = useUnsavedGuard(!save.isSuccess && snapshot !== opened);
+  const changed = snapshot !== opened;
+  // A new kit's unsent work is kept as a draft in this browser; a saved kit has none (it is the start).
+  const draft = useDraft<{
+    pujaId: string;
+    nameNe: string;
+    nameEn: string;
+    nameRomanized: string;
+    aliases: string;
+    description: string;
+    images: string;
+    tier: Tier;
+    packages: Record<Tier, Pkg>;
+  }>(
+    existing ? null : 'kit-new',
+    { pujaId, nameNe, nameEn, nameRomanized, aliases, description, images, tier, packages },
+    changed,
+  );
+
+  const save = useMutation({
+    mutationFn: () => {
+      const shared = { pujaId, nameNe, nameEn, nameRomanized, aliases, description, images };
+      return saved
+        ? updateSet(kitSetKey(saved), existing!, shared, packages)
+        : createWithFreeCode(codeOf(nameEn), (code) => createSet(code, shared, packages));
+    },
+    onSuccess: async () => {
+      toast.success(t('saved'));
+      draft.clear();
+      await queryClient.invalidateQueries({ queryKey: ['kits'] });
+      router.push(routes.kits());
+    },
+    onError: (error) => toast.error(isApiError(error) ? error.message : tf('failed')),
+  });
+
+  const guard = useUnsavedGuard(!save.isSuccess && changed, {
+    onSaveDraft: existing ? undefined : draft.saveNow,
+    onDiscard: existing ? undefined : draft.clear,
+  });
 
   return (
     <div className="grid max-w-5xl gap-6">
       {guard}
+      <DraftFound
+        draft={draft}
+        holding={changed}
+        onContinue={() => {
+          const kept = draft.found!.value;
+          setPujaId(kept.pujaId);
+          setNameNe(kept.nameNe);
+          setNameEn(kept.nameEn);
+          setNameRomanized(kept.nameRomanized);
+          setAliases(kept.aliases);
+          setDescription(kept.description);
+          setImages(kept.images);
+          setTier(kept.tier);
+          setPackages(kept.packages);
+        }}
+      />
       <ConfirmDialog
         open={removing !== null}
         onOpenChange={(next) => (next ? undefined : setRemoving(null))}
@@ -600,7 +639,8 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
             {tf('stillNeeded', { fields: missing.join(', ') })}
           </p>
         )}
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2">
+          {existing ? null : <DraftSave draft={draft} holding={changed} />}
           <Link
             href={routes.kits()}
             className="inline-flex h-9 items-center rounded-md border border-border bg-card px-3.5 text-sm font-medium hover:bg-muted"

@@ -21,7 +21,7 @@ import { isApiError, request, type Schema } from '@/lib/api';
 import { choices } from '@/lib/choices';
 import { formatMoney } from '@/lib/format';
 import { routes } from '@/lib/routes';
-import { useUnsavedGuard } from '@/lib/use-unsaved-guard';
+import { usePageDraft } from '@/lib/use-page-draft';
 import { cn } from '@/lib/utils';
 
 import { emptyLine, MAX_MONEY, MAX_QUANTITY, num, th, today, vatOf, type Line } from './buy-line';
@@ -217,19 +217,33 @@ export function SimpleBuyPage({ itemId, back }: { itemId?: string; back?: string
     l.vat !== '0' ||
     l.brand !== l.itemBrand ||
     [l.quantity, l.rate, l.holds, l.expiresOn].some((v) => v.trim() !== '');
-  const guard = useUnsavedGuard(
-    !save.isSuccess &&
-      (supplierId !== '' ||
-        billNo.trim() !== '' ||
-        note.trim() !== '' ||
-        discount.trim() !== '' ||
-        lines.length > 1 ||
-        lines.some(lineTouched)),
-  );
+  const holding =
+    supplierId !== '' ||
+    billNo.trim() !== '' ||
+    note.trim() !== '' ||
+    discount.trim() !== '' ||
+    lines.length > 1 ||
+    lines.some(lineTouched);
+  // A bill half made is kept as a draft in this browser, and asked about when the page is left.
+  const page = usePageDraft({
+    key: 'buy-bill',
+    value: { supplierId, billNo, day, note, discount, lines },
+    dirty: holding,
+    saved: save.isSuccess,
+    onRestore: (kept) => {
+      setSupplierId(kept.supplierId);
+      setBillNo(kept.billNo);
+      setDay(kept.day);
+      setNote(kept.note);
+      setDiscount(kept.discount);
+      setLines(kept.lines);
+    },
+  });
 
   return (
     <div className="grid max-w-[1700px] gap-6">
-      {guard}
+      {page.guard}
+      {page.banner}
 
       {/* Many things from many bills at once: the same columns as this page, in Excel. */}
       <div className="flex flex-wrap items-center justify-end gap-2 text-sm text-muted-foreground">
@@ -403,9 +417,12 @@ export function SimpleBuyPage({ itemId, back }: { itemId?: string; back?: string
             : (billNoProblem ?? firstProblem ?? discountProblem ?? billProblem ?? t('ready'))}
         </p>
         {/* Never greyed out: pressing it with something missing shows what, in red. */}
-        <Button disabled={save.isPending} onClick={tryToSave}>
-          {save.isPending ? tf('saving') : t('save')}
-        </Button>
+        <div className="flex items-center gap-2">
+          {page.button}
+          <Button disabled={save.isPending} onClick={tryToSave}>
+            {save.isPending ? tf('saving') : t('save')}
+          </Button>
+        </div>
       </div>
 
       <CreateModal

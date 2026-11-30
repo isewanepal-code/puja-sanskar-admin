@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { SearchSelect } from '@/components/controls';
+import { DraftFound, DraftSave } from '@/components/forms';
 import { Field } from '@/components/forms/field';
 import { Icon } from '@/components/icons';
 import { useToast } from '@/components/overlays';
@@ -17,6 +18,7 @@ import { codeOf, createWithFreeCode } from '@/features/kits';
 import { isApiError, request } from '@/lib/api';
 import { choices } from '@/lib/choices';
 import { routes } from '@/lib/routes';
+import { useDraft } from '@/lib/use-draft';
 import { useUnsavedGuard } from '@/lib/use-unsaved-guard';
 import { cn } from '@/lib/utils';
 
@@ -85,6 +87,18 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
     chosen.length === 0 && t('needItem'),
   ].filter((label): label is string => Boolean(label));
 
+  // Anything changed since the page opened asks before the page is left.
+  const snapshot = JSON.stringify({ nameNe, nameEn, description, kitId, packs });
+  const [opened] = useState(snapshot);
+  const changed = snapshot !== opened;
+  // A new list's unsent work is kept as a draft in this browser; a saved one has none (it is the start).
+  const draft = useDraft<{
+    nameNe: string;
+    nameEn: string;
+    description: string;
+    kitId: string;
+    packs: Record<Tier, Pack>;
+  }>(existing ? null : 'reminder-list-new', { nameNe, nameEn, description, kitId, packs }, changed);
   const save = useMutation({
     mutationFn: () => {
       const body = {
@@ -108,6 +122,7 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
     },
     onSuccess: async () => {
       toast.success(t('saved'));
+      draft.clear();
       await queryClient.invalidateQueries({ queryKey: ['reminderLists'] });
       await queryClient.invalidateQueries({ queryKey: ['kits'] });
       router.push(routes.reminderLists());
@@ -115,10 +130,10 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
     onError: (error) => toast.error(isApiError(error) ? error.message : tf('failed')),
   });
 
-  // Anything changed since the page opened asks before the page is left.
-  const snapshot = JSON.stringify({ nameNe, nameEn, description, kitId, packs });
-  const [opened] = useState(snapshot);
-  const guard = useUnsavedGuard(!save.isSuccess && snapshot !== opened);
+  const guard = useUnsavedGuard(!save.isSuccess && changed, {
+    onSaveDraft: existing ? undefined : draft.saveNow,
+    onDiscard: existing ? undefined : draft.clear,
+  });
 
   const copyFrom = (from: Tier) =>
     change({ rows: [...filled(packs[from].rows), ...blank(3)], on: true });
@@ -126,6 +141,18 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
   return (
     <div className="grid max-w-5xl gap-6">
       {guard}
+      <DraftFound
+        draft={draft}
+        holding={changed}
+        onContinue={() => {
+          const kept = draft.found!.value;
+          setNameNe(kept.nameNe);
+          setNameEn(kept.nameEn);
+          setDescription(kept.description);
+          setKitId(kept.kitId);
+          setPacks(kept.packs);
+        }}
+      />
       <div>
         <Link
           href={routes.reminderLists()}
@@ -316,6 +343,7 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
             {t('missing', { list: missing.join(', ') })}
           </span>
         ) : null}
+        {existing ? null : <DraftSave draft={draft} holding={changed} />}
         <Link href={routes.reminderLists()} className={buttonVariants({ variant: 'secondary' })}>
           {tf('cancel')}
         </Link>

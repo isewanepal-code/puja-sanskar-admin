@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 
 import { ResourceForm, useResourceText } from '@/components/resource';
 import { StepTabs } from '@/components/navigation/step-tabs';
@@ -48,7 +48,12 @@ export function NewPujaPage() {
   const formId = useId();
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
-  const guard = useUnsavedGuard(dirty && !saving);
+  // The form keeps a new puja's work as a draft; the guard offers to save it when the page is left.
+  const formDraft = useRef<{ saveNow: () => void; clear: () => void } | null>(null);
+  const guard = useUnsavedGuard(dirty && !saving, {
+    onSaveDraft: () => formDraft.current?.saveNow(),
+    onDiscard: () => formDraft.current?.clear(),
+  });
   return (
     <div className="grid max-w-5xl gap-6">
       {guard}
@@ -65,6 +70,9 @@ export function NewPujaPage() {
           formId={formId}
           onPendingChange={setSaving}
           onDirtyChange={setDirty}
+          onDraft={(api) => {
+            formDraft.current = api;
+          }}
           onDone={(saved) => {
             const id = (saved as { id?: string } | undefined)?.id;
             router.push(id ? `${routes.puja(id)}?step=kits` : routes.pujas());
@@ -97,7 +105,11 @@ export function PujaPage({ id }: { id: string }) {
   const [detailsDirty, setDetailsDirty] = useState(false);
   const [kitsDirty, setKitsDirty] = useState(false);
   const [switching, setSwitching] = useState<Step | null>(null);
-  const guard = useUnsavedGuard(detailsDirty || kitsDirty);
+  const kitsDraft = useRef<{ saveNow: () => void; clear: () => void } | null>(null);
+  const guard = useUnsavedGuard(detailsDirty || kitsDirty, {
+    onSaveDraft: () => kitsDraft.current?.saveNow(),
+    onDiscard: () => kitsDraft.current?.clear(),
+  });
   const tg = useTranslations('common');
   const puja = useQuery({
     queryKey: ['pujas', 'page', id],
@@ -162,7 +174,13 @@ export function PujaPage({ id }: { id: string }) {
             </div>
           </>
         ) : (
-          <PujaKits pujaId={data.id} onDirtyChange={setKitsDirty} />
+          <PujaKits
+            pujaId={data.id}
+            onDirtyChange={setKitsDirty}
+            onDraft={(api) => {
+              kitsDraft.current = api;
+            }}
+          />
         )}
       </section>
       {guard}

@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
+import { DraftFound, DraftSave } from '@/components/forms';
+import { useDraft } from '@/lib/use-draft';
+
 import { SearchSelect } from '@/components/controls';
 import { Icon } from '@/components/icons';
 import { ConfirmDialog, useToast } from '@/components/overlays';
@@ -62,10 +65,13 @@ const blank = (count: number): Draft[] =>
 export function PujaKits({
   pujaId,
   onDirtyChange,
+  onDraft,
 }: {
   pujaId: string;
   // Told when kits are picked or items typed that are not saved yet.
   onDirtyChange?: (dirty: boolean) => void;
+  // The draft of what is picked and typed here, for the page's "save draft and leave".
+  onDraft?: (draft: { saveNow: () => void; clear: () => void } | null) => void;
 }) {
   const t = useTranslations('pujaKits');
   const tf = useTranslations('forms');
@@ -138,6 +144,7 @@ export function PujaKits({
     onSuccess: async () => {
       toast.success(t('saved'));
       setPicked(null);
+      draft.clear();
       await refresh();
     },
     onError: (error) => toast.error(isApiError(error) ? error.message : tf('failed')),
@@ -166,6 +173,7 @@ export function PujaKits({
     onSuccess: async () => {
       toast.success(t('extrasAdded'));
       setDrafts(blank(5));
+      draft.clear();
       await refresh();
     },
     onError: async (error) => {
@@ -183,6 +191,17 @@ export function PujaKits({
     setDrafts((all) => all.map((d, i) => (i === index ? { ...d, ...patch } : d)));
   const filled = drafts.filter((d) => d.productId).length;
   const unsaved = kitsChanged || filled > 0;
+  // What is picked and typed here is kept as a draft in this browser, and offered back on the next visit.
+  const draft = useDraft<{ picked: string[] | null; drafts: Draft[] }>(
+    `puja-kits:${pujaId}`,
+    { picked, drafts },
+    unsaved,
+  );
+  const { saveNow: saveDraftNow, clear: clearDraft } = draft;
+  useEffect(() => {
+    onDraft?.({ saveNow: saveDraftNow, clear: clearDraft });
+    return () => onDraft?.(null);
+  }, [saveDraftNow, clearDraft, onDraft]);
   useEffect(() => {
     onDirtyChange?.(unsaved);
     return () => onDirtyChange?.(false);
@@ -190,6 +209,15 @@ export function PujaKits({
 
   return (
     <div className="grid gap-6">
+      <DraftFound
+        draft={draft}
+        holding={unsaved}
+        onContinue={() => {
+          const kept = draft.found!.value;
+          setPicked(kept.picked);
+          setDrafts(kept.drafts);
+        }}
+      />
       <ConfirmDialog
         open={removing !== null}
         onOpenChange={(next) => (next ? undefined : setRemoving(null))}
@@ -347,6 +375,7 @@ export function PujaKits({
               </Button>
             ))}
           </div>
+          <DraftSave draft={draft} holding={unsaved} />
           {filled === 0 && !kitsChanged ? (
             <span className="text-xs text-muted-foreground">{t('saveHint')}</span>
           ) : null}
