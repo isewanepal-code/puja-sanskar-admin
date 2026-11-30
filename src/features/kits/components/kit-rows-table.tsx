@@ -54,7 +54,7 @@ export function KitRowsTable({
     .map((row, index) => ({ row, index }))
     .filter(({ row }) => inSection(row, section));
   const sellSum = list.reduce((sum, { row }) => sum + lineTotal(row), 0);
-  const afterSum = list.reduce((sum, { row }) => sum + (afterOf(row) ?? 0), 0);
+  const afterSum = list.reduce((sum, { row }) => sum + (afterOf(row) ?? lineTotal(row)), 0);
   const costSum = list.reduce(
     (sum, { row }) => sum + costOf(row.variantId) * (Number(row.quantity) || 0),
     0,
@@ -157,9 +157,7 @@ export function KitRowsTable({
                   {row.variantId ? formatMoney(String(lineTotal(row)), 'en') : '—'}
                 </td>
                 <td className="px-2 text-right tabular-nums">
-                  {row.variantId && afterOf(row) !== null
-                    ? formatMoney(String(afterOf(row)), 'en')
-                    : '—'}
+                  {row.variantId ? formatMoney(String(afterOf(row) ?? lineTotal(row)), 'en') : '—'}
                 </td>
                 <td className="px-1 text-center">
                   <IconButton

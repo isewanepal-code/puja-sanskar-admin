@@ -154,7 +154,12 @@ function EditBody({
         .map((g) => g.id)
         .sort()
         .join();
-      if ([...also].sort().join() !== [...alsoIds].sort().join()) {
+      if (form.categoryId && form.categoryId !== category) {
+        await request('PUT', `/admin/items/${product.id}/category`, {
+          body: { categoryId: form.categoryId },
+        });
+      }
+      if (form.categoryId !== category || [...also].sort().join() !== [...alsoIds].sort().join()) {
         await request('PUT', `/admin/items/${product.id}/also-categories`, {
           body: { categoryIds: alsoIds },
         });
@@ -168,6 +173,7 @@ function EditBody({
     onSuccess: async () => {
       toast.success(t('editSaved'));
       await queryClient.invalidateQueries({ queryKey: ['products'] });
+      await queryClient.invalidateQueries({ queryKey: ['materials'] });
       await queryClient.invalidateQueries({ queryKey: ['priceGroups'] });
       onClose();
     },

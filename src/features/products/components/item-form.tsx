@@ -409,25 +409,18 @@ export function ItemForm({
         >
           <SearchSelect
             id={id('category')}
-            source={categoryChoices}
-            value={values.categoryId}
-            onChange={(value) => onChange({ categoryId: String(value) })}
-          />
-        </Field>
-        <Field
-          label={t('alsoCategories')}
-          htmlFor={id('also-categories')}
-          hint={t('alsoCategoriesHint')}
-        >
-          <SearchSelect
             multiple
-            id={id('also-categories')}
             source={categoryChoices}
-            value={alsoCategoryIds}
-            placeholder={t('alsoCategoriesNone')}
-            onChange={(value) =>
-              onAlsoCategories((value as string[]).filter((c) => c !== values.categoryId))
-            }
+            value={values.categoryId ? [values.categoryId, ...alsoCategoryIds] : []}
+            onChange={(value) => {
+              // Several categories can be chosen: the item shows under each. The first is its own.
+              const chosen = (value as string[]).filter(Boolean);
+              const main = chosen.includes(values.categoryId)
+                ? values.categoryId
+                : (chosen[0] ?? '');
+              onChange({ categoryId: main });
+              onAlsoCategories(chosen.filter((c) => c !== main));
+            }}
           />
         </Field>
       </section>

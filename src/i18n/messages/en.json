@@ -4917,10 +4917,7 @@
         "SIZE": "mat, dhoti (L × B)"
       },
       "category": "Category",
-      "categoryHint": "Where it belongs in the shop and on the website.",
-      "alsoCategories": "Also show under",
-      "alsoCategoriesHint": "The item shows when any of these is chosen in a filter.",
-      "alsoCategoriesNone": "None more",
+      "categoryHint": "Choose one or more: it shows under each in filters. The first chosen is its main category.",
       "moreTitle": "More details (optional)",
       "nameRomanized": "Name in Roman",
       "nameRomanizedHint": "How people type it in English letters: kapada, dhup, diyo. Helps search.",
@@ -5350,6 +5347,8 @@
     "samagriNote": "What this puja needs. Add each samagri once; the kit of this puja is made from this list."
   },
   "pujaKits": {
+    "hawanIsCompulsory": "The hawan set is compulsory for this puja",
+    "hawanNotCompulsory": "The hawan set is not compulsory for this puja: the customer may leave it",
     "unionTitle": "What the kits hold",
     "unionNote": "Every item in the kits above, once, and how many each kit takes. Read only: change a kit on its own page.",
     "hawan": "Hawan",
