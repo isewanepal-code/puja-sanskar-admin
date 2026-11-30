@@ -39,6 +39,7 @@ export function AddItemPage() {
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [addingBrand, setAddingBrand] = useState(false);
   const [groupIds, setGroupIds] = useState<string[]>([]);
+  const [alsoIds, setAlsoIds] = useState<string[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState<{ id: string; name: string } | null>(null);
   const change = (patch: Partial<ItemValues>) => setForm((f) => ({ ...f, ...patch }));
@@ -46,11 +47,11 @@ export function AddItemPage() {
   const dirty = (Object.keys(emptyItem) as Array<keyof ItemValues>).some(
     (key) => String(form[key]).trim() !== String(emptyItem[key]),
   );
-  const holding = dirty || groupIds.length > 0;
+  const holding = dirty || groupIds.length > 0 || alsoIds.length > 0;
   // What is typed is kept as a draft in this browser (photos are not), so a slip costs nothing.
-  const draft = useDraft<{ form: ItemValues; groupIds: string[] }>(
+  const draft = useDraft<{ form: ItemValues; groupIds: string[]; alsoIds?: string[] }>(
     saved === null ? 'add-item' : null,
-    { form, groupIds },
+    { form, groupIds, alsoIds },
     holding,
   );
   const guard = useUnsavedGuard(saved === null && (holding || photos.length > 0), {
@@ -71,6 +72,11 @@ export function AddItemPage() {
         if (photos.length > 0) {
           await request('PATCH', `/admin/products/${item.id}`, {
             body: { images: await uploadPhotos(photos) },
+          });
+        }
+        if (alsoIds.length > 0) {
+          await request('PUT', `/admin/items/${item.id}/also-categories`, {
+            body: { categoryIds: alsoIds },
           });
         }
         if (groupIds.length > 0) {
@@ -121,6 +127,7 @@ export function AddItemPage() {
               setForm({ ...emptyItem, sellBy: form.sellBy, categoryId: form.categoryId });
               setPhotos([]);
               setGroupIds([]);
+              setAlsoIds([]);
             }}
           >
             <Icon name="plus" size={16} />
@@ -156,6 +163,7 @@ export function AddItemPage() {
                 onClick={() => {
                   setForm({ ...emptyItem, ...draft.found!.value.form });
                   setGroupIds(draft.found!.value.groupIds);
+                  setAlsoIds(draft.found!.value.alsoIds ?? []);
                   draft.dismiss();
                 }}
               >
@@ -175,6 +183,8 @@ export function AddItemPage() {
           onPhotos={setPhotos}
           groupIds={groupIds}
           onGroups={setGroupIds}
+          alsoCategoryIds={alsoIds}
+          onAlsoCategories={setAlsoIds}
           errors={errors}
           above={<SimilarItems nameEn={form.nameEn} nameNe={form.nameNe} />}
           onAddBrand={() => setAddingBrand(true)}

@@ -141,6 +141,9 @@ type ItemFormProps = {
   onPhotos: (next: (all: Photo[]) => Photo[]) => void;
   groupIds: string[];
   onGroups: (ids: string[]) => void;
+  // Other categories the item also shows under, besides its own.
+  alsoCategoryIds: string[];
+  onAlsoCategories: (ids: string[]) => void;
   // Groups already chosen, so their names show before the list loads.
   knownGroups?: Array<{ value: string; label: string; detail?: string }>;
   errors?: Record<string, string>;
@@ -159,6 +162,8 @@ export function ItemForm({
   onPhotos,
   groupIds,
   onGroups,
+  alsoCategoryIds,
+  onAlsoCategories,
   knownGroups,
   errors = {},
   above,
@@ -407,6 +412,22 @@ export function ItemForm({
             source={categoryChoices}
             value={values.categoryId}
             onChange={(value) => onChange({ categoryId: String(value) })}
+          />
+        </Field>
+        <Field
+          label={t('alsoCategories')}
+          htmlFor={id('also-categories')}
+          hint={t('alsoCategoriesHint')}
+        >
+          <SearchSelect
+            multiple
+            id={id('also-categories')}
+            source={categoryChoices}
+            value={alsoCategoryIds}
+            placeholder={t('alsoCategoriesNone')}
+            onChange={(value) =>
+              onAlsoCategories((value as string[]).filter((c) => c !== values.categoryId))
+            }
           />
         </Field>
       </section>

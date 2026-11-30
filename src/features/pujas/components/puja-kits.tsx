@@ -376,15 +376,14 @@ export function PujaKits({
             ))}
           </div>
           <DraftSave draft={draft} holding={unsaved} />
-          {filled === 0 && !kitsChanged ? (
-            <span className="text-xs text-muted-foreground">{t('saveHint')}</span>
-          ) : null}
           <Button
-            disabled={(filled === 0 && !kitsChanged) || addExtras.isPending || link.isPending}
+            disabled={addExtras.isPending || link.isPending}
             onClick={async () => {
               try {
                 if (kitsChanged) await link.mutateAsync(picked!);
                 if (filled > 0) await addExtras.mutateAsync();
+                // Nothing new to keep (the kits are saved, no extra item typed): still say it is saved.
+                if (!kitsChanged && filled === 0) toast.success(t('saved'));
               } catch {
                 // each step already reports its own error
               }

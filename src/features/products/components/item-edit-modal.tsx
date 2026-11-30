@@ -63,7 +63,12 @@ function useEditData(id: string | null) {
     product,
     ready:
       product.data && groups.data && material.data
-        ? { product: product.data, groups: groups.data.groups, category: material.data.category.id }
+        ? {
+            product: product.data,
+            groups: groups.data.groups,
+            category: material.data.category.id,
+            also: material.data.alsoCategoryIds,
+          }
         : null,
   };
 }
@@ -112,12 +117,14 @@ function EditBody({
   product,
   groups,
   category,
+  also,
   onClose,
   withMore = false,
 }: {
   product: Product;
   groups: Groups['groups'];
   category: string;
+  also: string[];
   onClose: () => void;
   // In the modal: a link to the item's page for colours, quality, goes-with and offers.
   withMore?: boolean;
@@ -130,6 +137,7 @@ function EditBody({
   const [form, setForm] = useState<ItemValues>(() => valuesOf(product, category));
   const [photos, setPhotos] = useState<Photo[]>(() => photosFromItem(product.images));
   const [groupIds, setGroupIds] = useState<string[]>(() => groups.map((g) => g.id));
+  const [alsoIds, setAlsoIds] = useState<string[]>(() => also);
   const [addingBrand, setAddingBrand] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const change = (patch: Partial<ItemValues>) => setForm((f) => ({ ...f, ...patch }));
@@ -146,6 +154,11 @@ function EditBody({
         .map((g) => g.id)
         .sort()
         .join();
+      if ([...also].sort().join() !== [...alsoIds].sort().join()) {
+        await request('PUT', `/admin/items/${product.id}/also-categories`, {
+          body: { categoryIds: alsoIds },
+        });
+      }
       if (before !== [...groupIds].sort().join()) {
         await request('PUT', `/admin/price-groups/of/product/${product.id}`, {
           body: { groupIds },
@@ -186,6 +199,8 @@ function EditBody({
           onPhotos={setPhotos}
           groupIds={groupIds}
           onGroups={setGroupIds}
+          alsoCategoryIds={alsoIds}
+          onAlsoCategories={setAlsoIds}
           knownGroups={groups.map((g) => ({ value: g.id, label: g.name, detail: g.code }))}
           errors={errors}
           onAddBrand={() => setAddingBrand(true)}

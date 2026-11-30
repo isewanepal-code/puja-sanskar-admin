@@ -6542,6 +6542,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/admin/items/{id}/also-categories': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Also file an item under other categories
+     * @description The item shows when any of them is filtered. Replaces the set; the item keeps its own category.
+     */
+    put: operations['AdminItemController_setAlsoCategories'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/admin/items/similar': {
     parameters: {
       query?: never;
@@ -8070,6 +8090,8 @@ export interface components {
       createdAt: string;
       /** Format: date-time */
       updatedAt: string;
+      /** @description Other categories it is also filed under */
+      alsoCategoryIds: string[];
     };
     CreateMaterialDto: {
       /** @example M062 */
@@ -16613,6 +16635,10 @@ export interface components {
        * @description The category the item is filed under
        */
       categoryId: string;
+    };
+    AlsoCategoriesDto: {
+      /** @description Other categories the item is also filed under; replaces the set */
+      categoryIds: string[];
     };
     SimilarItemResponse: {
       /** Format: uuid */
@@ -47120,6 +47146,73 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': components['schemas']['MoveItemDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['AdminProductResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminItemController_setAlsoCategories: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AlsoCategoriesDto'];
       };
     };
     responses: {
