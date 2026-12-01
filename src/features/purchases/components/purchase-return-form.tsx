@@ -15,6 +15,7 @@ import { Modal } from '@/components/ui/modal';
 import { isApiError, request, type Schema } from '@/lib/api';
 import { choices } from '@/lib/choices';
 import { formatMoney } from '@/lib/format';
+import { useModalFormDraft } from '@/lib/use-modal-form-draft';
 
 type Bill = Schema<'PurchaseBillResponse'>;
 // `bought` is how many the chosen bill had of this pack: what can go back is no more than that.
@@ -61,6 +62,23 @@ export function PurchaseReturnForm({ open, onClose }: { open: boolean; onClose: 
   const [reason, setReason] = useState('');
   const [lines, setLines] = useState<Line[]>([emptyLine()]);
   const [tried, setTried] = useState(false);
+
+  // What is typed is kept as a draft in this browser.
+  const snapshot = JSON.stringify({ supplierId, billNumber, day, reason, lines });
+  const [opened] = useState(snapshot);
+  const changed = snapshot !== opened;
+  const draft = useModalFormDraft({
+    key: 'purchase-return:new',
+    value: { supplierId, billNumber, day, reason, lines },
+    dirty: changed,
+    onRestore: (kept) => {
+      setSupplierId(kept.supplierId);
+      setBillNumber(kept.billNumber);
+      setDay(kept.day);
+      setReason(kept.reason);
+      setLines(kept.lines);
+    },
+  });
 
   // The supplier's bills in stock: pick one and its lines are filled in.
   const bills = useQuery({
@@ -132,6 +150,7 @@ export function PurchaseReturnForm({ open, onClose }: { open: boolean; onClose: 
         },
       }),
     onSuccess: async () => {
+      draft.clear();
       toast.success(t('returned'));
       await Promise.all(
         ['purchaseReturns', 'suppliers', 'stock', 'products'].map((k) =>
@@ -163,6 +182,7 @@ export function PurchaseReturnForm({ open, onClose }: { open: boolean; onClose: 
             })}
             {problem ? <div className="text-destructive">{problem}</div> : null}
           </div>
+          {draft.button}
           <Button variant="secondary" onClick={onClose}>
             {tf('cancel')}
           </Button>
@@ -183,6 +203,8 @@ export function PurchaseReturnForm({ open, onClose }: { open: boolean; onClose: 
       }
     >
       <div className="grid grid-cols-1 gap-5">
+        {draft.binding}
+        {draft.banner}
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label={t('supplier')} htmlFor="ret-supplier">
             <SearchSelect

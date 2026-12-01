@@ -106,9 +106,17 @@ export function PujaPage({ id }: { id: string }) {
   const [kitsDirty, setKitsDirty] = useState(false);
   const [switching, setSwitching] = useState<Step | null>(null);
   const kitsDraft = useRef<{ saveNow: () => void; clear: () => void } | null>(null);
+  const detailsDraft = useRef<{ saveNow: () => void; clear: () => void } | null>(null);
+  const saveDrafts = () => {
+    if (detailsDirty) detailsDraft.current?.saveNow();
+    if (kitsDirty) kitsDraft.current?.saveNow();
+  };
   const guard = useUnsavedGuard(detailsDirty || kitsDirty, {
-    onSaveDraft: () => kitsDraft.current?.saveNow(),
-    onDiscard: () => kitsDraft.current?.clear(),
+    onSaveDraft: saveDrafts,
+    onDiscard: () => {
+      detailsDraft.current?.clear();
+      kitsDraft.current?.clear();
+    },
   });
   const tg = useTranslations('common');
   const puja = useQuery({
@@ -165,6 +173,9 @@ export function PujaPage({ id }: { id: string }) {
               formId={formId}
               onPendingChange={setSaving}
               onDirtyChange={setDetailsDirty}
+              onDraft={(api) => {
+                detailsDraft.current = api;
+              }}
               onDone={() => void puja.refetch()}
             />
             <div className="mt-4 flex justify-end">
@@ -188,11 +199,20 @@ export function PujaPage({ id }: { id: string }) {
         open={switching !== null}
         onOpenChange={(next) => (next ? undefined : setSwitching(null))}
         title={tg('leaveTitle')}
-        description={tg('leaveBody')}
-        confirmLabel={tg('leave')}
+        description={tg('leaveDraftBody')}
+        confirmLabel={tg('leaveDiscard')}
         keepLabel={tg('stay')}
         danger={false}
+        extraLabel={tg('leaveSaveDraft')}
+        onExtra={() => {
+          // Kept as a draft: it is offered back when this tab is opened again.
+          saveDrafts();
+          if (switching) open(switching);
+          setSwitching(null);
+        }}
         onConfirm={() => {
+          detailsDraft.current?.clear();
+          kitsDraft.current?.clear();
           if (switching) open(switching);
           setSwitching(null);
         }}

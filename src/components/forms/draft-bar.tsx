@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { useSyncExternalStore } from 'react';
 
 import { useToast } from '@/components/overlays';
 import { Button } from '@/components/ui/button';
@@ -49,11 +50,35 @@ export function DraftFound({
 }
 
 // "Save as draft" beside Save, with a word that the work is also kept as it is typed.
+const subscribeOnline = (notify: () => void) => {
+  window.addEventListener('online', notify);
+  window.addEventListener('offline', notify);
+  return () => {
+    window.removeEventListener('online', notify);
+    window.removeEventListener('offline', notify);
+  };
+};
+
+// True while the browser has no connection: the work is still kept here, so nothing is lost.
+export function useOffline(): boolean {
+  return useSyncExternalStore(
+    subscribeOnline,
+    () => !navigator.onLine,
+    () => false,
+  );
+}
+
 export function DraftSave({ draft, holding }: { draft: Draft; holding: boolean }) {
   const t = useTranslations('common');
   const toast = useToast();
+  const offline = useOffline();
   return (
     <>
+      {offline && holding ? (
+        <span role="status" className="text-xs font-medium text-destructive">
+          {t('offlineKept')}
+        </span>
+      ) : null}
       {draft.lastSaved ? (
         <span className="text-xs text-muted-foreground">{t('draftAutosaved')}</span>
       ) : null}

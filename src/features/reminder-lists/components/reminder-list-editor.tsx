@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueries, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -15,7 +15,8 @@ import { Button, buttonVariants, IconButton } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import { codeOf, createWithFreeCode } from '@/features/kits';
-import { isApiError, request } from '@/lib/api';
+import { isApiError, request, type Schema } from '@/lib/api';
+import { formatMoney } from '@/lib/format';
 import { choices } from '@/lib/choices';
 import { routes } from '@/lib/routes';
 import { useDraft } from '@/lib/use-draft';
@@ -79,6 +80,39 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
     })),
   );
   const filled = (rows: Row[]) => rows.filter((row) => row.variantId);
+  // What each chosen pack costs and sells at today, as the kit's table shows it.
+  const wanted = [
+    ...new Set(TIERS.flatMap((name) => packs[name].rows.map((r) => r.variantId)).filter(Boolean)),
+  ];
+  const priced = useQueries({
+    queries: wanted.map((variantId) => ({
+      queryKey: ['kit-pack-price', variantId],
+      staleTime: 60_000,
+      queryFn: async () => {
+        const { items } = await request<{ items: Schema<'AdminProductResponse'>[] }>(
+          'GET',
+          '/admin/products',
+          { query: { variantId, limit: 1 } },
+        );
+        const found = items.flatMap((item) => item.variants).find((v) => v.id === variantId);
+        const owner = items.find((item) => item.variants.some((v) => v.id === variantId));
+        return {
+          variantId,
+          productId: owner?.id ?? '',
+          price: Number(found?.price ?? 0),
+          cost: Number(found?.cost ?? 0),
+        };
+      },
+    })),
+  });
+  const priceOf = (variantId: string) =>
+    priced.find((q) => q.data?.variantId === variantId)?.data?.price ?? 0;
+  const costOf = (variantId: string) =>
+    priced.find((q) => q.data?.variantId === variantId)?.data?.cost ?? 0;
+  const money = (amount: number) => formatMoney(String(amount), 'en');
+  const qty = (row: Row) => Math.max(1, Math.round(Number(row.quantity)) || 1);
+  const sellTotal = filled(pack.rows).reduce((sum, r) => sum + priceOf(r.variantId) * qty(r), 0);
+  const costTotal = filled(pack.rows).reduce((sum, r) => sum + costOf(r.variantId) * qty(r), 0);
   const chosen = TIERS.filter((name) => packs[name].on && filled(packs[name].rows).length > 0);
   const ready = nameNe.trim() !== '' && nameEn.trim() !== '' && chosen.length > 0;
   const missing = [
@@ -91,14 +125,19 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
   const snapshot = JSON.stringify({ nameNe, nameEn, description, kitId, packs });
   const [opened] = useState(snapshot);
   const changed = snapshot !== opened;
-  // A new list's unsent work is kept as a draft in this browser; a saved one has none (it is the start).
+  // Unsent work, on a new list or a saved one, is kept as a draft in this browser: a power cut or a lost
+  // connection costs nothing.
   const draft = useDraft<{
     nameNe: string;
     nameEn: string;
     description: string;
     kitId: string;
     packs: Record<Tier, Pack>;
-  }>(existing ? null : 'reminder-list-new', { nameNe, nameEn, description, kitId, packs }, changed);
+  }>(
+    existing ? `reminder-list:${existing.id}` : 'reminder-list-new',
+    { nameNe, nameEn, description, kitId, packs },
+    changed,
+  );
   const save = useMutation({
     mutationFn: () => {
       const body = {
@@ -131,8 +170,8 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
   });
 
   const guard = useUnsavedGuard(!save.isSuccess && changed, {
-    onSaveDraft: existing ? undefined : draft.saveNow,
-    onDiscard: existing ? undefined : draft.clear,
+    onSaveDraft: draft.saveNow,
+    onDiscard: draft.clear,
   });
 
   const copyFrom = (from: Tier) =>
@@ -270,6 +309,9 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
                       <th className="w-8 px-2 py-2 text-left font-semibold">#</th>
                       <th className="px-2 py-2 text-left font-semibold">{t('item')}</th>
                       <th className="w-32 px-2 py-2 text-right font-semibold">{t('quantity')}</th>
+                      <th className="w-24 px-2 py-2 text-right font-semibold">{t('buyPrice')}</th>
+                      <th className="w-24 px-2 py-2 text-right font-semibold">{t('sellPrice')}</th>
+                      <th className="w-28 px-2 py-2 text-right font-semibold">{t('lineTotal')}</th>
                       <th className="w-10" />
                     </tr>
                   </thead>
@@ -304,6 +346,17 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
                             onChange={(quantity) => changeRow(index, { quantity })}
                           />
                         </td>
+                        <td className="px-2 text-right text-muted-foreground tabular-nums">
+                          {row.variantId && costOf(row.variantId) > 0
+                            ? money(costOf(row.variantId))
+                            : '—'}
+                        </td>
+                        <td className="px-2 text-right tabular-nums">
+                          {row.variantId ? money(priceOf(row.variantId)) : '—'}
+                        </td>
+                        <td className="px-2 text-right font-medium tabular-nums">
+                          {row.variantId ? money(priceOf(row.variantId) * qty(row)) : '—'}
+                        </td>
                         <td className="px-1 text-center">
                           <IconButton
                             icon="trash"
@@ -317,6 +370,21 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
                       </tr>
                     ))}
                   </tbody>
+                  {filled(pack.rows).length > 0 ? (
+                    <tfoot className="border-t border-border bg-muted/30 text-sm font-semibold">
+                      <tr>
+                        <td colSpan={3} className="px-2 py-2 text-right">
+                          {t('sectionTotal')}
+                        </td>
+                        <td className="px-2 text-right text-muted-foreground tabular-nums">
+                          {costTotal > 0 ? money(costTotal) : '—'}
+                        </td>
+                        <td />
+                        <td className="px-2 text-right tabular-nums">{money(sellTotal)}</td>
+                        <td />
+                      </tr>
+                    </tfoot>
+                  ) : null}
                 </table>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -343,7 +411,7 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
             {t('missing', { list: missing.join(', ') })}
           </span>
         ) : null}
-        {existing ? null : <DraftSave draft={draft} holding={changed} />}
+        <DraftSave draft={draft} holding={changed} />
         <Link href={routes.reminderLists()} className={buttonVariants({ variant: 'secondary' })}>
           {tf('cancel')}
         </Link>

@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { useToast } from '@/components/overlays';
 import { fieldErrors, isApiError, request, type ApiError, type Schema } from '@/lib/api';
 import { routes } from '@/lib/routes';
+import { usePageDraft } from '@/lib/use-page-draft';
 
 import { CataloguePanel } from './counter/catalogue-panel';
 import { TicketPanel } from './counter/ticket-panel';
@@ -129,6 +130,17 @@ export function CounterSale() {
     },
   });
 
+  // A sale half-made is kept as a draft in this browser: a power cut or lost connection costs nothing.
+  const page = usePageDraft({
+    key: 'counter-sale',
+    value: { lines, form },
+    dirty: lines.length > 0 || JSON.stringify(form) !== JSON.stringify(EMPTY_FORM),
+    saved: sell.isSuccess,
+    onRestore: (kept) => {
+      setLines(kept.lines);
+      setForm({ ...EMPTY_FORM, ...kept.form });
+    },
+  });
   function submit() {
     if (sell.isPending) return;
     const values = {
@@ -193,27 +205,31 @@ export function CounterSale() {
   }, []);
 
   return (
-    <div className="grid gap-5 lg:h-[calc(100vh-13rem)] lg:min-h-[32rem] lg:grid-cols-[minmax(0,1fr)_25rem]">
-      <CataloguePanel onAdd={add} searchRef={searchRef} />
-      <TicketPanel
-        lines={lines}
-        form={form}
-        errors={errors}
-        pending={sell.isPending}
-        onQuantity={(id, quantity) =>
-          setLines((current) =>
-            current.map((line) => (line.id === id ? { ...line, quantity } : line)),
-          )
-        }
-        onRemove={(id) => setLines((current) => current.filter((line) => line.id !== id))}
-        onClear={() => {
-          setLines([]);
-          setForm(EMPTY_FORM);
-          setErrors({});
-        }}
-        onForm={(patch) => setForm((current) => ({ ...current, ...patch }))}
-        onSell={submit}
-      />
-    </div>
+    <>
+      {page.guard}
+      {page.banner}
+      <div className="grid gap-5 lg:h-[calc(100vh-13rem)] lg:min-h-[32rem] lg:grid-cols-[minmax(0,1fr)_25rem]">
+        <CataloguePanel onAdd={add} searchRef={searchRef} />
+        <TicketPanel
+          lines={lines}
+          form={form}
+          errors={errors}
+          pending={sell.isPending}
+          onQuantity={(id, quantity) =>
+            setLines((current) =>
+              current.map((line) => (line.id === id ? { ...line, quantity } : line)),
+            )
+          }
+          onRemove={(id) => setLines((current) => current.filter((line) => line.id !== id))}
+          onClear={() => {
+            setLines([]);
+            setForm(EMPTY_FORM);
+            setErrors({});
+          }}
+          onForm={(patch) => setForm((current) => ({ ...current, ...patch }))}
+          onSell={submit}
+        />
+      </div>
+    </>
   );
 }

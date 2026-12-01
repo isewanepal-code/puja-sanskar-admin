@@ -140,3 +140,11 @@ describe('costOfPack', () => {
     expect(costOfPack(2500, null, { kind: 'WEIGHT', amount: 1000 })).toBeNull();
   });
 });
+
+describe('looseCountOf for pieces sold by count', () => {
+  it('reads "30 Mala बाकस" as 30 pieces only when told the item is counted', () => {
+    expect(looseCountOf('30 Mala बाकस')).toBeNaN();
+    expect(looseCountOf('30 Mala बाकस', true)).toBe(30);
+    expect(looseCountOf('12 pcs', true)).toBe(12);
+  });
+});

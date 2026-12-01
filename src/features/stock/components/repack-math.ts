@@ -46,10 +46,13 @@ export function unitChoices(packs: Pack[], units: UnitRow[]): UnitChoice[] {
 
 // "12 pcs" or "5 गोटा" on a bought pack that states no size: that many pieces, nothing to ask.
 // `\b` does not see where a Devanagari word ends, so the end is "no letter or mark follows".
-export function looseCountOf(label: string): number {
-  return Number(
+export function looseCountOf(label: string, anyWord = false): number {
+  const named = Number(
     /^(\d+(?:\.\d+)?)\s*(?:pcs?|pieces?|nos?|गोटा|थान)(?![\p{L}\p{M}])/iu.exec(label)?.[1],
   );
+  if (named > 0 || !anyWord) return named;
+  // Things sold by the piece: "30 Mala बाकस" is a box of 30, whatever the piece is called.
+  return Number(/^(\d+)\s+\S/u.exec(label)?.[1]);
 }
 
 // How many of the bought pack the packets use: part of a pack for weighed goods, whole packs for pieces.

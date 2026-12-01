@@ -27,6 +27,7 @@
     "draftFound": "You have an unsaved draft from {time}.",
     "draftContinue": "Continue the draft",
     "draftDiscard": "Discard it",
+    "offlineKept": "No internet: your work is kept in this browser and will be here when you return.",
     "draftAutosaved": "Draft kept automatically",
     "maximize": "Make bigger",
     "restoreSize": "Back to normal size",
@@ -4695,6 +4696,15 @@
     "remindersShows": "The {tier} package shows {count, plural, one {# item} other {# items}}:",
     "remindersNoPackage": "This list has no {tier} package, so nothing is shown for this kit.",
     "remindersNew": "Make a new reminder list",
+    "remindersNoneYet": "No list yet: nothing is shown for this package.",
+    "remindersChoose": "Choose a list",
+    "remindersUse": "Use this",
+    "remindersWhySibling": "Another package of this kit uses it",
+    "remindersWhyKit": "Made for this kit",
+    "remindersWhyPuja": "Made for a kit of this puja",
+    "remindersThisPackage": "This package",
+    "remindersCount": "{count} items",
+    "remindersApartNote": "These are sold apart from the kit: no kit discount applies.",
     "remindersApart": "Reminder list items (priced apart, no discount)"
   },
   "kitEdit": {
@@ -5381,6 +5391,10 @@
     "remove": "Remove"
   },
   "reminderLists": {
+    "buyPrice": "Buy price",
+    "sellPrice": "Sell price",
+    "lineTotal": "Total",
+    "sectionTotal": "Total of this package (no discount: sold apart)",
     "title": "Reminder lists",
     "intro": "Things to remind the shopper of while they look at a kit: fruit, flowers, whatever the puja wants that the kit does not hold. Make a list once, with a Basic, Standard and Premium package, and use it on many kits.",
     "newList": "Make a new list",

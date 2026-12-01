@@ -295,7 +295,7 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
   });
   const [opened] = useState(snapshot);
   const changed = snapshot !== opened;
-  // A new kit's unsent work is kept as a draft in this browser; a saved kit has none (it is the start).
+  // Unsent work, on a new kit or a saved one, is kept as a draft in this browser.
   const draft = useDraft<{
     pujaId: string;
     nameNe: string;
@@ -307,7 +307,7 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
     tier: Tier;
     packages: Record<Tier, Pkg>;
   }>(
-    existing ? null : 'kit-new',
+    saved ? `kit:${kitSetKey(saved)}` : 'kit-new',
     { pujaId, nameNe, nameEn, nameRomanized, aliases, description, images, tier, packages },
     changed,
   );
@@ -329,8 +329,8 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
   });
 
   const guard = useUnsavedGuard(!save.isSuccess && changed, {
-    onSaveDraft: existing ? undefined : draft.saveNow,
-    onDiscard: existing ? undefined : draft.clear,
+    onSaveDraft: draft.saveNow,
+    onDiscard: draft.clear,
   });
 
   return (
@@ -538,9 +538,15 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
               ))}
 
               <KitReminders
+                key={tier}
                 tier={tier}
                 value={pkg.reminderListId}
                 onChange={(reminderListId) => change({ reminderListId })}
+                siblingListIds={TIERS.filter((name) => name !== tier)
+                  .map((name) => packages[name].reminderListId)
+                  .filter(Boolean)}
+                kitIds={(existing ?? []).map((kit) => kit.id)}
+                pujaId={pujaId}
               />
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -637,7 +643,7 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
           </p>
         )}
         <div className="flex items-center gap-2">
-          {existing ? null : <DraftSave draft={draft} holding={changed} />}
+          <DraftSave draft={draft} holding={changed} />
           <Link
             href={routes.kits()}
             className="inline-flex h-9 items-center rounded-md border border-border bg-card px-3.5 text-sm font-medium hover:bg-muted"

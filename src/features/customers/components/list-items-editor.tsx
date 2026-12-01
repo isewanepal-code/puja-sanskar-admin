@@ -11,6 +11,7 @@ import { Button, IconButton } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { isApiError, request } from '@/lib/api';
 import { choices } from '@/lib/choices';
+import { useModalFormDraft } from '@/lib/use-modal-form-draft';
 
 import type { ListRequest } from '../resources';
 
@@ -40,6 +41,14 @@ export function ListItemsEditor({
         }))
       : [blank(), blank(), blank()],
   );
+  const snapshot = JSON.stringify(rows);
+  const [opened] = useState(snapshot);
+  const draft = useModalFormDraft({
+    key: `list-items:${list.id}`,
+    value: rows,
+    dirty: snapshot !== opened,
+    onRestore: setRows,
+  });
   const set = (i: number, patch: Partial<Row>) =>
     setRows((current) => current.map((row, j) => (j === i ? { ...row, ...patch } : row)));
 
@@ -58,6 +67,7 @@ export function ListItemsEditor({
         },
       }),
     onSuccess: async () => {
+      draft.clear();
       toast.success(tf('saved'));
       await queryClient.invalidateQueries({ queryKey: ['listRequests'] });
       onSaved();
@@ -67,6 +77,8 @@ export function ListItemsEditor({
 
   return (
     <div className="grid grid-cols-1 gap-5">
+      {draft.binding}
+      {draft.banner}
       <div className="flex gap-3 overflow-x-auto">
         {list.photos.map((photo, i) => (
           <a
@@ -154,7 +166,8 @@ export function ListItemsEditor({
         >
           {t('addRow')}
         </Button>
-        <Button className="ml-auto" disabled={save.isPending} onClick={() => save.mutate()}>
+        <span className="ml-auto flex items-center gap-2">{draft.button}</span>
+        <Button disabled={save.isPending} onClick={() => save.mutate()}>
           {save.isPending ? tf('saving') : tf('save')}
         </Button>
       </div>

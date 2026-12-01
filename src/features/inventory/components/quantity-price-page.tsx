@@ -16,7 +16,7 @@ import { choices } from '@/lib/choices';
 import { formatMoney } from '@/lib/format';
 import { routes } from '@/lib/routes';
 import { measureOf } from '@/lib/unit-measure';
-import { useUnsavedGuard } from '@/lib/use-unsaved-guard';
+import { usePageDraft } from '@/lib/use-page-draft';
 
 import { nameOf } from './pack-rows';
 
@@ -263,13 +263,22 @@ function Editor({ product, more, from }: { product: Product; more: string[]; fro
     },
   });
 
-  const guard = useUnsavedGuard(count > 0 && !save.isPending);
+  // The rows typed are kept as a draft in this browser, offered back on the next visit.
+  const page = usePageDraft({
+    key: `quantity-price:${product.id}`,
+    value: rows,
+    dirty: count > 0,
+    saved: save.isSuccess,
+    onRestore: setRows,
+  });
+  const guard = page.guard;
   const image = product.images[0]?.url;
   const checkbox = 'size-4 accent-primary';
 
   return (
     <section className="grid gap-4">
       {guard}
+      {page.banner}
       <div className="flex items-center gap-4">
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -462,6 +471,7 @@ function Editor({ product, more, from }: { product: Product; more: string[]; fro
               ? t('nothingChanged')
               : t('helpLine')}
         </p>
+        {page.button}
         <Button
           disabled={count === 0 || save.isPending}
           onClick={() => {

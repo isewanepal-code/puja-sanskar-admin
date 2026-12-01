@@ -17,6 +17,7 @@ export function RepackSum({
   openedShown,
   leftShown,
   unit,
+  afterTotal,
 }: {
   made: string;
   opens: string;
@@ -31,6 +32,8 @@ export function RepackSum({
   openedShown: number;
   leftShown: number;
   unit: string;
+  // What is left on the shelf in plain units (0.44 × 25 kg = 11 kg), when the pack's size is known.
+  afterTotal?: string;
 }) {
   const t = useTranslations('repack');
   return (
@@ -58,6 +61,7 @@ export function RepackSum({
         <span className="text-muted-foreground">{t('sumAfter')}</span>
         <span className="tabular-nums">
           {stockNow} − {opened} = {stockAfter} × {label}
+          {afterTotal ? ` = ${afterTotal}` : ''}
         </span>
       </div>
       {tooMany ? (

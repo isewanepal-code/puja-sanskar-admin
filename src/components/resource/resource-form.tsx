@@ -273,9 +273,8 @@ export function ResourceForm<T>({
     return () => onDirtyChange?.(false);
   }, [isDirty, onDirtyChange]);
 
-  // A new record's unsent work is kept as a draft in this browser: closing the modal, or the page, by
-  // mistake loses nothing. A password is never kept, and an edit has no draft (the saved record is
-  // its starting point).
+  // Unsent work, on a new record or a saved one, is kept as a draft in this browser: closing the modal,
+  // the page, or losing the connection loses nothing. A password is never kept.
   const draftFields = fields
     .filter((field) => field.kind !== 'password')
     .map((field) => field.name);
@@ -286,20 +285,24 @@ export function ResourceForm<T>({
     if (value !== undefined && !(value instanceof Blob)) draftValue[name] = value;
   }
   const draft = useDraft<Record<string, unknown>>(
-    mode === 'create' && !resource.singleton ? `resource:${resource.key}` : null,
+    resource.singleton
+      ? null
+      : mode === 'create'
+        ? `resource:${resource.key}`
+        : row
+          ? `resource:${resource.key}:${resource.rowId(row)}`
+          : null,
     draftValue,
     form.formState.isDirty,
   );
   const { saveNow: saveDraftNow, clear: clearDraft } = draft;
-  const draftOn = mode === 'create' && !resource.singleton;
+  const draftOn = !resource.singleton && (mode === 'create' || Boolean(row));
   useEffect(() => {
     onDraft?.(draftOn ? { saveNow: saveDraftNow, clear: clearDraft } : null);
     return () => onDraft?.(null);
   }, [draftOn, saveDraftNow, clearDraft, onDraft]);
   useModalDraft(
-    mode === 'create' && form.formState.isDirty
-      ? { save: draft.saveNow, discard: draft.clear }
-      : null,
+    draftOn && form.formState.isDirty ? { save: draft.saveNow, discard: draft.clear } : null,
   );
 
   // A choice that depends on another field is emptied when that field changes.

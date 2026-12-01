@@ -29,6 +29,8 @@ import {
   type Pack,
   type UnitRow,
 } from './repack-math';
+import { useModalFormDraft } from '@/lib/use-modal-form-draft';
+
 import { RepackSizesTable } from './repack-sizes-table';
 import { RepackSum } from './repack-sum';
 
@@ -68,6 +70,23 @@ export function RepackForm({
   const [note, setNote] = useState(prefill?.note ?? '');
   // Spilled, damaged or spoilt while opening: the only thing that counts as wastage.
   const [lost, setLost] = useState('');
+  // The packets typed are kept as a draft in this browser (not when an earlier repack is being edited).
+  const snapshot = JSON.stringify({ manualOpened, counts, sackAmount, sackUnit, note, lost });
+  const [opened] = useState(snapshot);
+  const changed = snapshot !== opened;
+  const draft = useModalFormDraft({
+    key: level && !prefill?.undo ? `repack:${level.variant.id}` : null,
+    value: { manualOpened, counts, sackAmount, sackUnit, note, lost },
+    dirty: changed,
+    onRestore: (kept) => {
+      setManualOpened(kept.manualOpened);
+      setCounts(kept.counts);
+      setSackAmount(kept.sackAmount);
+      setSackUnit(kept.sackUnit);
+      setNote(kept.note);
+      setLost(kept.lost);
+    },
+  });
   const product = useQuery({
     queryKey: ['products', 'repack', level?.product.id],
     queryFn: () => request<Product>('GET', `/admin/products/${level!.product.id}`),
@@ -93,7 +112,8 @@ export function RepackForm({
   const sourceMeasure = source ? measureOfPack(source) : null;
   // A bought "Sack" that does not say what it weighs, while the sizes made are weighed: ask once.
   // Loose pieces ("1 pcs") are one piece each: nothing to ask.
-  const looseCount = source && !source.pack ? looseCountOf(source.label) : NaN;
+  const countedItem = !['WEIGHT', 'VOLUME', 'LENGTH'].includes(product.data?.sellBy ?? 'WEIGHT');
+  const looseCount = source && !source.pack ? looseCountOf(source.label, countedItem) : NaN;
   const loose = looseCount > 0;
   const needsSize =
     Boolean(source) && !(source && knownMeasure(source)) && units.length > 0 && !loose;
@@ -203,6 +223,7 @@ export function RepackForm({
       });
     },
     onSuccess: async () => {
+      draft.clear();
       toast.success(t('done'));
       await Promise.all(
         ['stock', 'products'].map((k) => queryClient.invalidateQueries({ queryKey: [k] })),
@@ -235,6 +256,14 @@ export function RepackForm({
   };
   const stockNow = round(canOpen);
   const stockAfter = round(canOpen - openedNumber);
+  const afterReadable =
+    bulk && sourceSymbol !== undefined
+      ? readable(stockAfter * bulk.amount, bulk.kind, sourceSymbol)
+      : null;
+  const afterTotal =
+    afterReadable && afterReadable.symbol && stockAfter > 0
+      ? `${afterReadable.value} ${afterReadable.symbol}`
+      : undefined;
   const opensText =
     fractional && bulk
       ? `${worked} × ${label} = ${readable(openedAmount, bulk.kind, sourceSymbol).value} ${readable(openedAmount, bulk.kind, sourceSymbol).symbol}`
@@ -258,6 +287,7 @@ export function RepackForm({
               ? tf('stillNeeded', { fields: missing.join(', ') })
               : null}
           </div>
+          {draft.button}
           <Button variant="secondary" onClick={onClose}>
             {tf('cancel')}
           </Button>
@@ -268,6 +298,8 @@ export function RepackForm({
       }
     >
       <div className="grid gap-4">
+        {draft.binding}
+        {draft.banner}
         {madeByOpening ? (
           <div
             role="alert"
@@ -353,6 +385,7 @@ export function RepackForm({
               .map((pack) => `${counts[pack.id]} × ${pack.label}`)
               .join(' + ')}
             opens={opensText}
+            afterTotal={afterTotal}
             label={label}
             stockNow={stockNow}
             opened={openedNumber}

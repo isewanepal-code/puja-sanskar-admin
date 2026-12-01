@@ -21,6 +21,8 @@ import {
   type ItemValues,
   type Photo,
 } from './item-form';
+import { useModalFormDraft } from '@/lib/use-modal-form-draft';
+
 import { useProduct, type Product } from './use-product';
 
 type Groups = Schema<'ItemGroupsResponse'>;
@@ -142,6 +144,21 @@ function EditBody({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const change = (patch: Partial<ItemValues>) => setForm((f) => ({ ...f, ...patch }));
 
+  // The words, groups and categories typed are kept as a draft in this browser (photos are not).
+  const snapshot = JSON.stringify({ form, groupIds, alsoIds });
+  const [opened] = useState(snapshot);
+  const changed = snapshot !== opened;
+  const draft = useModalFormDraft({
+    key: `item-edit:${product.id}`,
+    value: { form, groupIds, alsoIds },
+    dirty: changed,
+    onRestore: (kept) => {
+      setForm({ ...valuesOf(product, category), ...kept.form });
+      setGroupIds(kept.groupIds);
+      setAlsoIds(kept.alsoIds);
+    },
+  });
+
   const save = useMutation({
     mutationFn: async () => {
       await request('PATCH', `/admin/products/${product.id}`, {
@@ -171,6 +188,7 @@ function EditBody({
       }
     },
     onSuccess: async () => {
+      draft.clear();
       toast.success(t('editSaved'));
       await queryClient.invalidateQueries({ queryKey: ['products'] });
       await queryClient.invalidateQueries({ queryKey: ['materials'] });
@@ -189,6 +207,8 @@ function EditBody({
 
   return (
     <>
+      {draft.binding}
+      {draft.banner}
       <form
         id={formId}
         className="grid gap-6"
@@ -215,6 +235,7 @@ function EditBody({
           <p className="text-sm text-muted-foreground">
             {missing.length ? tf('stillNeeded', { fields: missing.join(', ') }) : t('editNote')}
           </p>
+          {draft.button}
           <Button type="submit" disabled={missing.length > 0 || save.isPending}>
             {save.isPending ? tf('saving') : t('editSave')}
           </Button>

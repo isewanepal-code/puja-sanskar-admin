@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { isApiError, request } from '@/lib/api';
 
+import { usePageDraft } from '@/lib/use-page-draft';
+
 import type { OptionType } from '../options';
 import type { Product } from './use-product';
 
@@ -66,6 +68,20 @@ export function OptionsPanel({ product }: { product: Product }) {
       };
     });
 
+  // The colours and sizes picked are kept as a draft in this browser until the packs are made.
+  const snapshot = JSON.stringify({ picked, price });
+  const [opened, setOpened] = useState(snapshot);
+  const page = usePageDraft({
+    key: `options:${product.id}`,
+    value: { picked, price },
+    dirty: snapshot !== opened,
+    saved: false,
+    onRestore: (kept) => {
+      setPicked(kept.picked);
+      setPrice(kept.price);
+    },
+  });
+
   const generate = useMutation({
     mutationFn: () =>
       request<{ created: unknown[]; skipped: number }>(
@@ -79,6 +95,8 @@ export function OptionsPanel({ product }: { product: Product }) {
         },
       ),
     onSuccess: async ({ created, skipped }) => {
+      page.clear();
+      setOpened(snapshot);
       toast.success(t('made', { created: created.length, skipped }));
       await queryClient.invalidateQueries({ queryKey: ['products'] });
     },
@@ -135,6 +153,8 @@ export function OptionsPanel({ product }: { product: Product }) {
 
   return (
     <div className="grid gap-5">
+      {page.guard}
+      {page.banner}
       <p className="text-sm text-muted-foreground">{t('note')}</p>
       {empty ? (
         <p className="rounded-md border border-border p-3 text-sm">{t('noValues')}</p>
@@ -165,7 +185,8 @@ export function OptionsPanel({ product }: { product: Product }) {
         <p className="text-sm text-muted-foreground">{t('priceNote', { count: total })}</p>
       </section>
 
-      <div>
+      <div className="flex flex-wrap items-center gap-2">
+        {page.button}
         <Button
           onClick={() => generate.mutate()}
           disabled={chosen.length === 0 || tooMany || !price || generate.isPending}

@@ -67,6 +67,26 @@ export function useDraft<T>(key: string | null, value: T, dirty: boolean) {
     return () => clearTimeout(timer);
   }, [key, dirty, value]);
 
+  // The wait above must not lose the last change: when the tab is hidden or closed, or the connection
+  // drops (power cut, Wi-Fi gone), what is typed is written at once.
+  useEffect(() => {
+    if (!key || !dirty) return;
+    const flush = () => {
+      if (live.current) write(key, latest.current);
+    };
+    const onHide = () => {
+      if (document.visibilityState === 'hidden') flush();
+    };
+    window.addEventListener('pagehide', flush);
+    window.addEventListener('offline', flush);
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      window.removeEventListener('offline', flush);
+      document.removeEventListener('visibilitychange', onHide);
+    };
+  }, [key, dirty]);
+
   const saveNow = useCallback(() => {
     if (!key) return;
     write(key, latest.current);

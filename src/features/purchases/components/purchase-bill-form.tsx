@@ -16,6 +16,8 @@ import { isApiError, request } from '@/lib/api';
 import { choices } from '@/lib/choices';
 import { formatMoney } from '@/lib/format';
 
+import { useModalFormDraft } from '@/lib/use-modal-form-draft';
+
 import { packInfo } from '../pack-info';
 import type { PurchaseBill } from '../resources';
 
@@ -75,6 +77,23 @@ export function PurchaseBillForm({ bill, packs, open, onClose, onSaved }: Purcha
         ? packs.map((pack) => ({ ...emptyLine(), variantId: pack.value, quantity: '' }))
         : [emptyLine()]),
   );
+
+  // What is typed is kept as a draft in this browser, for a new bill and for one being changed.
+  const snapshot = JSON.stringify({ supplierId, number, day, note, lines });
+  const [opened] = useState(snapshot);
+  const changed = snapshot !== opened;
+  const draft = useModalFormDraft({
+    key: `purchase-bill:${bill?.id ?? 'new'}`,
+    value: { supplierId, number, day, note, lines },
+    dirty: changed,
+    onRestore: (kept) => {
+      setSupplierId(kept.supplierId);
+      setNumber(kept.number);
+      setDay(kept.day);
+      setNote(kept.note);
+      setLines(kept.lines);
+    },
+  });
 
   // The bill names its packs, so a draft opens without looking them up.
   const packNames = [
@@ -143,6 +162,7 @@ export function PurchaseBillForm({ bill, packs, open, onClose, onSaved }: Purcha
       return andPost;
     },
     onSuccess: async (posted) => {
+      draft.clear();
       toast.success(posted ? t('posted') : bill ? tf('saved') : t('drafted'));
       await queryClient.invalidateQueries({ queryKey: ['purchaseBills'] });
       await queryClient.invalidateQueries({ queryKey: ['products'] });
@@ -172,6 +192,7 @@ export function PurchaseBillForm({ bill, packs, open, onClose, onSaved }: Purcha
               total: money(subtotal + vat),
             })}
           </div>
+          {draft.button}
           <Button variant="secondary" onClick={onClose}>
             {tf('cancel')}
           </Button>
@@ -185,6 +206,8 @@ export function PurchaseBillForm({ bill, packs, open, onClose, onSaved }: Purcha
       }
     >
       <div className="grid grid-cols-1 gap-5">
+        {draft.binding}
+        {draft.banner}
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label={t('supplier')} htmlFor="bill-supplier">
             <SearchSelect
