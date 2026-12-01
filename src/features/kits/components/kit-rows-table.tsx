@@ -134,6 +134,7 @@ export function KitRowsTable({
                     <VariantSizeSelect
                       label={t('sizeCol')}
                       noStock={t('sizesNoStock')}
+                      fallback={known?.find((c) => c.value === row.variantId)?.label}
                       variantId={row.variantId}
                       onPick={(id) => changeRow(index, { variantId: id })}
                     />

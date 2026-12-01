@@ -55,6 +55,8 @@ type Props = {
   'aria-label'?: string;
 };
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 // The one dropdown of the admin. A short list is searched here; a long one is searched by
 // the API as staff type and pages in more on scroll, so nothing loads every record.
 export function SearchSelect({
@@ -158,7 +160,8 @@ export function SearchSelect({
   }, [open, hasNextPage, isFetchingNextPage, fetchNextPage, choices.length]);
 
   const loadingLabels = found.isFetching || (!options && !remote && whole.isPending);
-  const labelOf = (v: string) => labels.get(v)?.label ?? (loadingLabels ? t('loading') : v);
+  const labelOf = (v: string) =>
+    labels.get(v)?.label ?? (loadingLabels ? t('loading') : UUID.test(v) ? '—' : v);
   const chosen = (vs: string[]) =>
     vs.map((v) => labels.get(v)).filter((c): c is Choice => c !== undefined);
 

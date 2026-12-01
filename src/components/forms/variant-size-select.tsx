@@ -11,11 +11,13 @@ export function VariantSizeSelect({
   onPick,
   label,
   noStock,
+  fallback,
 }: {
   variantId: string;
   onPick: (variantId: string) => void;
   label: string;
   noStock: string;
+  fallback?: string;
 }) {
   const found = useQuery(variantInfoQuery(variantId));
   const sizes = (found.data?.product?.variants ?? []).filter(
@@ -33,10 +35,23 @@ export function VariantSizeSelect({
     value: size.id,
     label: `${size.label} · ${formatMoney(size.price, 'en')}${size.inStock ? '' : ` · ${noStock}`}`,
   }));
+  if (options.length === 0) {
+    return (
+      <SearchSelect
+        aria-label={label}
+        options={[{ value: variantId, label: found.isPending ? '…' : (fallback ?? '—') }]}
+        value={variantId}
+        disabled
+        required
+        onChange={() => undefined}
+      />
+    );
+  }
   return (
     <SearchSelect
       aria-label={label}
       options={options}
+      required
       value={variantId}
       disabled={options.length < 2}
       onChange={(next) => onPick(String(next))}
