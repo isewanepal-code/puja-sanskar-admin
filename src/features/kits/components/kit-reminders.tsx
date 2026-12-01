@@ -13,6 +13,7 @@ import { choices } from '@/lib/choices';
 import { formatMoney } from '@/lib/format';
 import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
+import { variantInfoQuery } from '@/lib/variant-info';
 
 type RemindList = Schema<'AdminReminderListResponse'>;
 type Tier = 'BASIC' | 'STANDARD' | 'PREMIUM';
@@ -77,25 +78,7 @@ export function KitReminders({
     ...new Set((list?.packages ?? []).flatMap((pack) => pack.items.map((i) => i.variantId))),
   ];
   const priced = useQueries({
-    queries: wanted.map((variantId) => ({
-      queryKey: ['kit-pack-price', variantId],
-      staleTime: 60_000,
-      queryFn: async () => {
-        const { items } = await request<{ items: Schema<'AdminProductResponse'>[] }>(
-          'GET',
-          '/admin/products',
-          { query: { variantId, limit: 1 } },
-        );
-        const found = items.flatMap((item) => item.variants).find((v) => v.id === variantId);
-        const owner = items.find((item) => item.variants.some((v) => v.id === variantId));
-        return {
-          variantId,
-          productId: owner?.id ?? '',
-          price: Number(found?.price ?? 0),
-          cost: Number(found?.cost ?? 0),
-        };
-      },
-    })),
+    queries: wanted.map((variantId) => variantInfoQuery(variantId)),
   });
   const costOf = (variantId: string) =>
     priced.find((q) => q.data?.variantId === variantId)?.data?.cost ?? 0;

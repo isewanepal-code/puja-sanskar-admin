@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { SearchSelect } from '@/components/controls';
+import { VariantSizeSelect } from '@/components/forms/variant-size-select';
 import { DraftFound, DraftSave } from '@/components/forms';
 import { Field } from '@/components/forms/field';
 import { Icon } from '@/components/icons';
@@ -15,13 +16,14 @@ import { Button, buttonVariants, IconButton } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import { codeOf, createWithFreeCode } from '@/features/kits';
-import { isApiError, request, type Schema } from '@/lib/api';
+import { isApiError, request } from '@/lib/api';
 import { formatMoney } from '@/lib/format';
 import { choices } from '@/lib/choices';
 import { routes } from '@/lib/routes';
 import { useDraft } from '@/lib/use-draft';
 import { useUnsavedGuard } from '@/lib/use-unsaved-guard';
 import { cn } from '@/lib/utils';
+import { variantInfoQuery } from '@/lib/variant-info';
 
 import type { ReminderList } from '../resources';
 
@@ -85,25 +87,7 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
     ...new Set(TIERS.flatMap((name) => packs[name].rows.map((r) => r.variantId)).filter(Boolean)),
   ];
   const priced = useQueries({
-    queries: wanted.map((variantId) => ({
-      queryKey: ['kit-pack-price', variantId],
-      staleTime: 60_000,
-      queryFn: async () => {
-        const { items } = await request<{ items: Schema<'AdminProductResponse'>[] }>(
-          'GET',
-          '/admin/products',
-          { query: { variantId, limit: 1 } },
-        );
-        const found = items.flatMap((item) => item.variants).find((v) => v.id === variantId);
-        const owner = items.find((item) => item.variants.some((v) => v.id === variantId));
-        return {
-          variantId,
-          productId: owner?.id ?? '',
-          price: Number(found?.price ?? 0),
-          cost: Number(found?.cost ?? 0),
-        };
-      },
-    })),
+    queries: wanted.map((variantId) => variantInfoQuery(variantId)),
   });
   const priceOf = (variantId: string) =>
     priced.find((q) => q.data?.variantId === variantId)?.data?.price ?? 0;
@@ -176,6 +160,40 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
 
   const copyFrom = (from: Tier) =>
     change({ rows: [...filled(packs[from].rows), ...blank(3)], on: true });
+  const [elsewhere, setElsewhere] = useState('');
+  const takeFromList = async (id: string) => {
+    setElsewhere(id);
+    if (!id) return;
+    try {
+      const lists = await queryClient.fetchQuery({
+        queryKey: ['reminderLists', 'all'],
+        queryFn: () => request<ReminderList[]>('GET', '/admin/reminder-lists'),
+        staleTime: 60_000,
+      });
+      const other = lists.find((list) => list.id === id);
+      const from =
+        other?.packages.find((p) => p.tier === tier && p.items.length > 0) ??
+        other?.packages.find((p) => p.items.length > 0);
+      if (!from) {
+        toast.error(t('takeNone'));
+        return;
+      }
+      const taken = from.items.map((item) => ({
+        variantId: item.variantId,
+        productId: item.productId,
+        quantity: String(item.quantity),
+      }));
+      const have = new Set(filled(pack.rows).map((r) => r.variantId));
+      change({
+        rows: [...filled(pack.rows), ...taken.filter((r) => !have.has(r.variantId)), ...blank(3)],
+        on: true,
+      });
+    } catch (error) {
+      toast.error(isApiError(error) ? error.message : tf('failed'));
+    } finally {
+      setElsewhere('');
+    }
+  };
 
   return (
     <div className="grid max-w-5xl gap-6">
@@ -301,6 +319,16 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
                     </Button>
                   ),
                 )}
+                <div className="w-64">
+                  <SearchSelect
+                    aria-label={t('takeFromList')}
+                    source={choices.reminderLists}
+                    exclude={existing ? [existing.id] : []}
+                    value={elsewhere}
+                    onChange={(value) => void takeFromList(String(value))}
+                    placeholder={t('takeFromList')}
+                  />
+                </div>
               </div>
               <div className="overflow-x-auto rounded-md border border-border">
                 <table className="w-full border-collapse text-sm">
@@ -308,6 +336,7 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
                     <tr>
                       <th className="w-8 px-2 py-2 text-left font-semibold">#</th>
                       <th className="px-2 py-2 text-left font-semibold">{t('item')}</th>
+                      <th className="w-44 px-2 py-2 text-left font-semibold">{t('sizeCol')}</th>
                       <th className="w-32 px-2 py-2 text-right font-semibold">{t('quantity')}</th>
                       <th className="w-24 px-2 py-2 text-right font-semibold">{t('buyPrice')}</th>
                       <th className="w-24 px-2 py-2 text-right font-semibold">{t('sellPrice')}</th>
@@ -338,6 +367,16 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
                               })
                             }
                           />
+                        </td>
+                        <td className="p-1.5">
+                          {row.variantId ? (
+                            <VariantSizeSelect
+                              label={t('sizeCol')}
+                              noStock={t('sizesNoStock')}
+                              variantId={row.variantId}
+                              onPick={(id) => changeRow(index, { variantId: id })}
+                            />
+                          ) : null}
                         </td>
                         <td className="p-1.5 text-right">
                           <QuantityStepper
@@ -373,7 +412,7 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
                   {filled(pack.rows).length > 0 ? (
                     <tfoot className="border-t border-border bg-muted/30 text-sm font-semibold">
                       <tr>
-                        <td colSpan={3} className="px-2 py-2 text-right">
+                        <td colSpan={4} className="px-2 py-2 text-right">
                           {t('sectionTotal')}
                         </td>
                         <td className="px-2 text-right text-muted-foreground tabular-nums">

@@ -4714,7 +4714,9 @@
     "remindersThisPackage": "यो प्याकेज",
     "remindersCount": "{count} सामान",
     "remindersApartNote": "यी सामान किटभन्दा अलग बिक्री हुन्छन्: किटको छुट लाग्दैन।",
-    "remindersApart": "सम्झाउने सूचीका सामान (अलग मूल्य, छुट बिना)"
+    "remindersApart": "सम्झाउने सूचीका सामान (अलग मूल्य, छुट बिना)",
+    "sizeCol": "साइज / मात्रा",
+    "sizesNoStock": "स्टकमा छैन"
   },
   "flow": {
     "step": {
@@ -5256,6 +5258,10 @@
     "removeRow": "यो लाइन हटाउनुहोस्",
     "addRows": "+ {count} सामान",
     "needItem": "कुनै प्याकेजमा कम्तीमा एउटा सामान",
-    "missing": "अझै चाहिन्छ: {list}"
+    "missing": "अझै चाहिन्छ: {list}",
+    "sizeCol": "साइज / मात्रा",
+    "sizesNoStock": "स्टकमा छैन",
+    "takeFromList": "अर्को सूचीबाट सामान तान्नुहोस्…",
+    "takeNone": "त्यो सूचीमा सामान छैन।"
   }
 }

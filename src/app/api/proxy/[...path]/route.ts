@@ -48,7 +48,8 @@ async function forward(
   if (serverEnv.TEST_MODE_ALWAYS || request.cookies.get(TEST_MODE_COOKIE)?.value === 'on') {
     headers.set('X-Test-Mode', 'on');
   }
-  const ip = request.headers.get('x-forwarded-for');
+  // Only the last address, the one our own proxy added: whatever a browser put before it is its own word.
+  const ip = request.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim();
   if (ip) headers.set('X-Forwarded-For', ip);
 
   return fetch(`${serverEnv.API_URL}/${path}${request.nextUrl.search}`, {

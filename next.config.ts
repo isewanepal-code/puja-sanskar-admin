@@ -18,7 +18,8 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${media}`,
   "font-src 'self' data:",
-  "connect-src 'self'",
+  // Safari does not count ws:// as 'self', so dev's hot-reload socket is named, or the page reloads in a loop.
+  `connect-src 'self'${isProd ? '' : ' ws://localhost:* ws://127.0.0.1:*'}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -4705,7 +4705,9 @@
     "remindersThisPackage": "This package",
     "remindersCount": "{count} items",
     "remindersApartNote": "These are sold apart from the kit: no kit discount applies.",
-    "remindersApart": "Reminder list items (priced apart, no discount)"
+    "remindersApart": "Reminder list items (priced apart, no discount)",
+    "sizeCol": "Size",
+    "sizesNoStock": "Not in stock"
   },
   "kitEdit": {
     "back": "All kits",
@@ -5424,6 +5426,10 @@
     "removeRow": "Remove this row",
     "addRows": "+ {count, plural, one {# item} other {# items}}",
     "needItem": "at least one item in a package",
-    "missing": "Still needed: {list}"
+    "missing": "Still needed: {list}",
+    "sizeCol": "Size",
+    "sizesNoStock": "Not in stock",
+    "takeFromList": "Take items from another list…",
+    "takeNone": "That list has no items."
   }
 }

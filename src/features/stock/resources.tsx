@@ -289,6 +289,13 @@ export function stockCountResource(level: Level): Resource<never> {
   };
 }
 
+function bigger(total: number, symbol: string): string | null {
+  const to: Record<string, string> = { g: 'kg', gm: 'kg', ml: 'l', mm: 'm' };
+  const next = to[symbol.toLowerCase()];
+  if (!next || total < 1000) return null;
+  return `${Math.round((total / 1000) * 1000) / 1000} ${next}`;
+}
+
 // What is in stock: the number of packs, and, when the pack has a size, how much that comes to — "11 kg"
 // with "0.44 × 25 kg" under it — so a part of a sack reads as what it holds.
 function OnHand({ level, symbols }: { level: Level; symbols: ReadonlyMap<string, string> }) {
@@ -298,10 +305,12 @@ function OnHand({ level, symbols }: { level: Level; symbols: ReadonlyMap<string,
     return <span className="font-semibold tabular-nums">{level.onHand}</span>;
   }
   const total = Math.round(level.onHand * packQuantity * 1000) / 1000;
+  const big = bigger(total, symbol);
   return (
     <div className="grid justify-items-end gap-0.5">
       <span className="font-semibold tabular-nums">
         {total} {symbol}
+        {big ? <span className="font-normal text-muted-foreground"> = {big}</span> : null}
       </span>
       <span className="text-[0.7rem] text-muted-foreground tabular-nums">
         {level.onHand} × {packQuantity} {symbol}

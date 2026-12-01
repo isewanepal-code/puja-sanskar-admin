@@ -112,11 +112,13 @@ export function RepackForm({
   const sourceMeasure = source ? measureOfPack(source) : null;
   // A bought "Sack" that does not say what it weighs, while the sizes made are weighed: ask once.
   // Loose pieces ("1 pcs") are one piece each: nothing to ask.
-  const countedItem = !['WEIGHT', 'VOLUME', 'LENGTH'].includes(product.data?.sellBy ?? 'WEIGHT');
+  const countedItem =
+    !['WEIGHT', 'VOLUME', 'LENGTH'].includes(product.data?.sellBy ?? 'WEIGHT') ||
+    (others.length > 0 && others.every((pack) => !knownMeasure(pack)));
   const looseCount = source && !source.pack ? looseCountOf(source.label, countedItem) : NaN;
   const loose = looseCount > 0;
   const needsSize =
-    Boolean(source) && !(source && knownMeasure(source)) && units.length > 0 && !loose;
+    Boolean(source) && !(source && measureOfPack(source)) && units.length > 0 && !loose;
   const largest = others.filter((pack) => measureOfPack(pack)).at(-1);
   const bigUnit = units.find((u) => ['kg', 'l', 'm'].includes(u.symbol.toLowerCase()));
   const unitChosen = sackUnit || bigUnit?.id || largest?.pack?.unit.id || units[0]?.id || '';

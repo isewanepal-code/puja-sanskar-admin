@@ -19,6 +19,7 @@ import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
 import { useDraft } from '@/lib/use-draft';
 import { useUnsavedGuard } from '@/lib/use-unsaved-guard';
+import { variantInfoQuery } from '@/lib/variant-info';
 
 import {
   repeatedRows,
@@ -210,25 +211,7 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
     ),
   ];
   const priced = useQueries({
-    queries: wanted.map((variantId) => ({
-      queryKey: ['kit-pack-price', variantId],
-      staleTime: 60_000,
-      queryFn: async () => {
-        const { items } = await request<{ items: Schema<'AdminProductResponse'>[] }>(
-          'GET',
-          '/admin/products',
-          { query: { variantId, limit: 1 } },
-        );
-        const found = items.flatMap((item) => item.variants).find((v) => v.id === variantId);
-        const owner = items.find((item) => item.variants.some((v) => v.id === variantId));
-        return {
-          variantId,
-          productId: owner?.id ?? '',
-          price: Number(found?.price ?? 0),
-          cost: Number(found?.cost ?? 0),
-        };
-      },
-    })),
+    queries: wanted.map((variantId) => variantInfoQuery(variantId)),
   });
   const priceOf = (variantId: string) =>
     priced.find((q) => q.data?.variantId === variantId)?.data?.price ?? 0;

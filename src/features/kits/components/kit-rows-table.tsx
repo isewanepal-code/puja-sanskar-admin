@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 
 import { SearchSelect } from '@/components/controls';
+import { VariantSizeSelect } from '@/components/forms/variant-size-select';
 import { Icon } from '@/components/icons';
 import { Button, IconButton } from '@/components/ui/button';
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
@@ -84,6 +85,7 @@ export function KitRowsTable({
             <tr>
               <th className="w-8 px-2 py-2 text-left font-semibold">#</th>
               <th className="px-2 py-2 text-left font-semibold">{t('pack')}</th>
+              <th className="w-44 px-2 py-2 text-left font-semibold">{t('sizeCol')}</th>
               {section === 'hawan' ? null : (
                 <th className="w-20 px-2 py-2 text-center font-semibold">{t('optional')}</th>
               )}
@@ -99,7 +101,7 @@ export function KitRowsTable({
             {list.length === 0 ? (
               <tr>
                 <td
-                  colSpan={section === 'hawan' ? 8 : 9}
+                  colSpan={section === 'hawan' ? 9 : 10}
                   className="px-3 py-4 text-center text-muted-foreground"
                 >
                   {t('noneYet')}
@@ -126,6 +128,16 @@ export function KitRowsTable({
                       })
                     }
                   />
+                </td>
+                <td className="p-1.5">
+                  {row.variantId ? (
+                    <VariantSizeSelect
+                      label={t('sizeCol')}
+                      noStock={t('sizesNoStock')}
+                      variantId={row.variantId}
+                      onPick={(id) => changeRow(index, { variantId: id })}
+                    />
+                  ) : null}
                 </td>
                 {section === 'hawan' ? null : (
                   <td className="px-2 text-center">
@@ -159,7 +171,7 @@ export function KitRowsTable({
                 <td className="px-2 text-right tabular-nums">
                   {row.variantId ? formatMoney(String(afterOf(row) ?? lineTotal(row)), 'en') : '—'}
                 </td>
-                <td className="px-1 text-center">
+                <td className="px-1 text-center whitespace-nowrap">
                   <IconButton
                     icon="trash"
                     variant="danger"
@@ -173,7 +185,7 @@ export function KitRowsTable({
           {list.length > 0 ? (
             <tfoot className="border-t border-border bg-muted/30 text-sm font-semibold">
               <tr>
-                <td colSpan={section === 'hawan' ? 3 : 4} className="px-2 py-2 text-right">
+                <td colSpan={section === 'hawan' ? 4 : 5} className="px-2 py-2 text-right">
                   {t('sectionTotal')}
                 </td>
                 <td className="px-2 text-right text-muted-foreground tabular-nums">
