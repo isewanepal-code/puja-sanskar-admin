@@ -243,12 +243,12 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
   // priced on the side and take no discount.
   const sumOf = (pick: (r: Row) => boolean) =>
     pkg.rows.filter(pick).reduce((sum, r) => sum + lineTotal(r), 0);
-  const optionalRow = (r: Row) => (r.hawan ? pkg.hawanOptional : r.optional);
+  // Whether the hawan set is optional is a note for the puja page; hawan is priced like any item.
+  const optionalRow = (r: Row) => (r.hawan ? false : r.optional);
   const itemsSum = sumOf((r) => !optionalRow(r) && !r.hawan);
   const hawanSum = sumOf((r) => !optionalRow(r) && r.hawan);
   const oldPrice = itemsSum + hawanSum;
   const optionalItemsSum = sumOf((r) => optionalRow(r) && !r.hawan);
-  const optionalHawanSum = sumOf((r) => optionalRow(r) && r.hawan);
   const off = Number(pkg.discount) || 0;
   const taken = Math.min(
     pkg.discountKind === 'PERCENT' ? (oldPrice * Math.min(off, 100)) / 100 : off,
@@ -569,9 +569,7 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
                 <div className="grid gap-1.5 rounded-md border border-border p-3 text-sm sm:col-span-2">
                   <h4 className="font-semibold">{t('calcTitle')}</h4>
                   <PriceLine label={t('itemsCompulsory')} value={itemsSum} />
-                  {pkg.hawanOptional ? null : (
-                    <PriceLine label={t('hawanCompulsory')} value={hawanSum} />
-                  )}
+                  <PriceLine label={t('hawanCompulsory')} value={hawanSum} />
                   <PriceLine label={t('beforeDiscount')} value={oldPrice} strong top />
                   <PriceLine
                     label={
@@ -589,7 +587,7 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
                   {remindersSum > 0 ? (
                     <PriceLine label={t('remindersApart')} value={remindersSum} muted top />
                   ) : null}
-                  {optionalItemsSum + optionalHawanSum > 0 ? (
+                  {optionalItemsSum > 0 ? (
                     <>
                       <PriceLine
                         label={t('optionalItemsApart')}
@@ -597,10 +595,9 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
                         muted
                         top
                       />
-                      <PriceLine label={t('optionalHawanApart')} value={optionalHawanSum} muted />
                       <PriceLine
                         label={t('withAllOptional')}
-                        value={salePrice + optionalItemsSum + optionalHawanSum + remindersSum}
+                        value={salePrice + optionalItemsSum + remindersSum}
                         muted
                       />
                     </>

@@ -46,7 +46,8 @@ export const itemsOf = (p: Pkg) =>
     .map((row) => ({
       variantId: row.variantId,
       quantity: Number(row.quantity) || 1,
-      isOptional: row.hawan ? p.hawanOptional : row.optional,
+      // The hawan set is priced and discounted like any item; "optional" is only a note on the kit.
+      isOptional: row.hawan ? false : row.optional,
       isHawan: row.hawan,
     }));
 
@@ -55,6 +56,7 @@ const packageBody = (tier: Tier, p: Pkg, s: SetShared) => ({
   images: imagesOf(p, s),
   ...discountBody(p),
   packed: p.packed,
+  hawanOptional: p.hawanOptional,
   reminderListId: p.reminderListId || null,
   items: itemsOf(p),
 });
@@ -103,6 +105,7 @@ export async function updateSet(
           pujaId: shared.pujaId || null,
           images: imagesOf(p, shared),
           reminderListId: p.reminderListId || null,
+          hawanOptional: p.hawanOptional,
           ...discountBody(p),
         },
       });

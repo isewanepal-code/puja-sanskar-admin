@@ -11727,6 +11727,8 @@ export interface components {
       isActive: boolean;
       /** @description Packed ahead of time with its own stock (made with Pack) */
       packed: boolean;
+      /** @description The puja's hawan set is optional for the customer (a note, no price effect) */
+      hawanOptional: boolean;
       sortOrder: number;
       /**
        * @description Whole kits that can be sold from the stock on hand
@@ -11850,6 +11852,11 @@ export interface components {
        * @default false
        */
       packed: boolean;
+      /**
+       * @description The puja's hawan set is optional for the customer: a note shown beside the puja, no effect on any price
+       * @default false
+       */
+      hawanOptional: boolean;
       /** @example Kapur for aarti: pure camphor tablets */
       metaTitle?: string | null;
       /** @example Pure camphor for aarti and havan, delivered home. */
@@ -11904,6 +11911,11 @@ export interface components {
        * @default false
        */
       packed: boolean;
+      /**
+       * @description The puja's hawan set is optional for the customer: a note shown beside the puja, no effect on any price
+       * @default false
+       */
+      hawanOptional: boolean;
       /** Format: uuid */
       pujaId: string;
     };
@@ -11945,6 +11957,11 @@ export interface components {
       discountAmount?: string | null;
       /** @default false */
       packed: boolean;
+      /**
+       * @description The hawan set is optional for the customer (a note only)
+       * @default false
+       */
+      hawanOptional: boolean;
       /**
        * Format: uuid
        * @description The reminder list shown with this package (its part for this tier)
@@ -12095,6 +12112,11 @@ export interface components {
        * @default false
        */
       packed: boolean;
+      /**
+       * @description The puja's hawan set is optional for the customer: a note shown beside the puja, no effect on any price
+       * @default false
+       */
+      hawanOptional: boolean;
       /** @example Kapur for aarti: pure camphor tablets */
       metaTitle?: string | null;
       /** @example Pure camphor for aarti and havan, delivered home. */

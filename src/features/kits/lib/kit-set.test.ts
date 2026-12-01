@@ -47,7 +47,7 @@ describe('packagesFromSet', () => {
     expect(packages.STANDARD.on).toBe(false);
   });
 
-  it('sets the hawan apart, optional only when all of it is', () => {
+  it('sets the hawan apart, and takes the optional note from the kit', () => {
     const line = (variantId: string, isHawan: boolean, isOptional: boolean) => ({
       id: variantId,
       sku: { variantId },
@@ -58,7 +58,12 @@ describe('packagesFromSet', () => {
     });
     const pkg = packagesFromSet([
       kit('A_BASIC', 'BASIC', {
-        items: [line('v1', false, false), line('h1', true, true), line('h2', true, true)] as never,
+        items: [
+          line('v1', false, false),
+          line('h1', true, false),
+          line('h2', true, false),
+        ] as never,
+        hawanOptional: true,
       }),
     ]).BASIC;
     expect(pkg.hawanOptional).toBe(true);

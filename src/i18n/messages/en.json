@@ -4679,7 +4679,7 @@
     "optionalItemsApart": "Optional items (priced apart, no discount)",
     "optionalHawanApart": "Optional hawan samagri (priced apart, no discount)",
     "withAllOptional": "If the shopper takes every optional one too",
-    "hawanOptional": "The whole hawan set is optional (shoppers may take it or leave it)",
+    "hawanOptional": "Hawan is not compulsory for this puja (only a note on the puja page; price and discount are not affected)",
     "sameItemTwice": "The same item is listed twice",
     "copyFrom": "Copy items from {tier}",
     "copyWarnTitle": "Replace what you chose with {tier}?",

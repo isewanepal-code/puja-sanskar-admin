@@ -41,10 +41,7 @@ export function PujaKitTable({ kits }: { kits: Kit[] }) {
           {withHawan.map((set) => (
             <p key={set.key}>
               <b>{set.lead.nameNe}:</b>{' '}
-              {set.kits.some((kit) => {
-                const h = kit.items.filter((l) => l.isHawan);
-                return h.length > 0 && h.every((l) => l.isOptional);
-              })
+              {set.kits.some((kit) => kit.hawanOptional)
                 ? t('hawanNotCompulsory')
                 : t('hawanIsCompulsory')}
             </p>
