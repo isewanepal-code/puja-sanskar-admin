@@ -177,6 +177,8 @@ function Editor({ product, more, from }: { product: Product; more: string[]; fro
     return !(Number(r.amount) > 0) || !r.unitId || badPrice(r) || isDuplicate(r);
   };
   const problem = live.some(rowBad);
+  // Every size already has its price: nothing is waiting to be filled in.
+  const allSet = live.length > 0 && live.every((r) => r.id && !badPrice(r));
   const hasDuplicate = live.some(isDuplicate);
 
   const changedExisting = rows.filter((r) => {
@@ -296,6 +298,12 @@ function Editor({ product, more, from }: { product: Product; more: string[]; fro
         </div>
       </div>
 
+      {allSet ? (
+        <p className="rounded-lg border border-success/30 bg-success/10 px-4 py-2.5 text-sm">
+          {t('allSet')}
+        </p>
+      ) : null}
+
       <div className="overflow-x-auto rounded-xl border border-border bg-card">
         <table className="w-full border-separate border-spacing-0 text-sm">
           <thead className="bg-muted/60 text-xs text-muted-foreground uppercase">
@@ -329,6 +337,11 @@ function Editor({ product, more, from }: { product: Product; more: string[]; fro
                           )}
                           {nameOf(v)}
                         </span>
+                        {v.inStock ? (
+                          <span className="ml-2 text-xs font-normal text-muted-foreground">
+                            {t('hasStock')}
+                          </span>
+                        ) : null}
                       </div>
                     ) : (
                       <div className="grid gap-2 sm:grid-cols-[6rem_9rem_11rem]">
@@ -430,7 +443,8 @@ function Editor({ product, more, from }: { product: Product; more: string[]; fro
                       <Button
                         variant="ghost"
                         size="sm"
-                        disabled={rows.length === 1 && !r.id}
+                        disabled={(rows.length === 1 && !r.id) || Boolean(v?.inStock)}
+                        title={v?.inStock ? t('hasStockKeep') : undefined}
                         onClick={() =>
                           r.id
                             ? change(r.key, { removed: true })
@@ -482,7 +496,7 @@ function Editor({ product, more, from }: { product: Product; more: string[]; fro
             save.mutate();
           }}
         >
-          {save.isPending ? tf('saving') : t('save')}
+          {save.isPending ? tf('saving') : count === 0 ? `✓ ${t('allSaved')}` : t('save')}
         </Button>
       </div>
     </section>

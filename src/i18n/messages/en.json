@@ -5259,7 +5259,11 @@
     "duplicateRow": "You already have this quantity in the table. Change its price there instead.",
     "fixRows": "Each quantity needs a price above 0; a new one also needs an amount and a unit.",
     "colCost": "Costs you",
-    "costGuess": "Worked out from the size you bought, to help you set a price"
+    "costGuess": "Worked out from the size you bought, to help you set a price",
+    "allSet": "Every size has its price. Change only what you need to; nothing is waiting to be filled in.",
+    "allSaved": "All saved",
+    "hasStock": "· has stock",
+    "hasStockKeep": "This size has stock, so it cannot be removed. Make packets of it or take the stock out first; or untick On sale."
   },
   "menuAccess": {
     "entry": "Menu entry",
