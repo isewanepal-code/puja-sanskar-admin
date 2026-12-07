@@ -1,8 +1,11 @@
 'use client';
 
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, type ReactNode } from 'react';
 
+import mark from '@/assets/brand/logo-mark.png';
+import wide from '@/assets/brand/logo-wide.png';
 import { Icon } from '@/components/icons';
 import type { NavGroup, NavSection } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
@@ -22,8 +25,6 @@ const currentHref = (pathname: string, groups: NavGroup[]) =>
     .flatMap((group) => group.sections.map((section) => section.href))
     .filter((href) => isActive(pathname, href))
     .sort((a, b) => b.length - a.length)[0];
-
-const initial = siteConfig.name.slice(0, 1);
 
 const OPEN_KEY = 'ps-sidebar-open';
 
@@ -145,17 +146,24 @@ export function Sidebar({
             title={siteConfig.name}
             className="flex min-w-0 items-center gap-2.5"
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-md bg-primary font-heading text-sm font-semibold text-primary-foreground">
-              {initial}
-            </span>
-            <span
+            {/* The logo is red on clear, so it keeps a light plate when the panel is dark. */}
+            <Image
+              src={wide}
+              alt={siteConfig.name}
+              priority
               className={cn(
-                'truncate font-heading text-[0.95rem] font-semibold text-foreground',
+                'h-11 w-auto rounded-md dark:bg-[#fffaf3] dark:px-2 dark:py-0.5',
                 collapsed && 'md:hidden',
               )}
-            >
-              {siteConfig.name}
-            </span>
+            />
+            <Image
+              src={mark}
+              alt={siteConfig.name}
+              className={cn(
+                'hidden size-10 shrink-0 rounded-md dark:bg-[#fffaf3]',
+                collapsed && 'md:block',
+              )}
+            />
           </Link>
         </div>
         <nav

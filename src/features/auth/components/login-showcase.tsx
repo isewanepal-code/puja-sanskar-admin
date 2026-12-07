@@ -1,5 +1,7 @@
+import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 
+import full from '@/assets/brand/logo-full.png';
 import { Icon, type IconName } from '@/components/icons';
 
 const AREAS: { icon: IconName; key: 'catalogue' | 'orders' | 'counter' | 'money' }[] = [
@@ -9,7 +11,7 @@ const AREAS: { icon: IconName; key: 'catalogue' | 'orders' | 'counter' | 'money'
   { icon: 'coin', key: 'money' },
 ];
 
-// The left of the sign-in page: what the panel runs, over a quiet diya-light backdrop.
+// The left of the sign-in page: what the panel runs, over a quiet lamp-light backdrop.
 export async function LoginShowcase() {
   const t = await getTranslations('login.showcase');
 
@@ -33,11 +35,8 @@ export async function LoginShowcase() {
         className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_top_left,rgb(255_255_255/0.14),transparent_55%)]"
       />
 
-      <div className="flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-xl bg-white/15 ring-1 ring-white/25">
-          <Icon name="diya" size={24} aria-hidden="true" />
-        </span>
-        <span className="font-heading text-xl font-semibold tracking-wide">{t('brand')}</span>
+      <div className="w-fit rounded-2xl bg-[#fffaf3] px-5 py-4 shadow-lg">
+        <Image src={full} alt={t('brand')} priority className="h-auto w-72" />
       </div>
 
       <div className="grid max-w-lg gap-8">
