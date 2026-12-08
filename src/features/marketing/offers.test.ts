@@ -20,6 +20,7 @@ const offer = {
   dayFromMinute: 9 * 60,
   dayToMinute: 21 * 60,
   festivalId: null,
+  leadDays: 0,
   alone: { kind: 'PRICE', value: '75.00' },
   withKit: { kind: 'PERCENT', value: '12.00' },
   allowCoupons: false,

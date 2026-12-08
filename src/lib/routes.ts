@@ -67,6 +67,7 @@ export const routes = {
   stories: () => '/content/stories',
   media: () => '/content/media',
   festivals: () => '/content/festivals',
+  patro: () => '/content/patro',
   articles: () => '/content/articles',
   banners: () => '/content/banners',
   homeSections: () => '/content/home-rows',

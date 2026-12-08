@@ -19,3 +19,4 @@ export {
   reviewsResource,
 } from './editorial';
 export { faqsResource, storiesResource } from './resources';
+export { PatroScreen } from './components/patro-screen';

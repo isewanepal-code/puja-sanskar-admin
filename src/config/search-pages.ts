@@ -61,6 +61,7 @@ export const searchPages: SearchPage[] = [
   page('stories', 'stories', 'content', 'catalogue:read'),
   page('media', 'media', 'images photos files upload', 'catalogue:read'),
   page('festivals', 'festivals', 'calendar event', 'catalogue:read'),
+  page('patro', 'patro', 'calendar miti tithi ekadashi', 'catalogue:read'),
   page('articles', 'articles', 'blog', 'catalogue:read'),
   page('banners', 'banners', 'home slider offer', 'catalogue:read'),
   page('homeSections', 'homeSections', 'homepage rows', 'catalogue:read'),

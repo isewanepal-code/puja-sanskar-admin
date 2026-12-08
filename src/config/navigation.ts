@@ -57,6 +57,7 @@ export type NavSection = {
     | 'mantras'
     | 'pujaLevels'
     | 'festivals'
+    | 'patro'
     | 'salesBook'
     | 'vat'
     | 'dayBook'
@@ -168,6 +169,13 @@ export const navigation: NavGroup[] = [
         key: 'pujaLevels',
         href: routes.pujaLevels(),
         icon: 'list',
+        permission: 'catalogue:read',
+        sub: 'pujaKnowledge',
+      },
+      {
+        key: 'patro',
+        href: routes.patro(),
+        icon: 'calendar',
         permission: 'catalogue:read',
         sub: 'pujaKnowledge',
       },

@@ -46,6 +46,7 @@ describe('can', () => {
       'mantras',
       'ritualTypes',
       'pujaLevels',
+      'patro',
       'festivals',
       'addItem',
       'sellPrice',

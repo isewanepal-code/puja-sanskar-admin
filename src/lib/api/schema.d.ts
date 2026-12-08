@@ -3661,6 +3661,108 @@ export interface paths {
     patch: operations['AdminReminderListController_update'];
     trace?: never;
   };
+  '/api/v1/calendar/today': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Today in the patro, with the next ekadashi */
+    get: operations['CalendarController_today'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/calendar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** A Nepali month, day by day */
+    get: operations['CalendarController_month'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/calendar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** A Nepali month as imported */
+    get: operations['AdminCalendarController_month'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/calendar/import': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Import or replace one Nepali month */
+    post: operations['AdminCalendarController_import'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/calendar/match-festivals': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Take festival dates of a year from the patro */
+    post: operations['AdminCalendarController_match'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/calendar/{date}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Correct one day */
+    patch: operations['AdminCalendarController_save'];
+    trace?: never;
+  };
   '/api/v1/festivals': {
     parameters: {
       query?: never;
@@ -10143,6 +10245,7 @@ export interface components {
       dayToMinute: number | null;
       /** Format: uuid */
       festivalId: string | null;
+      leadDays: number;
       alone: components['schemas']['OfferRuleResponse'] | null;
       withKit: components['schemas']['OfferRuleResponse'] | null;
       allowCoupons: boolean;
@@ -10251,6 +10354,11 @@ export interface components {
        * @description On only while this festival is
        */
       festivalId?: string | null;
+      /**
+       * @description Days before its festival that the offer already runs
+       * @example 7
+       */
+      leadDays?: number;
       /** @description What an item costs bought on its own */
       alone?: components['schemas']['OfferRuleDto'] | null;
       /** @description What an item costs when a kit is in the cart */
@@ -10296,6 +10404,11 @@ export interface components {
        * @description On only while this festival is
        */
       festivalId?: string | null;
+      /**
+       * @description Days before its festival that the offer already runs
+       * @example 7
+       */
+      leadDays?: number;
       /** @description What an item costs bought on its own */
       alone?: components['schemas']['OfferRuleDto'] | null;
       /** @description What an item costs when a kit is in the cart */
@@ -12269,6 +12382,67 @@ export interface components {
       /** @description Replaces every package; leave out to keep them */
       packages?: components['schemas']['ReminderPackageDto'][];
     };
+    CalendarDayResponse: {
+      /** @example 2026-11-20 */
+      date: string;
+      /** @example 2083-08-04 */
+      bsDate: string;
+      tithi: string | null;
+      events: string[];
+      isHoliday: boolean;
+    };
+    TodayResponse: {
+      /** @example 2026-11-20 */
+      date: string;
+      /** @example 2083-08-04 */
+      bsDate: string;
+      tithi: string | null;
+      events: string[];
+      isHoliday: boolean;
+      nextEkadashi: components['schemas']['CalendarDayResponse'] | null;
+    };
+    CalendarImportResponse: {
+      days: number;
+    };
+    ImportedDayDto: {
+      /** @example एकादशी */
+      tithi?: string | null;
+      /** @example हरिबोधिनी एकादशी, तुलसी विवाह */
+      events?: string | null;
+      isHoliday?: boolean;
+      /**
+       * @description Day of the Bikram Sambat month
+       * @example 4
+       */
+      day: number;
+    };
+    ImportMonthDto: {
+      /** @example 2083 */
+      year: number;
+      /** @example 8 */
+      month: number;
+      days: components['schemas']['ImportedDayDto'][];
+    };
+    MatchedFestivalResponse: {
+      nameNe: string;
+      startsOn: string;
+      endsOn: string;
+    };
+    FestivalMatchResponse: {
+      matched: components['schemas']['MatchedFestivalResponse'][];
+      unmatched: string[];
+    };
+    MatchFestivalsDto: {
+      /** @example 2083 */
+      year: number;
+    };
+    CalendarDayDto: {
+      /** @example एकादशी */
+      tithi?: string | null;
+      /** @example हरिबोधिनी एकादशी, तुलसी विवाह */
+      events?: string | null;
+      isHoliday?: boolean;
+    };
     OccurrenceResponse: {
       /**
        * Format: date
@@ -13608,6 +13782,11 @@ export interface components {
        */
       couponCode?: string;
       /**
+       * @description The cart subtotal the customer saw; checkout stops if prices moved since
+       * @example 1250.00
+       */
+      expectedSubtotal?: string;
+      /**
        * @description A pandit's code
        * @example PANDIT-RAM
        */
@@ -14713,6 +14892,11 @@ export interface components {
        * @enum {string}
        */
       paymentPlan: 'PAY_NOW' | 'CASH_ON_DELIVERY' | 'SOMEONE_ELSE';
+      /**
+       * @description The cart subtotal the customer saw; checkout stops if prices moved since
+       * @example 1250.00
+       */
+      expectedSubtotal?: string;
       /**
        * @description A pandit's code
        * @example PANDIT-RAM
@@ -34390,6 +34574,302 @@ export interface operations {
       };
       /** @description UNPROCESSABLE_ENTITY */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  CalendarController_today: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['TodayResponse'];
+          };
+        };
+      };
+    };
+  };
+  CalendarController_month: {
+    parameters: {
+      query?: {
+        /** @description Bikram Sambat month; this month when left out */
+        month?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['CalendarDayResponse'][];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCalendarController_month: {
+    parameters: {
+      query?: {
+        /** @description Bikram Sambat month; this month when left out */
+        month?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['CalendarDayResponse'][];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCalendarController_import: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ImportMonthDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['CalendarImportResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCalendarController_match: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MatchFestivalsDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['FestivalMatchResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCalendarController_save: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        date: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CalendarDayDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['CalendarDayResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
         headers: {
           [name: string]: unknown;
         };

@@ -284,6 +284,7 @@ export function offersResource(name: Name): Resource<Offer> {
       { name: 'dayFrom', kind: 'time', showWhen: (v) => v.schedule === 'WEEKLY' },
       { name: 'dayTo', kind: 'time', showWhen: (v) => v.schedule === 'WEEKLY' },
       { name: 'festivalId', kind: 'select', optionsFrom: choices.festivals },
+      { name: 'leadDays', kind: 'number', defaultValue: '7' },
       ...rule('alone'),
       ...rule('withKit'),
       { name: 'kitTiers', kind: 'textarea', wide: true, codec: tiersCodec },

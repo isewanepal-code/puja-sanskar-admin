@@ -187,7 +187,8 @@
       "losses": "Damaged and lost",
       "newPuja": "+ New puja",
       "newKit": "+ New kit",
-      "reminderLists": "Reminder lists"
+      "reminderLists": "Reminder lists",
+      "patro": "Calendar"
     },
     "changePassword": "Change password",
     "groups": {
@@ -290,7 +291,8 @@
       "losses": "Everything written off: damaged, expired, lost or spilled stock, with its cost.",
       "newPuja": "Add a puja: its name, group and the details shown on the website.",
       "newKit": "Make a kit for a puja: choose its items, prices and discount.",
-      "reminderLists": "Lists of things to remind the shopper of beside a kit (fruit, flowers…), each with a Basic, Standard and Premium package. A kit picks one."
+      "reminderLists": "Lists of things to remind the shopper of beside a kit (fruit, flowers…), each with a Basic, Standard and Premium package. A kit picks one.",
+      "patro": "Dates, tithi and events. Import once a year."
     },
     "sectionHint": {
       "dashboard": "Today's summary",
@@ -2609,7 +2611,8 @@
         "leaveOutKitIds": "Leave out these kits",
         "leaveOutGroupIds": "Leave out these groups",
         "variantIds": "Particular packs (a colour or size)",
-        "more": "Show more options"
+        "more": "Show more options",
+        "leadDays": "Days before"
       },
       "hints": {
         "code": "Capital letters, digits or _. It cannot change later.",
@@ -2622,7 +2625,8 @@
         "kitTiers": "One per line: 2: 10%  ·  3: 15%. From that many kits, that much off each kit.",
         "allowCoupons": "Off: a coupon is not taken on the items this offer prices.",
         "everything": "Or choose what it covers below.",
-        "variantIds": "An offer on only these packs, such as one colour and size."
+        "variantIds": "An offer on only these packs, such as one colour and size.",
+        "leadDays": "How many days before the festival the offer starts."
       },
       "sections": {
         "when": "1 · When",
@@ -2950,7 +2954,8 @@
       "banners": "Banners",
       "homeSections": "Home rows",
       "reviews": "Reviews",
-      "menus": "Menus"
+      "menus": "Menus",
+      "patro": "Calendar"
     }
   },
   "marketing": {
@@ -3768,7 +3773,8 @@
       "dataTools": "Data tools",
       "offers": "Offers",
       "priceGroups": "Price groups",
-      "optionTypes": "Options"
+      "optionTypes": "Options",
+      "patro": "Calendar"
     },
     "pageGroups": {
       "dashboard": "Overview",
@@ -3825,7 +3831,8 @@
       "branches": "Setup",
       "staff": "Setup",
       "activity": "Setup",
-      "dataTools": "Setup"
+      "dataTools": "Setup",
+      "patro": "Website"
     }
   },
   "kitPrice": {
@@ -4232,7 +4239,8 @@
       "barcode": "The barcode printed on the packet. Scanning it at the counter opens this pack. Each pack has its own.",
       "shelfLocation": "Where this item is kept in the shop (rack or shelf). Makes it easy to find.",
       "packed": "On: the kit is packed ahead of time. Pressing \"Pack kits\" takes the items off the shelf once and the kit gets its own count. Even when an item runs out, a packed kit can still be sold. Off: the items are taken from the shelf when the kit is sold.",
-      "openingHours": "Shown on the website footer and contact page."
+      "openingHours": "Shown on the website footer and contact page.",
+      "leadDays": "How many days before the festival the offer starts."
     },
     "kind": {
       "text": "Write here",
@@ -5442,5 +5450,27 @@
     "sizesNoStock": "Not in stock",
     "takeFromList": "Take items from another list…",
     "takeNone": "That list has no items."
+  },
+  "patro": {
+    "help": "Import the monthly patro .json files (all 12 at once is fine), then take the festival dates.",
+    "year": "Year (BS)",
+    "month": "Month",
+    "import": "Import files",
+    "match": "Take festival dates",
+    "imported": "Imported {count} month(s)",
+    "unreadable": "That is not a patro file",
+    "failed": "That did not work, try again",
+    "saved": "Saved",
+    "matched": "Added {count} festival date(s)",
+    "unmatched": "Not found (add the patro wording as an alias)",
+    "day": "Day",
+    "date": "AD date",
+    "tithi": "Tithi",
+    "events": "Events",
+    "edit": "Edit",
+    "holiday": "Holiday",
+    "save": "Save",
+    "loading": "Loading…",
+    "empty": "This month is not imported yet."
   }
 }
