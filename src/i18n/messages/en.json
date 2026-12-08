@@ -1743,7 +1743,8 @@
       },
       "placements": {
         "HOME_HERO": "Home, top",
-        "HOME_STRIP": "Home, strip"
+        "HOME_STRIP": "Home, strip",
+        "FOOTER_PAYMENT": "Footer, payment logo"
       },
       "about": "The big photos on the home page and their links."
     },

@@ -2578,7 +2578,8 @@
       },
       "placements": {
         "HOME_HERO": "गृहपृष्ठ, माथि",
-        "HOME_STRIP": "गृहपृष्ठ, पट्टी"
+        "HOME_STRIP": "गृहपृष्ठ, पट्टी",
+        "FOOTER_PAYMENT": "तल (footer), भुक्तानी logo"
       },
       "about": "गृहपृष्ठका ठूला फोटो र तिनका लिंक।"
     },

@@ -20,7 +20,7 @@ const HTML_KIND = 'html' as const;
 const ARTICLE_TYPES = ['GUIDE', 'PAGE', 'BLOG'] as const;
 const ARTICLE_STATUSES = ['DRAFT', 'PUBLISHED', 'ARCHIVED'] as const;
 const VERIFY_STATUSES = ['UNVERIFIED', 'REVIEWED', 'VERIFIED'] as const;
-const PLACEMENTS = ['HOME_HERO', 'HOME_STRIP'] as const;
+const PLACEMENTS = ['HOME_HERO', 'HOME_STRIP', 'FOOTER_PAYMENT'] as const;
 const SECTION_KINDS = ['PRODUCTS', 'KITS', 'PUJAS'] as const;
 
 const named = (ne: string, en?: string | null) => (

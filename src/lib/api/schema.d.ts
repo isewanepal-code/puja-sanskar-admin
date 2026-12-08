@@ -15346,7 +15346,7 @@ export interface components {
       /** @example /kits/dashain-kit */
       linkUrl: string | null;
       /** @enum {string} */
-      placement: 'HOME_HERO' | 'HOME_STRIP';
+      placement: 'HOME_HERO' | 'HOME_STRIP' | 'FOOTER_PAYMENT';
     };
     SearchCardResponse: {
       /** @enum {string} */
@@ -15406,7 +15406,7 @@ export interface components {
       /** @example /kits/dashain-kit */
       linkUrl: string | null;
       /** @enum {string} */
-      placement: 'HOME_HERO' | 'HOME_STRIP';
+      placement: 'HOME_HERO' | 'HOME_STRIP' | 'FOOTER_PAYMENT';
       schedule: components['schemas']['ScheduleFields'];
     };
     CreateBannerDto: {
@@ -15430,7 +15430,7 @@ export interface components {
        */
       linkUrl?: string | null;
       /** @enum {string} */
-      placement: 'HOME_HERO' | 'HOME_STRIP';
+      placement: 'HOME_HERO' | 'HOME_STRIP' | 'FOOTER_PAYMENT';
     };
     UpdateBannerDto: {
       /** @default true */
@@ -15453,7 +15453,7 @@ export interface components {
        */
       linkUrl?: string | null;
       /** @enum {string} */
-      placement?: 'HOME_HERO' | 'HOME_STRIP';
+      placement?: 'HOME_HERO' | 'HOME_STRIP' | 'FOOTER_PAYMENT';
     };
     AdminHomeSectionResponse: {
       /** Format: uuid */
