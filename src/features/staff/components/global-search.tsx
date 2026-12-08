@@ -12,7 +12,10 @@ import { can } from '@/config/permissions';
 import { request, type Schema } from '@/lib/api';
 import { routes } from '@/lib/routes';
 
-type Group = 'pages' | 'products' | 'kits' | 'pujas' | 'orders' | 'customers' | 'suppliers';
+import { matchIn } from '../content-match';
+
+type Group =
+  'pages' | 'website' | 'products' | 'kits' | 'pujas' | 'orders' | 'customers' | 'suppliers';
 
 type Result = {
   id: string;
@@ -29,6 +32,7 @@ type PageKey = Parameters<ReturnType<typeof useTranslations<'search'>>>[0];
 const LIMIT = 5;
 const ICONS: Record<Group, IconName> = {
   pages: 'grid',
+  website: 'store',
   products: 'leaf',
   kits: 'gift',
   pujas: 'temple',
@@ -40,6 +44,45 @@ const ICONS: Record<Group, IconName> = {
 // Where a record opens: its list, filtered to it, with its form already open.
 const open = (path: string, id: string, find: string) =>
   `${path}?${new URLSearchParams({ open: id, q: find })}`;
+
+// Everything the website shows that is set up in the panel, and the screen that changes it.
+const WEBSITE = [
+  { page: 'businessProfile', path: '/admin/billing/profile', permission: 'settings:manage' },
+  { page: 'faqs', path: '/admin/faqs', permission: 'catalogue:read' },
+  { page: 'menus', path: '/admin/menu-items', permission: 'catalogue:read' },
+  { page: 'banners', path: '/admin/banners', permission: 'catalogue:read' },
+  { page: 'deliveryZones', path: '/admin/delivery-zones', permission: 'settings:manage' },
+] as const;
+
+type Found = { page: (typeof WEBSITE)[number]['page']; key: string; value: string; href: string };
+
+async function findOnWebsite(query: string, granted: readonly string[]): Promise<Found[]> {
+  const lists = await Promise.all(
+    WEBSITE.filter((source) => can(granted, source.permission)).map(async (source) => {
+      const data = await request<unknown>('GET', source.path).catch(() => null);
+      const rows: unknown[] = Array.isArray(data)
+        ? data
+        : ((data as Page<unknown> | null)?.items ?? (data ? [data] : []));
+      return rows
+        .flatMap((row, index) => {
+          const match = matchIn(row, query);
+          if (!match) return [];
+          const id = (row as { id?: string }).id;
+          const path = (routes[source.page] as () => string)();
+          return [
+            {
+              page: source.page,
+              key: `${source.page}-${id ?? index}`,
+              value: match.value,
+              href: id ? open(path, id, match.value.slice(0, 40)) : path,
+            },
+          ];
+        })
+        .slice(0, LIMIT);
+    }),
+  );
+  return lists.flat();
+}
 
 async function find(query: string, granted: readonly string[]): Promise<Result[]> {
   const ask = <T,>(path: string, allowed: boolean) =>
@@ -166,7 +209,22 @@ export function GlobalSearch({ permissions }: { permissions: readonly string[] }
     staleTime: 15_000,
   });
 
-  const results = [...pages, ...(records.data ?? [])];
+  const website = useQuery({
+    queryKey: ['global-search-website', query],
+    queryFn: () => findOnWebsite(query, permissions),
+    enabled: shown && query.length >= 2,
+    staleTime: 15_000,
+  });
+  const onWebsite: Result[] = (website.data ?? []).map((found) => ({
+    id: `w-${found.key}`,
+    group: 'website',
+    title: found.value,
+    hint: t(`pages.${found.page}` as PageKey),
+    href: found.href,
+    icon: ICONS.website,
+  }));
+
+  const results = [...pages, ...onWebsite, ...(records.data ?? [])];
   const current = Math.min(active, Math.max(0, results.length - 1));
 
   const go = (result: Result | undefined) => {
@@ -187,7 +245,7 @@ export function GlobalSearch({ permissions }: { permissions: readonly string[] }
   };
 
   const groups = (
-    ['pages', 'products', 'kits', 'pujas', 'orders', 'customers', 'suppliers'] as const
+    ['pages', 'website', 'products', 'kits', 'pujas', 'orders', 'customers', 'suppliers'] as const
   )
     .map((group) => ({ group, items: results.filter((result) => result.group === group) }))
     .filter(({ items }) => items.length > 0);
@@ -240,7 +298,7 @@ export function GlobalSearch({ permissions }: { permissions: readonly string[] }
             <div className="max-h-[56vh] overflow-y-auto p-2">
               {query.length < 2 && pages.length === 0 ? (
                 <p className="px-3 py-6 text-center text-sm text-muted-foreground">{t('start')}</p>
-              ) : results.length === 0 && !records.isFetching ? (
+              ) : results.length === 0 && !records.isFetching && !website.isFetching ? (
                 <p className="px-3 py-6 text-center text-sm text-muted-foreground">
                   {t('empty', { query })}
                 </p>

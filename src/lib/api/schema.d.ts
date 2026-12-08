@@ -1292,6 +1292,60 @@ export interface paths {
     patch: operations['AdminSourceController_update'];
     trace?: never;
   };
+  '/api/v1/admin/usage/product/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Where an item is used
+     * @description Groups, offers, kits, orders, bills, stock, reviews and "goes with" links. An item used anywhere that matters cannot be deleted: archive it, or take it out first.
+     */
+    get: operations['AdminUsageController_product'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/usage/kit/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Where a kit is used */
+    get: operations['AdminUsageController_kit'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/usage/group/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Where an item group is used */
+    get: operations['AdminUsageController_group'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/materials': {
     parameters: {
       query?: never;
@@ -2563,60 +2617,6 @@ export interface paths {
      * @description Groups switched on and shown on the website, with what is on sale in each and in the groups inside it. Pass the slug as `group` to the product and kit lists.
      */
     get: operations['PriceGroupController_list'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/admin/usage/product/{id}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Where an item is used
-     * @description Groups, offers, kits, orders, bills, stock, reviews and "goes with" links. An item used anywhere that matters cannot be deleted: archive it, or take it out first.
-     */
-    get: operations['AdminUsageController_product'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/admin/usage/kit/{id}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Where a kit is used */
-    get: operations['AdminUsageController_kit'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/admin/usage/group/{id}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Where an item group is used */
-    get: operations['AdminUsageController_group'];
     put?: never;
     post?: never;
     delete?: never;
@@ -8000,6 +8000,36 @@ export interface components {
       /** @default true */
       isActive: boolean;
     };
+    UsageLineResponse: {
+      /** @enum {string} */
+      kind:
+        | 'GROUP'
+        | 'OFFER'
+        | 'KIT'
+        | 'ORDER'
+        | 'PURCHASE'
+        | 'STOCK'
+        | 'REVIEW'
+        | 'PAIRING'
+        | 'PARENT_GROUP'
+        | 'WISHLIST'
+        | 'BRAND_ITEM';
+      /** @example 2 */
+      count: number;
+      /**
+       * @example [
+       *       "Teej samagri"
+       *     ]
+       */
+      names: string[];
+      /** @description Whether this alone stops it being deleted */
+      blocks: boolean;
+    };
+    UsageResponse: {
+      /** @description False while it is used somewhere that matters */
+      canDelete: boolean;
+      lines: components['schemas']['UsageLineResponse'][];
+    };
     CategorySummary: {
       /** Format: uuid */
       id: string;
@@ -10023,6 +10053,11 @@ export interface components {
       nameNe: string | null;
       /** @example Camphor */
       subtitle: string | null;
+      /**
+       * @description Kits: the kit's package
+       * @example BASIC
+       */
+      tier: string | null;
       imageUrl: string | null;
       /**
        * @description Products: cheapest pack
@@ -10467,36 +10502,6 @@ export interface components {
       kitCount: number;
       /** @description The groups it is inside that are shown too, by slug */
       parentSlugs: string[];
-    };
-    UsageLineResponse: {
-      /** @enum {string} */
-      kind:
-        | 'GROUP'
-        | 'OFFER'
-        | 'KIT'
-        | 'ORDER'
-        | 'PURCHASE'
-        | 'STOCK'
-        | 'REVIEW'
-        | 'PAIRING'
-        | 'PARENT_GROUP'
-        | 'WISHLIST'
-        | 'BRAND_ITEM';
-      /** @example 2 */
-      count: number;
-      /**
-       * @example [
-       *       "Teej samagri"
-       *     ]
-       */
-      names: string[];
-      /** @description Whether this alone stops it being deleted */
-      blocks: boolean;
-    };
-    UsageResponse: {
-      /** @description False while it is used somewhere that matters */
-      canDelete: boolean;
-      lines: components['schemas']['UsageLineResponse'][];
     };
     RowIssueResponse: {
       /** @example Unit_Master */
@@ -12883,6 +12888,7 @@ export interface components {
       messengerPage: string | null;
       /** @example +9779801234567 */
       viberNumber: string | null;
+      openingHours: string | null;
       /** Format: date-time */
       updatedAt: string;
     };
@@ -12914,6 +12920,8 @@ export interface components {
       messengerPage?: string | null;
       /** @example +9779801234567 */
       viberNumber?: string | null;
+      /** @example आइतबार–शुक्रबार, बिहान ८ – बेलुका ७ */
+      openingHours?: string | null;
     };
     SettlementResponse: {
       /**
@@ -13281,6 +13289,18 @@ export interface components {
       /** @description Pay-now QR while something is due */
       qr: components['schemas']['PaymentQrResponse'] | null;
     };
+    CashOnDeliveryOptionResponse: {
+      /**
+       * @description Deliveries only, never pickup
+       * @example true
+       */
+      enabled: boolean;
+      /**
+       * @description Largest total that may be paid in cash; null for no limit
+       * @example 5000.00
+       */
+      max: string | null;
+    };
     AppliedDiscountResponse: {
       /** @enum {string} */
       source: 'KIT' | 'AUTOMATIC' | 'COUPON' | 'REFERRAL' | 'COUNTER';
@@ -13363,6 +13383,7 @@ export interface components {
       currency: string;
       /** @description False while an item is not on sale or not in stock */
       canCheckout: boolean;
+      cashOnDelivery: components['schemas']['CashOnDeliveryOptionResponse'];
       account: components['schemas']['PricedChoiceResponse'];
       quickPay: components['schemas']['QuickPayOptionResponse'];
       share: components['schemas']['ShareOptionResponse'];
@@ -13671,6 +13692,7 @@ export interface components {
       /** @example 601234567 */
       panNumber: string | null;
       vatRegistered: boolean;
+      openingHours: string | null;
       chat: components['schemas']['ShopChatResponse'];
     };
     MoneyAccountResponse: {
@@ -14935,6 +14957,8 @@ export interface components {
       slug: string;
       /** @example PANDIT-RAM */
       referralCode: string;
+      /** @enum {string} */
+      kind: 'PANDIT' | 'ASTROLOGER';
       /** @example Pt. Ramprasad Adhikari */
       nameEn: string;
       /** @example पं. रामप्रसाद अधिकारी */
@@ -14974,6 +14998,8 @@ export interface components {
       slug: string;
       /** @example PANDIT-RAM */
       referralCode: string;
+      /** @enum {string} */
+      kind: 'PANDIT' | 'ASTROLOGER';
       /** @example Pt. Ramprasad Adhikari */
       nameEn: string;
       /** @example पं. रामप्रसाद अधिकारी */
@@ -15012,6 +15038,8 @@ export interface components {
       slug: string;
       /** @example PANDIT-RAM */
       referralCode: string;
+      /** @enum {string} */
+      kind: 'PANDIT' | 'ASTROLOGER';
       /** @example Pt. Ramprasad Adhikari */
       nameEn: string;
       /** @example पं. रामप्रसाद अधिकारी */
@@ -15069,6 +15097,11 @@ export interface components {
       slug?: string;
       /** @example PANDIT-RAM */
       referralCode: string;
+      /**
+       * @default PANDIT
+       * @enum {string}
+       */
+      kind: 'PANDIT' | 'ASTROLOGER';
       /** @example Pt. Ramprasad Adhikari */
       nameEn: string;
       /** @example पं. रामप्रसाद अधिकारी */
@@ -15107,6 +15140,11 @@ export interface components {
     UpdatePanditDto: {
       /** @description Generated from nameEn when omitted */
       slug?: string;
+      /**
+       * @default PANDIT
+       * @enum {string}
+       */
+      kind: 'PANDIT' | 'ASTROLOGER';
       /** @example Pt. Ramprasad Adhikari */
       nameEn?: string;
       /** @example पं. रामप्रसाद अधिकारी */
@@ -15366,6 +15404,11 @@ export interface components {
       nameNe: string | null;
       /** @example Camphor */
       subtitle: string | null;
+      /**
+       * @description Kits: the kit's package
+       * @example BASIC
+       */
+      tier: string | null;
       imageUrl: string | null;
       /**
        * @description Products: cheapest pack
@@ -22501,6 +22544,168 @@ export interface operations {
       };
     };
   };
+  AdminUsageController_product: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['UsageResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminUsageController_kit: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['UsageResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminUsageController_group: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['UsageResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
   MaterialController_list: {
     parameters: {
       query?: {
@@ -29063,168 +29268,6 @@ export interface operations {
             message: string;
             data: components['schemas']['PublicGroupResponse'][];
           };
-        };
-      };
-    };
-  };
-  AdminUsageController_product: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            /** @example true */
-            success: boolean;
-            /** @example Request successful */
-            message: string;
-            data: components['schemas']['UsageResponse'];
-          };
-        };
-      };
-      /** @description BAD_REQUEST */
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description UNAUTHORIZED */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description FORBIDDEN */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AdminUsageController_kit: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            /** @example true */
-            success: boolean;
-            /** @example Request successful */
-            message: string;
-            data: components['schemas']['UsageResponse'];
-          };
-        };
-      };
-      /** @description BAD_REQUEST */
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description UNAUTHORIZED */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description FORBIDDEN */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AdminUsageController_group: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            /** @example true */
-            success: boolean;
-            /** @example Request successful */
-            message: string;
-            data: components['schemas']['UsageResponse'];
-          };
-        };
-      };
-      /** @description BAD_REQUEST */
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description UNAUTHORIZED */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description FORBIDDEN */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
         };
       };
     };

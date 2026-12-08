@@ -35,6 +35,7 @@ export const businessProfileResource = record('businessProfile', '/admin/billing
   { name: 'whatsappNumber', kind: 'text', pattern: PHONE, section: 'chat' },
   { name: 'viberNumber', kind: 'text', pattern: PHONE },
   { name: 'messengerPage', kind: 'text' },
+  { name: 'openingHours', kind: 'text', max: 120, wide: true },
 ]);
 
 // How the shop prices, discounts, delivers and rounds; one record, changed by settings:manage.

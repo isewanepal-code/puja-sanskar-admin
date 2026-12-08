@@ -1046,7 +1046,8 @@
         "metaTitle": "Search title",
         "metaDescription": "Search description",
         "customerDiscountKind": "Family's discount",
-        "customerDiscountValue": "Discount (% or Rs)"
+        "customerDiscountValue": "Discount (% or Rs)",
+        "kind": "Type"
       },
       "hints": {
         "referralCode": "Customers type it at checkout, such as PANDIT-RAM.",
@@ -1054,7 +1055,8 @@
         "bioEn": "HTML is kept as written: paragraph (p), line break (br), bold (strong) and list (ul, li) tags.",
         "metaTitle": "Shown as the title in search results; up to 70 characters. The name is used when empty.",
         "metaDescription": "Shown under the title in search results; up to 160 characters.",
-        "customerDiscountValue": "Percent off the order (after other discounts), or flat rupees off it."
+        "customerDiscountValue": "Percent off the order (after other discounts), or flat rupees off it.",
+        "kind": "Type"
       },
       "sections": {
         "terms": "Discount and commission",
@@ -1992,7 +1994,8 @@
         "billFooter": "Bill footer",
         "whatsappNumber": "WhatsApp number",
         "viberNumber": "Viber number",
-        "messengerPage": "Messenger page"
+        "messengerPage": "Messenger page",
+        "openingHours": "Opening hours"
       },
       "hints": {
         "vatRegistered": "Bills become tax invoices with 13% VAT shown apart.",
@@ -3703,7 +3706,8 @@
       "pujas": "Pujas",
       "orders": "Orders",
       "customers": "Customers",
-      "suppliers": "Suppliers"
+      "suppliers": "Suppliers",
+      "website": "Shown on the website"
     },
     "kitIn": "in {puja}",
     "pages": {
@@ -4027,7 +4031,8 @@
       "defaultSupplierId": "Choose…",
       "barcode": "e.g. 8901234567890",
       "shelfLocation": "e.g. Rack 3, shelf B",
-      "packed": ""
+      "packed": "",
+      "openingHours": "e.g. Sun–Fri, 8am – 7pm"
     },
     "help": {
       "name": "The name of this record. Keep it short and clear so staff can recognise it.",
@@ -4226,7 +4231,8 @@
       "defaultSupplierId": "The supplier this item is usually bought from. Useful for filtering when buying and in Stock.",
       "barcode": "The barcode printed on the packet. Scanning it at the counter opens this pack. Each pack has its own.",
       "shelfLocation": "Where this item is kept in the shop (rack or shelf). Makes it easy to find.",
-      "packed": "On: the kit is packed ahead of time. Pressing \"Pack kits\" takes the items off the shelf once and the kit gets its own count. Even when an item runs out, a packed kit can still be sold. Off: the items are taken from the shelf when the kit is sold."
+      "packed": "On: the kit is packed ahead of time. Pressing \"Pack kits\" takes the items off the shelf once and the kit gets its own count. Even when an item runs out, a packed kit can still be sold. Off: the items are taken from the shelf when the kit is sold.",
+      "openingHours": "Shown on the website footer and contact page."
     },
     "kind": {
       "text": "Write here",

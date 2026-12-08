@@ -83,7 +83,12 @@ export const searchPages: SearchPage[] = [
   page('deliveryZones', 'deliveryZones', 'area charge', 'settings:manage'),
   page('deliverySlots', 'deliverySlots', 'time', 'settings:manage'),
   page('shopSettings', 'shopSettings', 'store', 'settings:manage'),
-  page('businessProfile', 'businessProfile', 'pan address bill header', 'settings:manage'),
+  page(
+    'businessProfile',
+    'businessProfile',
+    'pan address bill header phone mobile number whatsapp messenger viber qr contact call फोन नम्बर',
+    'settings:manage',
+  ),
   page('branches', 'branches', 'stores', 'settings:manage'),
   page('staff', 'staff', 'users roles team', 'users:read'),
   page('activity', 'activity', 'audit history', 'users:read'),

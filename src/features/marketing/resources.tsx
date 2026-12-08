@@ -72,6 +72,16 @@ export const panditsResource: Resource<Pandit> = {
     },
     { name: 'nameNe', kind: 'text', required: true, max: 160 },
     { name: 'nameEn', kind: 'text', required: true, max: 160 },
+    {
+      name: 'kind',
+      kind: 'select',
+      required: true,
+      defaultValue: 'PANDIT',
+      options: [
+        { value: 'PANDIT', label: 'पण्डित / Pandit' },
+        { value: 'ASTROLOGER', label: 'ज्योतिष / Astrologer' },
+      ],
+    },
     { name: 'area', kind: 'text', max: 120 },
     {
       name: 'phone',
