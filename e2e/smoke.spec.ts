@@ -6,7 +6,7 @@ test('a signed-out visit to the front page goes to sign-in', async ({ page }) =>
   await page.goto('/');
 
   await expect(page).toHaveURL(/\/login(\?|$)/);
-  await expect(page).toHaveTitle('Staff sign in | Puja Sanskar Admin');
+  await expect(page).toHaveTitle('Staff sign in | Ritam Puja Mart Admin');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
