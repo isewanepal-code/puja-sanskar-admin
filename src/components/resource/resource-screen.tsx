@@ -101,9 +101,12 @@ export function ResourceScreen<T>({
           : await request<T[]>('GET', resource.path, { query: resource.listQuery });
         return { items, meta: { page: 1, totalPages: 1, total: items.length } };
       }
+      // While searching, the list's usual order steps aside so the best match comes first.
+      const { sort: _usualOrder, ...unsorted } = resource.listQuery ?? {};
+      const searching = resource.searchable !== false && query.trim() !== '';
       return request<Page<T>>('GET', resource.path, {
         query: {
-          ...resource.listQuery,
+          ...(searching ? unsorted : resource.listQuery),
           ...(resource.searchable !== false && { q: query }),
           page,
           limit: pageSize,
