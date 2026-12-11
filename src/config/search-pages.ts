@@ -30,7 +30,12 @@ export const searchPages: SearchPage[] = [
   page('bills', 'bills', 'invoice receipt', 'orders:read'),
   page('customers', 'customers', 'people buyers', 'customers:read'),
   page('carts', 'carts', 'shared cart basket', 'customers:read'),
-  page('listPhotos', 'listPhotos', 'photo list upload', 'customers:read'),
+  page(
+    'listPhotos',
+    'listPhotos',
+    'photo list upload whatsapp messenger viber chat',
+    'customers:read',
+  ),
   page('messages', 'messages', 'inbox contact enquiry', 'customers:read'),
   page('reminders', 'reminders', 'festival reminder', 'customers:read'),
   page('products', 'products', 'products samagri packs prices', 'catalogue:read'),

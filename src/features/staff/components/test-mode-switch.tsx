@@ -83,7 +83,7 @@ export function TestModeSwitch({
         onClick={() => choose(true)}
         className={cn(
           button,
-          active ? 'bg-warning text-black' : 'text-muted-foreground hover:bg-muted',
+          active ? 'bg-warning text-[#4a2a1c]' : 'text-muted-foreground hover:bg-muted',
         )}
       >
         {t('staging')}
