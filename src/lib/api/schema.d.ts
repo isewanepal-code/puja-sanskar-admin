@@ -9089,6 +9089,10 @@ export interface components {
       descriptionEn: string | null;
       /** @description Markdown */
       descriptionNe: string | null;
+      /** @description HTML */
+      detailsEn: string | null;
+      /** @description HTML */
+      detailsNe: string | null;
       metaTitle: string | null;
       metaDescription: string | null;
       /** @description Played only when the visitor asks */
@@ -9180,6 +9184,8 @@ export interface components {
       previousSlugs: string[];
       descriptionEn: string | null;
       descriptionNe: string | null;
+      detailsEn: string | null;
+      detailsNe: string | null;
       metaTitle: string | null;
       metaDescription: string | null;
       /** Format: uuid */
@@ -9238,6 +9244,10 @@ export interface components {
        *     …
        */
       descriptionNe?: string | null;
+      /** @example <p>When…</p> */
+      detailsEn?: string | null;
+      /** @example <p>कहिले…</p> */
+      detailsNe?: string | null;
       /** @example https://cdn.pujasanskar.com/pujas/satyanarayan.webp */
       imageUrl?: string | null;
       /** @example Satyanarayan Puja: samagri list and kits */
@@ -9298,6 +9308,10 @@ export interface components {
        *     …
        */
       descriptionNe?: string | null;
+      /** @example <p>When…</p> */
+      detailsEn?: string | null;
+      /** @example <p>कहिले…</p> */
+      detailsNe?: string | null;
       /** @example https://cdn.pujasanskar.com/pujas/satyanarayan.webp */
       imageUrl?: string | null;
       /** @example Satyanarayan Puja: samagri list and kits */

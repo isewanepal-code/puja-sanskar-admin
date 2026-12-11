@@ -780,7 +780,9 @@
         "type": "Kind",
         "mantraId": "Mantra",
         "traditions": "Traditions",
-        "aliases": "Other names"
+        "aliases": "Other names",
+        "detailsNe": "Detailed information in Nepali",
+        "detailsEn": "Detailed information in English"
       },
       "hints": {
         "code": "Capital letters, digits or _, such as K1. It cannot change later.",
@@ -789,11 +791,13 @@
         "slug": "Made from the English name when left empty. A changed address keeps the old one working.",
         "metaTitle": "Shown as the title in search results; up to 70 characters.",
         "metaDescription": "Shown under the title in search results; up to 160 characters.",
-        "descriptionNe": "HTML is kept as written: paragraph (p), line break (br), bold (strong) and list (ul, li) tags.",
-        "descriptionEn": "HTML is kept as written: paragraph (p), line break (br), bold (strong) and list (ul, li) tags.",
+        "descriptionNe": "The method (vidhi) text shown on the Method tab.",
+        "descriptionEn": "The method (vidhi) text shown on the Method tab.",
         "aliases": "Add each other name on its own (press Enter or a comma). For example: chamal, rice, akshata, अक्षता. The website search and Google find the item by these names too. No # needed; one name once.",
         "type": "What kind it is. Example: Puja, Vrata or Havan.",
-        "mantraId": "Optional. Example: Gayatri Mantra."
+        "mantraId": "Optional. Example: Gayatri Mantra.",
+        "detailsNe": "Shown on the website’s “Detailed information” tab after Method. Use the toolbar for headings, lists and bold.",
+        "detailsEn": "Shown on the website’s “Detailed information” tab after Method. Use the toolbar for headings, lists and bold."
       },
       "sections": {
         "names": "Names",
@@ -5547,5 +5551,20 @@
     "save": "Save",
     "loading": "Loading…",
     "empty": "This month is not imported yet."
+  },
+  "richEditor": {
+    "bold": "Bold",
+    "italic": "Italic",
+    "h2": "Heading",
+    "h3": "Sub-heading",
+    "bullets": "Bulleted list",
+    "numbers": "Numbered list",
+    "quote": "Quote",
+    "link": "Link",
+    "unlink": "Remove link",
+    "undo": "Undo",
+    "redo": "Redo",
+    "linkPrompt": "Link address (https://…)",
+    "label": "Formatted text"
   }
 }

@@ -7,7 +7,7 @@ import { Fragment, useEffect, useId, useState } from 'react';
 import { useForm, type UseFormReturn } from 'react-hook-form';
 
 import { ChipInput, SearchSelect } from '@/components/controls';
-import { Field as FieldShell } from '@/components/forms';
+import { Field as FieldShell, RichEditor } from '@/components/forms';
 import { useToast } from '@/components/overlays';
 import { BsDatePicker } from '@/components/ui/bs-date-picker';
 import { Button } from '@/components/ui/button';
@@ -142,11 +142,12 @@ function Control({
       return <Textarea rows={3} maxLength={field.max} placeholder={placeholder} {...common} />;
     case 'html':
       return (
-        <Textarea
-          rows={6}
-          className="font-mono text-[0.8rem]"
+        <RichEditor
+          id={id}
+          value={String(form.watch(field.name) ?? '')}
+          onChange={setByPicker}
+          invalid={invalid}
           placeholder={placeholder}
-          {...common}
         />
       );
     default:
