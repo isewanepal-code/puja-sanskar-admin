@@ -44,6 +44,9 @@ export type NavSection = {
     | 'staff'
     | 'bills'
     | 'customerReturns'
+    | 'returnRequests'
+    | 'questions'
+    | 'stockAlerts'
     | 'carts'
     | 'listPhotos'
     | 'messages'
@@ -226,6 +229,12 @@ export const navigation: NavGroup[] = [
       { key: 'stock', href: routes.stock(), icon: 'box', permission: 'inventory:read' },
       { key: 'flowWork', href: routes.expiring(), icon: 'clock', permission: 'inventory:read' },
       { key: 'losses', href: routes.losses(), icon: 'archive', permission: 'inventory:read' },
+      {
+        key: 'stockAlerts',
+        href: routes.stockAlerts(),
+        icon: 'clock',
+        permission: 'inventory:read',
+      },
       { key: 'archive', href: routes.archive(), icon: 'archive', permission: 'catalogue:read' },
     ],
   },
@@ -272,6 +281,12 @@ export const navigation: NavGroup[] = [
         key: 'customerReturns',
         href: routes.customerReturns(),
         icon: 'archive',
+        permission: 'orders:read',
+      },
+      {
+        key: 'returnRequests',
+        href: routes.returnRequests(),
+        icon: 'list',
         permission: 'orders:read',
       },
       {
@@ -347,6 +362,7 @@ export const navigation: NavGroup[] = [
       },
       { key: 'stories', href: routes.stories(), icon: 'book', permission: 'catalogue:read' },
       { key: 'reviews', href: routes.reviews(), icon: 'user', permission: 'catalogue:read' },
+      { key: 'questions', href: routes.questions(), icon: 'list', permission: 'catalogue:read' },
       { key: 'media', href: routes.media(), icon: 'leaf', permission: 'catalogue:read' },
     ],
   },

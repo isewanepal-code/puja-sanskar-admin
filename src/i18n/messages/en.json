@@ -188,7 +188,10 @@
       "newPuja": "+ New puja",
       "newKit": "+ New kit",
       "reminderLists": "Reminder lists",
-      "patro": "Calendar"
+      "patro": "Calendar",
+      "questions": "Questions",
+      "returnRequests": "Return requests",
+      "stockAlerts": "Stock alerts"
     },
     "changePassword": "Change password",
     "groups": {
@@ -292,7 +295,10 @@
       "newPuja": "Add a puja: its name, group and the details shown on the website.",
       "newKit": "Make a kit for a puja: choose its items, prices and discount.",
       "reminderLists": "Lists of things to remind the shopper of beside a kit (fruit, flowers…), each with a Basic, Standard and Premium package. A kit picks one.",
-      "patro": "Dates, tithi and events. Import once a year."
+      "patro": "Dates, tithi and events. Import once a year.",
+      "questions": "What shoppers ask about items. Write an answer to put it on the product page.",
+      "returnRequests": "Buyers asking to send a delivered order back. Approve or decline.",
+      "stockAlerts": "People waiting for a sold-out pack to come back."
     },
     "sectionHint": {
       "dashboard": "Today's summary",
@@ -326,7 +332,10 @@
       "losses": "Damaged and lost",
       "newPuja": "Add a puja",
       "newKit": "Make a puja kit",
-      "reminderLists": "Fruit, flowers…"
+      "reminderLists": "Fruit, flowers…",
+      "questions": "Shopper questions",
+      "returnRequests": "Return asks",
+      "stockAlerts": "Waiting for stock"
     },
     "language": "Language",
     "expandAll": "Expand all",
@@ -2920,6 +2929,63 @@
         "PREMIUM": "Premium"
       },
       "about": "Lists of things to remind the shopper of beside a kit."
+    },
+    "questions": {
+      "title": "Questions",
+      "add": "—",
+      "empty": "No questions yet.",
+      "none": "—",
+      "fields": {
+        "question": "Question",
+        "product": "Item",
+        "authorName": "Asked by",
+        "status": "Status",
+        "createdAt": "Asked",
+        "answer": "Answer"
+      },
+      "statuses": {
+        "PENDING": "Waiting",
+        "PUBLISHED": "On the page",
+        "HIDDEN": "Hidden"
+      },
+      "about": "Shoppers ask about an item. Write the answer to show it on the product page."
+    },
+    "returnRequests": {
+      "title": "Return requests",
+      "add": "—",
+      "empty": "No return requests.",
+      "none": "—",
+      "fields": {
+        "orderNumber": "Order",
+        "reason": "Reason",
+        "contact": "Buyer",
+        "status": "Decision",
+        "createdAt": "Asked",
+        "note": "Note to the buyer"
+      },
+      "statuses": {
+        "REQUESTED": "Waiting",
+        "APPROVED": "Approved",
+        "REJECTED": "Declined"
+      },
+      "about": "Buyers ask to send back a delivered order within seven days. Decide each one, then settle approved ones as a customer return."
+    },
+    "stockAlerts": {
+      "title": "Stock alerts",
+      "add": "—",
+      "empty": "Nobody is waiting.",
+      "none": "—",
+      "fields": {
+        "product": "Item and pack",
+        "contact": "Contact",
+        "status": "Told?",
+        "createdAt": "Asked"
+      },
+      "statuses": {
+        "WAITING": "Waiting",
+        "TOLD": "Told"
+      },
+      "about": "People who asked to be told when a sold-out pack is back. Contact them, then mark them told."
     }
   },
   "catalogue": {
@@ -2955,7 +3021,10 @@
       "homeSections": "Home rows",
       "reviews": "Reviews",
       "menus": "Menus",
-      "patro": "Calendar"
+      "patro": "Calendar",
+      "questions": "Questions",
+      "returnRequests": "Return requests",
+      "stockAlerts": "Stock alerts"
     }
   },
   "marketing": {
@@ -3774,7 +3843,10 @@
       "offers": "Offers",
       "priceGroups": "Price groups",
       "optionTypes": "Options",
-      "patro": "Calendar"
+      "patro": "Calendar",
+      "questions": "Questions",
+      "returnRequests": "Return requests",
+      "stockAlerts": "Stock alerts"
     },
     "pageGroups": {
       "dashboard": "Overview",
@@ -3832,7 +3904,10 @@
       "staff": "Setup",
       "activity": "Setup",
       "dataTools": "Setup",
-      "patro": "Website"
+      "patro": "Website",
+      "questions": "Website",
+      "returnRequests": "Returns",
+      "stockAlerts": "Stock"
     }
   },
   "kitPrice": {

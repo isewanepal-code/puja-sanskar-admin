@@ -20,3 +20,9 @@ export {
 } from './editorial';
 export { faqsResource, storiesResource } from './resources';
 export { PatroScreen } from './components/patro-screen';
+export {
+  QuestionsScreen,
+  ReturnRequestsScreen,
+  StockAlertsScreen,
+} from './components/shop-voice-screens';
+export { questionsResource, returnRequestsResource, stockAlertsResource } from './shop-voice';
