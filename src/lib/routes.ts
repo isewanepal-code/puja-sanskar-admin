@@ -108,6 +108,7 @@ export const routes = {
   expenseCategories: () => '/expenses/categories',
 
   staff: () => '/staff',
+  roles: () => '/staff/roles',
   activity: () => '/staff/activity',
   dataTools: () => '/settings/data',
 

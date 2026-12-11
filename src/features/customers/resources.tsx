@@ -191,7 +191,10 @@ export function listRequestsResource(name: Name): Resource<ListRequest> {
         cell: (row) => (
           <>
             <div>{row.name}</div>
-            <div className="text-xs text-muted-foreground">{row.phone}</div>
+            {/* A Messenger customer has no number; the chat id is not worth showing. */}
+            {row.phone.startsWith('m:') ? null : (
+              <div className="text-xs text-muted-foreground">{row.phone}</div>
+            )}
           </>
         ),
         sortValue: (row) => row.name,
@@ -206,6 +209,11 @@ export function listRequestsResource(name: Name): Resource<ListRequest> {
             ) : null}
           </>
         ),
+      },
+      {
+        key: 'channel',
+        cell: (row) => name(`channels.${row.channel}`),
+        sortValue: (row) => row.channel,
       },
       {
         key: 'status',

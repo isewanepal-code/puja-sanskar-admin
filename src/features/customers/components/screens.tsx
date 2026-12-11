@@ -25,6 +25,7 @@ import {
 } from '../resources';
 
 import { ListItemsEditor } from './list-items-editor';
+import { RegisterChatList } from './register-chat-list';
 
 type CustomerDetail = Schema<'CustomerDetailResponse'>;
 type Ready = Schema<'ReadyListResponse'>;
@@ -159,6 +160,7 @@ export function ListRequestsScreen() {
   const resource = useMemo(() => listRequestsResource(t), [t]);
   const [filling, setFilling] = useState<ListRequest | null>(null);
   const [ready, setReady] = useState<Ready | null>(null);
+  const [registering, setRegistering] = useState(false);
 
   const markReady = useMutation({
     mutationFn: (list: ListRequest) =>
@@ -174,6 +176,11 @@ export function ListRequestsScreen() {
     <>
       <ResourceScreen
         resource={resource}
+        toolbar={
+          <Button icon="plus" onClick={() => setRegistering(true)}>
+            {ta('register')}
+          </Button>
+        }
         rowActions={(row) => (
           <>
             <IconButton icon="list" label={ta('fill')} onClick={() => setFilling(row)} />
@@ -181,6 +188,7 @@ export function ListRequestsScreen() {
           </>
         )}
       />
+      <RegisterChatList open={registering} onOpenChange={setRegistering} />
       <Modal
         open={filling !== null}
         onOpenChange={(next) => (next ? undefined : setFilling(null))}
@@ -198,6 +206,9 @@ export function ListRequestsScreen() {
       >
         {ready ? (
           <div className="grid grid-cols-1 gap-4">
+            {ready.sentByChat ? (
+              <p className="rounded-md bg-primary/10 p-2 text-sm">{ta('sentByChat')}</p>
+            ) : null}
             <pre className="rounded-md bg-muted p-3 text-sm whitespace-pre-wrap">
               {ready.message}
             </pre>

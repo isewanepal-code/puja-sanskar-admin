@@ -92,6 +92,7 @@ export const searchPages: SearchPage[] = [
   ),
   page('branches', 'branches', 'stores', 'settings:manage'),
   page('staff', 'staff', 'users roles team', 'users:read'),
+  page('roles', 'roles', 'permissions access role content only', 'users:read'),
   page('activity', 'activity', 'audit history', 'users:read'),
   page('dataTools', 'dataTools', 'import export excel backup', 'settings:manage'),
 ];

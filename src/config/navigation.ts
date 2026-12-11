@@ -83,6 +83,7 @@ export type NavSection = {
     | 'branches'
     | 'sidebarMenus'
     | 'dataTools'
+    | 'roles'
     | 'activity';
   href: string;
   icon: IconName;
@@ -403,6 +404,7 @@ export const navigation: NavGroup[] = [
       },
       { key: 'dataTools', href: routes.dataTools(), icon: 'box', permission: 'settings:manage' },
       { key: 'staff', href: routes.staff(), icon: 'users', permission: 'users:read' },
+      { key: 'roles', href: routes.roles(), icon: 'users', permission: 'users:read' },
       { key: 'activity', href: routes.activity(), icon: 'clock', permission: 'users:read' },
       { key: 'dataReset', href: routes.dataReset(), icon: 'trash', permission: 'data:reset' },
     ],

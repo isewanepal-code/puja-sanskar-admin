@@ -9,6 +9,7 @@ import { IconButton } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { request, type Schema } from '@/lib/api';
 
+import { HomeLayoutPanel } from './home-layout-panel';
 import {
   articleCheckResource,
   articlesResource,
@@ -147,5 +148,10 @@ export function BannersScreen() {
 export function HomeSectionsScreen() {
   const t = useResourceText('homeSections');
   const resource = useMemo(() => homeSectionsResource(t), [t]);
-  return <ResourceScreen resource={resource} />;
+  return (
+    <>
+      <HomeLayoutPanel />
+      <ResourceScreen resource={resource} />
+    </>
+  );
 }

@@ -64,6 +64,7 @@ describe('can', () => {
       'homeSections',
       'stories',
       'reviews',
+      'questions',
       'media',
     ]);
   });

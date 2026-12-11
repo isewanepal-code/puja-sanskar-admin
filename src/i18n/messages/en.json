@@ -181,6 +181,7 @@
       "branches": "Branches",
       "dataTools": "Data tools",
       "activity": "Activity log",
+      "roles": "Roles and access",
       "customerReturns": "Customer returns",
       "sidebarMenus": "Sidebar menus",
       "companies": "Companies",
@@ -288,6 +289,7 @@
       "branches": "Shops and branches, each with its own stock and orders.",
       "dataTools": "Master Excel import and search index.",
       "activity": "Who did what, and when.",
+      "roles": "Who may see and do what: every staff role against every permission.",
       "customerReturns": "Goods customers brought back from an order: back on the shelf or written off, and the money paid back.",
       "sidebarMenus": "Choose which menu entries each role sees. It only tidies the menu; what a role may do is set in Staff.",
       "companies": "The parent companies behind the brands. Add one once, then pick it on a brand.",
@@ -2162,7 +2164,8 @@
         "total": "Total",
         "createdAt": "Sent",
         "staffNote": "Staff note",
-        "assignToMe": "Take it on myself"
+        "assignToMe": "Take it on myself",
+        "channel": "Came by"
       },
       "statuses": {
         "RECEIVED": "New",
@@ -2170,6 +2173,13 @@
         "READY": "Ready",
         "ORDERED": "Ordered",
         "CLOSED": "Closed"
+      },
+      "channels": {
+        "WEB": "Website",
+        "WHATSAPP": "WhatsApp",
+        "VIBER": "Viber",
+        "MESSENGER": "Messenger",
+        "PHONE": "Phone"
       }
     },
     "contactMessages": {
@@ -3056,7 +3066,8 @@
     "title": "Staff",
     "tabs": {
       "users": "Staff accounts",
-      "activity": "Activity"
+      "activity": "Activity",
+      "roles": "Roles and access"
     }
   },
   "actions": {
@@ -3375,14 +3386,26 @@
     "written": "Written",
     "pack": "Our pack",
     "quantity": "Qty",
-    "note": "Note",
+    "note": "Note (optional)",
     "notSold": "Not sold here",
     "remove": "Remove",
     "addRow": "Add a line",
     "ready": "Mark ready and share",
     "readyTitle": "The list is ready",
     "copyLink": "Copy link",
-    "copied": "Link copied"
+    "copied": "Link copied",
+    "register": "Add a chat list",
+    "registerTitle": "A list from a chat",
+    "registerNote": "Save the photos the customer sent on WhatsApp, Viber or Messenger. Then read them, match each line and send the ready link back through the same chat.",
+    "channel": "Which chat",
+    "name": "Name",
+    "phone": "Mobile number",
+    "photos": "Photos of the list",
+    "photosHint": "Up to 6 images",
+    "create": "Add the list",
+    "created": "List added",
+    "needPhotos": "Add at least one photo",
+    "sentByChat": "Already sent to the customer on the same chat. The buttons below are only if you want to send it again."
   },
   "reportsSection": {
     "title": "Reports",
@@ -3843,6 +3866,7 @@
       "branches": "Branches",
       "staff": "Staff",
       "activity": "Activity log",
+      "roles": "Roles and access",
       "dataTools": "Data tools",
       "offers": "Offers",
       "priceGroups": "Price groups",
@@ -3907,6 +3931,7 @@
       "branches": "Setup",
       "staff": "Setup",
       "activity": "Setup",
+      "roles": "Setup",
       "dataTools": "Setup",
       "patro": "Website",
       "questions": "Website",
@@ -5566,5 +5591,124 @@
     "redo": "Redo",
     "linkPrompt": "Link address (https://…)",
     "label": "Formatted text"
+  },
+  "homeLayout": {
+    "title": "Home page blocks",
+    "note": "Drag to reorder and use the switch to hide a block. The website follows at once. Which items a row shows is set below.",
+    "saved": "Home page updated",
+    "show": "Show {name}",
+    "blocks": {
+      "hero": {
+        "name": "Top banner and search",
+        "note": "Festival banner, welcome note, search and kit reels"
+      },
+      "photoList": {
+        "name": "Send your list",
+        "note": "Photo / upload / chat band"
+      },
+      "banners": {
+        "name": "Offer strips",
+        "note": "Banners placed as home strips"
+      },
+      "kits": {
+        "name": "Kits",
+        "note": "The ready puja kits row"
+      },
+      "rows": {
+        "name": "Your home rows",
+        "note": "The hand-picked rows made under Home rows below"
+      },
+      "pujas": {
+        "name": "Pujas",
+        "note": "The puja list"
+      },
+      "forYou": {
+        "name": "Special for you",
+        "note": "Personal picks and best sellers"
+      },
+      "categories": {
+        "name": "Samagri types",
+        "note": "Category tiles"
+      },
+      "festival": {
+        "name": "Coming festival",
+        "note": "The next festival card"
+      },
+      "delivery": {
+        "name": "Delivery",
+        "note": "How delivery works and where"
+      },
+      "recent": {
+        "name": "Recently viewed",
+        "note": "What the visitor looked at"
+      },
+      "reviews": {
+        "name": "Shop reviews",
+        "note": "Customer reviews"
+      },
+      "videos": {
+        "name": "Video stories",
+        "note": "Short videos"
+      }
+    }
+  },
+  "rolesScreen": {
+    "title": "Roles and access",
+    "note": "What each staff role may see and do. This is the access the system enforces. To give someone only the website content, give them the Content manager role.",
+    "role": "Role",
+    "easy": "Content only",
+    "easyNote": "Easiest for someone who only edits the website: items, kits, pujas, festivals and pictures. No money, orders or staff.",
+    "group": "Area",
+    "yes": "Allowed",
+    "no": "Not allowed",
+    "all": "Everything",
+    "roles": {
+      "SUPER_ADMIN": "Super admin",
+      "ADMIN": "Admin",
+      "CONTENT_MANAGER": "Content manager",
+      "INVENTORY_MANAGER": "Inventory manager",
+      "ORDER_MANAGER": "Order manager",
+      "ACCOUNTANT": "Accountant",
+      "STORE_STAFF": "Store staff"
+    },
+    "groups": {
+      "catalogue": "Items and website content",
+      "inventory": "Stock",
+      "orders": "Orders and billing",
+      "carts": "Carts",
+      "customers": "Customers",
+      "reports": "Reports",
+      "users": "Staff",
+      "activity": "Activity log",
+      "promotions": "Offers",
+      "settings": "Settings",
+      "requests": "List photos and messages",
+      "discounts": "Discounts",
+      "branches": "Branches",
+      "money": "Money accounts",
+      "purchases": "Suppliers and purchases",
+      "expenses": "Expenses",
+      "notes": "Notes",
+      "site-texts": "Website wording",
+      "dataset": "Data import",
+      "knowledge": "Knowledge",
+      "data": "Data reset"
+    },
+    "actions": {
+      "read": "See",
+      "write": "Change",
+      "delete": "Delete",
+      "manage": "Manage",
+      "use": "Use",
+      "place": "Place",
+      "sell": "Sell at counter",
+      "handle": "Handle",
+      "verify": "Verify",
+      "import": "Import",
+      "override": "Override limit",
+      "all": "All branches",
+      "edit": "Edit",
+      "reset": "Reset"
+    }
   }
 }

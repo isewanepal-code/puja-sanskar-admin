@@ -40,7 +40,7 @@ function shortMessage(
 }
 
 const MONEY = /^\d{1,13}(\.\d{1,2})?$/;
-const PHONE = /^\+?[0-9]{7,15}$/;
+const PHONE = /^9[678][0-9]{8}$/;
 
 // A sale at the shop counter: tap what is sold onto the bill, then the order it becomes takes the payment.
 export function CounterSale() {
@@ -170,7 +170,7 @@ export function CounterSale() {
         .filter((line) => line.kind === 'kit')
         .map((line) => ({ kitId: line.id, quantity: line.quantity })),
       ...(values.contactName && { contactName: values.contactName }),
-      ...(values.contactPhone && { contactPhone: values.contactPhone }),
+      ...(values.contactPhone && { contactPhone: `+977${values.contactPhone}` }),
       ...(values.couponCode && { couponCode: values.couponCode.toUpperCase() }),
       ...(values.note && { note: values.note }),
       ...(values.discountValue && {

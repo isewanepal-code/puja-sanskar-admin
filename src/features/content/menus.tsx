@@ -32,6 +32,8 @@ export function menusResource(name: Name): Resource<MenuItem> {
     key: 'menuItems',
     path: '/admin/menu-items',
     list: 'all',
+    // The order is set by dragging, not by typing numbers.
+    reorder: true,
     loadAll: async () => {
       const items = await loadAll();
       const names = new Map(items.map((item) => [item.id, item.labelNe]));
@@ -81,7 +83,6 @@ export function menusResource(name: Name): Resource<MenuItem> {
         cell: (row) => (row.isHighlighted ? '✓' : '—'),
         sortValue: (row) => row.isHighlighted,
       },
-      { key: 'sortOrder', cell: (row) => row.sortOrder, sortValue: (row) => row.sortOrder },
       activeColumn(),
     ],
     fields: [
@@ -113,7 +114,6 @@ export function menusResource(name: Name): Resource<MenuItem> {
       { name: 'tooltipEn', kind: 'text', max: 240, wide: true },
       { name: 'href', kind: 'text', max: 300, pattern: HREF, wide: true },
       { name: 'icon', kind: 'text', max: 30 },
-      { name: 'sortOrder', kind: 'number' },
       { name: 'isHighlighted', kind: 'switch', defaultValue: false },
       { name: 'isActive', kind: 'switch' },
     ],

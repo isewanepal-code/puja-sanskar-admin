@@ -7,6 +7,7 @@ import { useState, type ReactNode } from 'react';
 import { Icon } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { PhoneInput } from '@/components/ui/phone-input';
 import { formatMoney } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -221,8 +222,7 @@ export function TicketPanel({
               />
             </Label>
             <Label text={t('phone')} error={errors.contactPhone}>
-              <Input
-                inputMode="tel"
+              <PhoneInput
                 value={form.contactPhone}
                 onChange={(e) => onForm({ contactPhone: e.target.value })}
               />

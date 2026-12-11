@@ -406,6 +406,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/admin/roles': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * What each staff role may see and do
+     * @description Read from the access policy the API enforces.
+     */
+    get: operations['AdminRoleController_matrix'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/admin/branches': {
     parameters: {
       query?: never;
@@ -5496,6 +5516,24 @@ export interface paths {
     patch: operations['AdminHomeSectionController_update'];
     trace?: never;
   };
+  '/api/v1/admin/home-layout': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Which home page blocks show, and their order */
+    get: operations['AdminHomeLayoutController_get'];
+    /** Set the order and visibility of home page blocks */
+    put: operations['AdminHomeLayoutController_save'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/account/wishlist': {
     parameters: {
       query?: never;
@@ -6040,7 +6078,11 @@ export interface paths {
     /** Lists customers sent, newest first */
     get: operations['AdminListRequestController_list'];
     put?: never;
-    post?: never;
+    /**
+     * Register a list the customer sent over chat
+     * @description Staff save the photos from WhatsApp, Viber or Messenger; the list then follows the same steps as one sent on the site.
+     */
+    post: operations['AdminListRequestController_register'];
     delete?: never;
     options?: never;
     head?: never;
@@ -7332,6 +7374,25 @@ export interface components {
     ResetPasswordDto: {
       /** Format: password */
       password: string;
+    };
+    RoleAccessResponse: {
+      /** @enum {string} */
+      role:
+        | 'SUPER_ADMIN'
+        | 'ADMIN'
+        | 'CONTENT_MANAGER'
+        | 'INVENTORY_MANAGER'
+        | 'ORDER_MANAGER'
+        | 'ACCOUNTANT'
+        | 'STORE_STAFF'
+        | 'CUSTOMER';
+      /** @description What this role may do */
+      permissions: string[];
+    };
+    RoleMatrixResponse: {
+      /** @description Every permission the system knows */
+      permissions: string[];
+      roles: components['schemas']['RoleAccessResponse'][];
     };
     BranchResponse: {
       /** Format: uuid */
@@ -15798,6 +15859,24 @@ export interface components {
       /** Format: date-time */
       endsAt: string | null;
     };
+    HomeBlockResponse: {
+      /** @enum {string} */
+      key:
+        | 'hero'
+        | 'photoList'
+        | 'banners'
+        | 'kits'
+        | 'rows'
+        | 'pujas'
+        | 'forYou'
+        | 'categories'
+        | 'festival'
+        | 'delivery'
+        | 'recent'
+        | 'reviews'
+        | 'videos';
+      isVisible: boolean;
+    };
     BannerResponse: {
       /** Format: uuid */
       id: string;
@@ -15852,6 +15931,8 @@ export interface components {
       items: components['schemas']['SearchCardResponse'][];
     };
     HomePageResponse: {
+      /** @description Every block of the page in display order */
+      layout: components['schemas']['HomeBlockResponse'][];
       banners: components['schemas']['BannerResponse'][];
       sections: components['schemas']['HomeSectionResponse'][];
     };
@@ -15969,6 +16050,28 @@ export interface components {
       kind?: 'PRODUCTS' | 'KITS' | 'PUJAS';
       /** @description Products, kits or pujas, in display order */
       itemIds?: string[];
+    };
+    HomeBlockDto: {
+      /** @enum {string} */
+      key:
+        | 'hero'
+        | 'photoList'
+        | 'banners'
+        | 'kits'
+        | 'rows'
+        | 'pujas'
+        | 'forYou'
+        | 'categories'
+        | 'festival'
+        | 'delivery'
+        | 'recent'
+        | 'reviews'
+        | 'videos';
+      isVisible: boolean;
+    };
+    SaveHomeLayoutDto: {
+      /** @description Every block, in the order it should appear */
+      blocks: components['schemas']['HomeBlockDto'][];
     };
     WishlistItemResponse: {
       /** Format: uuid */
@@ -16436,6 +16539,8 @@ export interface components {
       /** Format: uuid */
       id: string;
       name: string;
+      /** @enum {string} */
+      channel: 'WEB' | 'WHATSAPP' | 'VIBER' | 'MESSENGER' | 'PHONE';
       phone: string;
       panditCode: string | null;
       preferBetterGrade: boolean;
@@ -16471,6 +16576,8 @@ export interface components {
       items: components['schemas']['ListRequestItemDto'][];
     };
     ReadyListResponse: {
+      /** @description The link was already sent on the same WhatsApp or Messenger chat */
+      sentByChat: boolean;
       request: components['schemas']['AdminListRequestResponse'];
       /** @description The customer's link */
       link: string;
@@ -18759,6 +18866,49 @@ export interface operations {
       };
       /** @description NOT_FOUND */
       404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminRoleController_matrix: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['RoleMatrixResponse'];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
         headers: {
           [name: string]: unknown;
         };
@@ -42942,6 +43092,114 @@ export interface operations {
       };
     };
   };
+  AdminHomeLayoutController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['HomeBlockResponse'][];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminHomeLayoutController_save: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SaveHomeLayoutDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['HomeBlockResponse'][];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
   AccountWishlistController_list: {
     parameters: {
       query?: never;
@@ -45031,6 +45289,93 @@ export interface operations {
       };
       /** @description FORBIDDEN */
       403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminListRequestController_register: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          photos: string[];
+          name: string;
+          phone: string;
+          /** Format: uuid */
+          pujaId?: string;
+          /** Format: date */
+          pujaDate?: string;
+          note?: string;
+          panditCode?: string;
+          preferBetterGrade?: boolean;
+          /** @enum {string} */
+          channel?: 'WHATSAPP' | 'VIBER' | 'MESSENGER' | 'PHONE';
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['AdminListRequestResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
         headers: {
           [name: string]: unknown;
         };
