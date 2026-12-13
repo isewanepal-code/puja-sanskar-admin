@@ -14,6 +14,7 @@ import { EditWebsiteButton } from './edit-website-button';
 import { GlobalSearch } from './global-search';
 import { LanguageSwitch } from './language-switch';
 import { ChangePasswordModal } from './change-password-modal';
+import { TwoStepModal } from './two-step-modal';
 import { usePanel } from './panel-shell';
 import { TestModeBanner, TestModeSwitch } from './test-mode-switch';
 
@@ -53,6 +54,7 @@ export function HeaderBar({
   const t = useTranslations('panel');
   const router = useRouter();
   const [changing, setChanging] = useState(false);
+  const [twoStep, setTwoStep] = useState(false);
   const panel = usePanel();
 
   async function signOut() {
@@ -107,6 +109,10 @@ export function HeaderBar({
                     <Icon name="lock" size={16} />
                     {t('changePassword')}
                   </Menu.Item>
+                  <Menu.Item className={item} onClick={() => setTwoStep(true)}>
+                    <Icon name="lock" size={16} />
+                    {t('twoStep')}
+                  </Menu.Item>
                   <Menu.Item className={item} onClick={signOut}>
                     <Icon name="logout" size={16} />
                     {t('signOut')}
@@ -117,6 +123,7 @@ export function HeaderBar({
           </Menu.Root>
         </div>
         <ChangePasswordModal open={changing} onOpenChange={setChanging} />
+        <TwoStepModal open={twoStep} onOpenChange={setTwoStep} />
       </header>
       <TestModeBanner initialOn={testMode} locked={testModeLocked} />
     </>

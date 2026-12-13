@@ -20,27 +20,32 @@ const MESSAGE_KEY = {
   AUTH_ACCOUNT_LOCKED: 'locked',
   AUTH_CAPTCHA_REQUIRED: 'captcha',
   AUTH_ACCOUNT_DISABLED: 'disabled',
+  AUTH_MFA_INVALID: 'otpWrong',
 } as const;
 
 const isKnown = (code: string | undefined): code is keyof typeof MESSAGE_KEY =>
   !!code && code in MESSAGE_KEY;
 
-type Values = { email: string; password: string };
+type Values = { email: string; password: string; otp?: string };
 
 export function LoginForm() {
   const t = useTranslations('login');
   const router = useRouter();
   const next = useSearchParams().get('next');
   const [error, setError] = useState<string | null>(null);
+  // The password was right and the account asks for the code from its authenticator app.
+  const [needsCode, setNeedsCode] = useState(false);
 
   const form = useForm<Values>({
     resolver: zodResolver(
       z.object({
         email: z.email(t('emailInvalid')),
         password: z.string().min(1, t('passwordRequired')),
+        // Kept, or the schema would drop it before it is sent.
+        otp: z.string().optional(),
       }),
     ),
-    defaultValues: { email: '', password: '' },
+    defaultValues: { email: '', password: '', otp: '' },
   });
 
   async function signIn(values: Values) {
@@ -56,6 +61,10 @@ export function LoginForm() {
           error?: { code?: string };
         } | null;
         const code = body?.error?.code;
+        if (code === 'AUTH_MFA_REQUIRED') {
+          setNeedsCode(true);
+          return;
+        }
         setError(t(isKnown(code) ? MESSAGE_KEY[code] : 'failed'));
         return;
       }
@@ -91,6 +100,17 @@ export function LoginForm() {
           {...form.register('password')}
         />
       </Field>
+      {needsCode ? (
+        <Field label={t('otp')} htmlFor="otp" hint={t('otpNote')}>
+          <Input
+            id="otp"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            autoFocus
+            {...form.register('otp')}
+          />
+        </Field>
+      ) : null}
       {error ? (
         <p role="alert" className="text-sm text-destructive">
           {error}

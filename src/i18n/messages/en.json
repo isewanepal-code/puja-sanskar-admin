@@ -107,7 +107,11 @@
         }
       },
       "staffOnly": "For Puja Sanskar staff only."
-    }
+    },
+    "otpTitle": "Enter your code",
+    "otpNote": "Open your authenticator app and type the 6-digit code (or a recovery code).",
+    "otp": "Code",
+    "otpWrong": "That code is not right."
   },
   "panel": {
     "menu": "Admin sections",
@@ -344,7 +348,8 @@
     "collapseAll": "Collapse all",
     "subgroups": {
       "pujaKnowledge": "Puja knowledge"
-    }
+    },
+    "twoStep": "Two-step sign-in"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -5710,5 +5715,24 @@
       "edit": "Edit",
       "reset": "Reset"
     }
+  },
+  "twoStep": {
+    "title": "Two-step sign-in",
+    "note": "Ask for a code from an authenticator app each time you sign in.",
+    "isOff": "It is off. Anyone with your password can sign in.",
+    "isOn": "It is on. Turning it off needs your password and a current code (or a recovery code).",
+    "start": "Set it up",
+    "scan": "Scan this with an authenticator app (Google Authenticator, Microsoft Authenticator, Authy), then type the 6-digit code it shows.",
+    "qrAlt": "QR code for the authenticator app",
+    "orType": "Or type this key:",
+    "code": "Code",
+    "password": "Password",
+    "turnOn": "Turn on",
+    "turnOff": "Turn off",
+    "turnedOff": "Two-step sign-in is off",
+    "wrong": "That code (or password) is not right.",
+    "recoveryNote": "Keep these recovery codes somewhere safe. Each works once if you lose your phone. They are not shown again.",
+    "copy": "Copy codes",
+    "done": "I have saved them"
   }
 }
