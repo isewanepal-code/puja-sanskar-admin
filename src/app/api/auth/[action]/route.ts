@@ -10,13 +10,24 @@ import {
   type SessionTokens,
 } from '@/lib/session';
 
-const api = (path: string, body: unknown) =>
-  fetch(`${serverEnv.API_URL}/api/v1/${path}`, {
+// The API limits and locks sign-ins per client address, so it must see the visitor's, not ours.
+const api = (path: string, body: unknown, client?: Headers) => {
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+  };
+  // Only the last address, the one our own proxy added: whatever a browser put before it is its own word.
+  const ip = client?.get('x-forwarded-for')?.split(',').at(-1)?.trim();
+  if (ip) headers['X-Forwarded-For'] = ip;
+  const agent = client?.get('user-agent');
+  if (agent) headers['User-Agent'] = agent;
+  return fetch(`${serverEnv.API_URL}/api/v1/${path}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    headers,
     body: JSON.stringify(body),
     cache: 'no-store',
   });
+};
 
 export async function POST(request: NextRequest, { params }: RouteContext<'/api/auth/[action]'>) {
   if (!isSameOriginWrite(request.method, request.headers)) {
@@ -35,7 +46,7 @@ export async function POST(request: NextRequest, { params }: RouteContext<'/api/
   if (action !== 'login') return NextResponse.json({ success: false }, { status: 404 });
 
   // Staff sign in with email and password; the body passes through as typed.
-  const upstream = await api('auth/login', await request.json());
+  const upstream = await api('auth/login', await request.json(), request.headers);
   const payload = (await upstream.json()) as {
     data?: SessionTokens & { user: unknown };
   };

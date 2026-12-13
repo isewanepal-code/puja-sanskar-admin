@@ -14,12 +14,14 @@ const isProd = process.env.NODE_ENV === 'production';
 // swaps, form posts elsewhere) is closed. Dev needs eval for hot reload.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isProd ? '' : " 'unsafe-eval'"}`,
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${isProd ? '' : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${media}`,
   "font-src 'self' data:",
   // Safari does not count ws:// as 'self', so dev's hot-reload socket is named, or the page reloads in a loop.
   `connect-src 'self'${isProd ? '' : ' ws://localhost:* ws://127.0.0.1:*'}`,
+  // The sign-in captcha (Cloudflare Turnstile) is the only thing framed.
+  'frame-src https://challenges.cloudflare.com',
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

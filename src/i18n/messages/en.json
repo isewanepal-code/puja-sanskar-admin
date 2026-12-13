@@ -111,7 +111,11 @@
     "otpTitle": "Enter your code",
     "otpNote": "Open your authenticator app and type the 6-digit code (or a recovery code).",
     "otp": "Code",
-    "otpWrong": "That code is not right."
+    "otpWrong": "That code is not right.",
+    "captchaBox": {
+      "notRobot": "I'm not a robot",
+      "label": "Security check"
+    }
   },
   "panel": {
     "menu": "Admin sections",

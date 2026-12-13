@@ -374,7 +374,11 @@
     "otpTitle": "कोड लेख्नुहोस्",
     "otpNote": "authenticator एप खोलेर ६ अंकको कोड (वा रिकभरी कोड) लेख्नुहोस्।",
     "otp": "कोड",
-    "otpWrong": "कोड मिलेन।"
+    "otpWrong": "कोड मिलेन।",
+    "captchaBox": {
+      "notRobot": "म रोबोट होइन",
+      "label": "सुरक्षा जाँच"
+    }
   },
   "actions": {
     "newRate": "नयाँ दर",

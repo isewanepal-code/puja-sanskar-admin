@@ -4,12 +4,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
 import full from '@/assets/brand/logo-full.png';
-import { Field } from '@/components/forms';
+import { Captcha, Field } from '@/components/forms';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { safeNextPath } from '@/lib/security/request-guard';
@@ -26,7 +26,7 @@ const MESSAGE_KEY = {
 const isKnown = (code: string | undefined): code is keyof typeof MESSAGE_KEY =>
   !!code && code in MESSAGE_KEY;
 
-type Values = { email: string; password: string; otp?: string };
+type Values = { email: string; password: string; otp?: string; captchaToken?: string };
 
 export function LoginForm() {
   const t = useTranslations('login');
@@ -35,6 +35,12 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   // The password was right and the account asks for the code from its authenticator app.
   const [needsCode, setNeedsCode] = useState(false);
+  // After repeated wrong passwords the API asks for the captcha before it will check again.
+  const [captcha, setCaptcha] = useState<{ needed: boolean; token?: string }>({ needed: false });
+  const onCaptcha = useCallback(
+    (token: string | undefined) => setCaptcha({ needed: true, token }),
+    [],
+  );
 
   const form = useForm<Values>({
     resolver: zodResolver(
@@ -43,6 +49,7 @@ export function LoginForm() {
         password: z.string().min(1, t('passwordRequired')),
         // Kept, or the schema would drop it before it is sent.
         otp: z.string().optional(),
+        captchaToken: z.string().optional(),
       }),
     ),
     defaultValues: { email: '', password: '', otp: '' },
@@ -54,13 +61,18 @@ export function LoginForm() {
       const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, captchaToken: captcha.token }),
       });
       if (!response.ok) {
         const body = (await response.json().catch(() => null)) as {
           error?: { code?: string };
         } | null;
         const code = body?.error?.code;
+        const details = (body?.error as { details?: { captchaRequired?: boolean }[] } | undefined)
+          ?.details;
+        if (code === 'AUTH_CAPTCHA_REQUIRED' || details?.some((d) => d.captchaRequired)) {
+          setCaptcha({ needed: true });
+        }
         if (code === 'AUTH_MFA_REQUIRED') {
           setNeedsCode(true);
           return;
@@ -111,6 +123,7 @@ export function LoginForm() {
           />
         </Field>
       ) : null}
+      {captcha.needed ? <Captcha onToken={onCaptcha} /> : null}
       {error ? (
         <p role="alert" className="text-sm text-destructive">
           {error}
