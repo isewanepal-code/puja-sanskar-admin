@@ -161,7 +161,7 @@ export function ItemPage({ id }: { id: string }) {
   }
 
   return (
-    <div className="grid max-w-5xl gap-6">
+    <div className="grid gap-6">
       <div>
         <Link
           href={routes.products()}

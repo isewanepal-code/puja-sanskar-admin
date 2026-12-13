@@ -145,7 +145,7 @@ export function AddItemPage() {
   return (
     <>
       <form
-        className="grid max-w-3xl gap-6"
+        className="grid gap-6"
         onSubmit={(e) => {
           e.preventDefault();
           if (missing.length === 0) save.mutate();

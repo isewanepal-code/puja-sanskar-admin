@@ -25,6 +25,11 @@ describe('repeatedRows', () => {
     expect(repeatedRows([row('a'), row('a')], item)).toEqual([1]);
   });
 
+  it('flags the hawan row, not the item row, when an item is in both tables', () => {
+    const hawan = { ...row('b', 'p1'), hawan: true };
+    expect(repeatedRows([hawan, row('a', 'p1')], item)).toEqual([0]);
+  });
+
   it('ignores empty rows and different items', () => {
     expect(repeatedRows([row(''), row(''), row('a', 'p1'), row('b', 'p2')], item)).toEqual([]);
   });

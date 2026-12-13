@@ -20,7 +20,7 @@ export default async function Expiring({ params }: PageProps<'/[locale]/inventor
   return (
     <>
       <PageHeader title={t('title')} intro={t('note')} />
-      <div className="max-w-4xl">
+      <div>
         <ExpiryList />
       </div>
     </>

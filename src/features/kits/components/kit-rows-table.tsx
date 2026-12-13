@@ -49,8 +49,12 @@ export function KitRowsTable({
   afterOf: (row: Row) => number | null;
 }) {
   const t = useTranslations('kitPage');
-  // Every other row of the package: what this row's choices must leave out.
-  const others = (index: number) => pkg.rows.filter((r, i) => i !== index && r.variantId);
+  // What this row's choices must leave out. The items table comes first: what it holds is hidden
+  // from the hawan table, but what the hawan table holds never hides anything from the items.
+  const others = (index: number) =>
+    pkg.rows.filter(
+      (r, i) => i !== index && r.variantId && (section === 'hawan' || inSection(r, section)),
+    );
   const list = pkg.rows
     .map((row, index) => ({ row, index }))
     .filter(({ row }) => inSection(row, section));
@@ -118,14 +122,17 @@ export function KitRowsTable({
                     known={known}
                     exclude={others(index).map((r) => r.variantId)}
                     excludeProducts={others(index).map((r) => itemOf(r))}
-                    required
                     invalid={repeated.has(index)}
                     value={row.variantId}
                     onChange={(value, chosen) =>
-                      changeRow(index, {
-                        variantId: String(value),
-                        productId: chosen[0]?.productId,
-                      })
+                      // Clearing the pick empties the whole row, so no size, tick or count of
+                      // the old item is left behind.
+                      changeRow(
+                        index,
+                        value
+                          ? { variantId: String(value), productId: chosen[0]?.productId }
+                          : { variantId: '', productId: undefined, optional: false, quantity: '1' },
+                      )
                     }
                   />
                 </td>

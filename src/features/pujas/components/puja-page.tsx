@@ -55,7 +55,7 @@ export function NewPujaPage() {
     onDiscard: () => formDraft.current?.clear(),
   });
   return (
-    <div className="grid max-w-5xl gap-6">
+    <div className="grid gap-6">
       {guard}
       <div>
         <Link href={routes.pujas()} className="text-sm text-muted-foreground hover:text-foreground">
@@ -141,7 +141,7 @@ export function PujaPage({ id }: { id: string }) {
   }
   const data = puja.data;
   return (
-    <div className="grid max-w-5xl gap-6">
+    <div className="grid gap-6">
       <div>
         <Link href={routes.pujas()} className="text-sm text-muted-foreground hover:text-foreground">
           ← {t('back')}

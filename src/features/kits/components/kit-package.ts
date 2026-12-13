@@ -58,16 +58,22 @@ export const codeOf = (nameEn: string) => {
   return /^[A-Z]/.test(code) ? code : `K_${code}`.slice(0, 22);
 };
 
-// The rows that name the same item as an earlier row (any size of it), so one item is never listed twice.
+// The rows that name the same item as an earlier row (any size of it), so one item is never listed
+// twice. The items table counts first: an item in both tables is flagged in the hawan table.
 export function repeatedRows(rows: Row[], productOf: (row: Row) => string): number[] {
   const seen = new Set<string>();
-  return rows.flatMap((row, index) => {
-    if (!row.variantId) return [];
-    const item = productOf(row) || row.variantId;
-    if (seen.has(item)) return [index];
-    seen.add(item);
-    return [];
-  });
+  const order = rows
+    .map((row, index) => ({ row, index }))
+    .sort((a, b) => Number(a.row.hawan) - Number(b.row.hawan) || a.index - b.index);
+  return order
+    .flatMap(({ row, index }) => {
+      if (!row.variantId) return [];
+      const item = productOf(row) || row.variantId;
+      if (seen.has(item)) return [index];
+      seen.add(item);
+      return [];
+    })
+    .sort((a, b) => a - b);
 }
 
 // A name that is already a kit's code (a copy of it, say) tries CODE_2, CODE_3 … until one is free.

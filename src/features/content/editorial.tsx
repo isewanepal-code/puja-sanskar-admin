@@ -325,6 +325,20 @@ export function reviewsResource(name: Name): Resource<Review> {
           <>
             {row.title ? <div className="font-medium">{row.title}</div> : null}
             <div className="line-clamp-2 text-muted-foreground">{row.body ?? '—'}</div>
+            {row.photos.length ? (
+              <div className="mt-1 flex gap-1">
+                {row.photos.map((photo, i) => (
+                  <a key={photo.large} href={photo.large} target="_blank" rel="noopener noreferrer">
+                    <Thumb
+                      src={photo.thumb}
+                      alt={`${row.authorName} ${i + 1}`}
+                      size={40}
+                      className="h-10 w-10"
+                    />
+                  </a>
+                ))}
+              </div>
+            ) : null}
           </>
         ),
       },

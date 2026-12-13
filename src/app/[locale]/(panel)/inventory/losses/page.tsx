@@ -20,7 +20,7 @@ export default async function Losses({ params }: PageProps<'/[locale]/inventory/
   return (
     <>
       <PageHeader title={t('title')} intro={t('intro')} />
-      <div className="max-w-4xl">
+      <div>
         <LossList />
       </div>
     </>

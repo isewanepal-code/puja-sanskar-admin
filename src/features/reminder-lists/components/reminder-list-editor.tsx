@@ -196,7 +196,7 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
   };
 
   return (
-    <div className="grid max-w-5xl gap-6">
+    <div className="grid gap-6">
       {guard}
       <DraftFound
         draft={draft}
