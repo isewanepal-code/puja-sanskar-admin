@@ -49,12 +49,11 @@ export function KitRowsTable({
   afterOf: (row: Row) => number | null;
 }) {
   const t = useTranslations('kitPage');
-  // What this row's choices must leave out. The items table comes first: what it holds is hidden
-  // from the hawan table, but what the hawan table holds never hides anything from the items.
-  const others = (index: number) =>
-    pkg.rows.filter(
-      (r, i) => i !== index && r.variantId && (section === 'hawan' || inSection(r, section)),
-    );
+  // What this row's choices must leave out: what the other rows of the same table hold (the other
+  // sizes of an item too). The items table and the hawan table are separate, so what one holds never
+  // hides anything from the other.
+  const usedHere = (index: number) =>
+    pkg.rows.filter((r, i) => i !== index && r.variantId && inSection(r, section));
   const list = pkg.rows
     .map((row, index) => ({ row, index }))
     .filter(({ row }) => inSection(row, section));
@@ -120,8 +119,8 @@ export function KitRowsTable({
                     aria-label={t('pack')}
                     source={source}
                     known={known}
-                    exclude={others(index).map((r) => r.variantId)}
-                    excludeProducts={others(index).map((r) => itemOf(r))}
+                    exclude={usedHere(index).map((r) => r.variantId)}
+                    excludeProducts={usedHere(index).map((r) => itemOf(r))}
                     invalid={repeated.has(index)}
                     value={row.variantId}
                     onChange={(value, chosen) =>
