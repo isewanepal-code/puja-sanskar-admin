@@ -1,5 +1,6 @@
 'use client';
 
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -10,8 +11,10 @@ import { categoryChoices } from '@/features/catalogue';
 import { priceGroups } from '@/features/marketing';
 import { ResourceScreen, WorkbookUploadButton } from '@/components/resource';
 import { Icon } from '@/components/icons';
+import { useToast } from '@/components/overlays';
 import { IconButton, buttonVariants } from '@/components/ui/button';
 import { ArchiveModal, type ArchiveTarget } from '@/features/archive';
+import { fieldErrors, isApiError, request } from '@/lib/api';
 import { routes } from '@/lib/routes';
 
 import { productsResource } from '../resources';
@@ -29,6 +32,22 @@ export function ProductsScreen() {
   // Only the items in these categories (any of the main five), and in the ones inside them.
   const [categoryIds, setCategoryIds] = useState<string[]>([]);
   const tg = useTranslations('itemGroups');
+  const toast = useToast();
+  const queryClient = useQueryClient();
+
+  // A copy of the item, hidden, with its packs and prices; its edit form opens to make it different.
+  const replicate = useMutation({
+    mutationFn: (id: string) => request<Product>('POST', `/admin/items/${id}/replica`),
+    onSuccess: async (copy) => {
+      toast.success(t('replicaMade'));
+      await queryClient.invalidateQueries({ queryKey: ['products'] });
+      setEditing(copy.id);
+    },
+    onError: (error) =>
+      toast.error(
+        isApiError(error) ? (fieldErrors(error)._form ?? error.message) : t('replicaFailed'),
+      ),
+  });
 
   // A link from the global search (?open=<id>) opens that item's edit form.
   const openId = useSearchParams().get('open');
@@ -107,6 +126,12 @@ export function ProductsScreen() {
               <Icon name="tag" size={16} aria-hidden="true" />
             </Link>
             <IconButton icon="edit" label={t('editItem')} onClick={() => setEditing(row.id)} />
+            <IconButton
+              icon="copy"
+              label={t('replicateItem')}
+              disabled={replicate.isPending}
+              onClick={() => replicate.mutate(row.id)}
+            />
             <IconButton
               icon="archive"
               label={t('archive')}

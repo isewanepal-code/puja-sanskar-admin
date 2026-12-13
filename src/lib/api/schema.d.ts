@@ -123,6 +123,74 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/auth/mfa': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Whether two-step sign-in is on for me */
+    get: operations['MfaController_status'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/mfa/setup': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Start set-up: a new secret and its QR code link */
+    post: operations['MfaController_setup'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/mfa/confirm': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Turn it on with the first code; returns the recovery codes once */
+    post: operations['MfaController_confirm'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/mfa/disable': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Turn it off (needs the password and a current code) */
+    post: operations['MfaController_disable'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/auth/customers/signup': {
     parameters: {
       query?: never;
@@ -5648,6 +5716,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/account/reviews/photos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Upload a photo for a review
+     * @description JPEG, PNG, WebP, AVIF, GIF or TIFF up to 10 MB; stored as WebP with camera and GPS data removed. Send the returned id as photoIds when writing the review.
+     */
+    post: operations['AccountReviewController_uploadPhoto'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/account/reviews/{productId}': {
     parameters: {
       query?: never;
@@ -6889,6 +6977,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/admin/items/{id}/replica': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Make a copy of an item to edit
+     * @description Same samagri, details, photos, packs and prices; the name is marked as a copy and the copy is hidden until staff switch it on. Stock, barcodes and grades are not copied.
+     */
+    post: operations['AdminItemController_replicate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/admin/items/{id}/also-categories': {
     parameters: {
       query?: never;
@@ -7176,6 +7284,8 @@ export interface components {
       createdAt: string;
       /** Format: date-time */
       updatedAt: string;
+      /** @description Whether two-step sign-in is on for this account */
+      mfaEnabled: boolean;
     };
     AuthTokensResponse: {
       /** @example Bearer */
@@ -7205,6 +7315,8 @@ export interface components {
       password: string;
       /** @description Turnstile token; required after repeated failed logins */
       captchaToken?: string;
+      /** @description Code from the authenticator app (or a recovery code); needed when two-step sign-in is on (AUTH_MFA_REQUIRED) */
+      otp?: string;
     };
     RefreshTokenDto: {
       refreshToken: string;
@@ -7239,6 +7351,8 @@ export interface components {
       createdAt: string;
       /** Format: date-time */
       updatedAt: string;
+      /** @description Whether two-step sign-in is on for this account */
+      mfaEnabled: boolean;
       permissions: (
         | 'catalogue:read'
         | 'catalogue:write'
@@ -7280,6 +7394,24 @@ export interface components {
         | 'site-texts:edit'
         | 'data:reset'
       )[];
+    };
+    MfaStatusResponse: {
+      enabled: boolean;
+    };
+    MfaSetupResponse: {
+      /** @description The secret, to type in when the QR code cannot be scanned */
+      secret: string;
+      /** @description otpauth:// link; show it as a QR code for the authenticator app */
+      otpauthUri: string;
+    };
+    MfaRecoveryResponse: {
+      /** @description Shown once; each works one time */
+      recoveryCodes: string[];
+    };
+    MfaCodeDto: Record<string, never>;
+    MfaDisableDto: {
+      /** Format: password */
+      password: string;
     };
     CustomerSignupDto: {
       /** @example admin@pujasanskar.com */
@@ -16114,6 +16246,12 @@ export interface components {
       /** @description Materials already at home */
       haveMaterialIds?: string[];
     };
+    ReviewPhotoResponse: {
+      /** @example https://api.example.com/media/images/2026/12/x/thumb.webp */
+      thumb: string;
+      medium: string;
+      large: string;
+    };
     ReviewResponse: {
       /** Format: uuid */
       id: string;
@@ -16123,6 +16261,7 @@ export interface components {
       rating: number;
       title: string | null;
       body: string | null;
+      photos: components['schemas']['ReviewPhotoResponse'][];
       /** Format: date-time */
       createdAt: string;
       /** Format: date-time */
@@ -16137,6 +16276,7 @@ export interface components {
       rating: number;
       title: string | null;
       body: string | null;
+      photos: components['schemas']['ReviewPhotoResponse'][];
       /** Format: date-time */
       createdAt: string;
       /** Format: date-time */
@@ -16149,6 +16289,17 @@ export interface components {
        */
       status: 'PUBLISHED' | 'HIDDEN';
     };
+    ReviewPhotoUploadResponse: {
+      /** @example https://api.example.com/media/images/2026/12/x/thumb.webp */
+      thumb: string;
+      medium: string;
+      large: string;
+      /**
+       * Format: uuid
+       * @description Send as photoIds
+       */
+      id: string;
+    };
     WriteReviewDto: {
       /** @example 5 */
       rating: number;
@@ -16156,6 +16307,8 @@ export interface components {
       title?: string | null;
       /** @example The kapur burnt clean and the pack was sealed. */
       body?: string | null;
+      /** @description Ids of photos uploaded to account/reviews/photos, in display order. Left out keeps the current photos; an empty list removes them. */
+      photoIds?: string[];
     };
     AdminReviewResponse: {
       /** Format: uuid */
@@ -16166,6 +16319,7 @@ export interface components {
       rating: number;
       title: string | null;
       body: string | null;
+      photos: components['schemas']['ReviewPhotoResponse'][];
       /** Format: date-time */
       createdAt: string;
       /** Format: date-time */
@@ -16207,6 +16361,7 @@ export interface components {
       rating: number;
       title: string | null;
       body: string | null;
+      photos: components['schemas']['ReviewPhotoResponse'][];
       /** Format: date-time */
       createdAt: string;
       /** Format: date-time */
@@ -17845,10 +18000,176 @@ export interface operations {
       };
     };
   };
-  CustomerAuthController_signUp: {
+  MfaController_status: {
     parameters: {
       query?: never;
       header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['MfaStatusResponse'];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  MfaController_setup: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['MfaSetupResponse'];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  MfaController_confirm: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MfaCodeDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['MfaRecoveryResponse'];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  MfaController_disable: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MfaDisableDto'];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  CustomerAuthController_signUp: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description Turnstile token; required when the shop runs a captcha */
+        'X-Captcha-Token'?: string;
+      };
       path?: never;
       cookie?: never;
     };
@@ -18165,7 +18486,10 @@ export interface operations {
   PasswordController_forgotPassword: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /** @description Turnstile token; required when the shop runs a captcha */
+        'X-Captcha-Token'?: string;
+      };
       path?: never;
       cookie?: never;
     };
@@ -43686,6 +44010,92 @@ export interface operations {
       };
     };
   };
+  AccountReviewController_uploadPhoto: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** Format: binary */
+          file: string;
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['ReviewPhotoUploadResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description PAYLOAD_TOO_LARGE */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description TOO_MANY_REQUESTS */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
   AccountReviewController_write: {
     parameters: {
       query?: never;
@@ -44554,7 +44964,10 @@ export interface operations {
   StockAlertController_subscribe: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /** @description Turnstile token; required when the shop runs a captcha */
+        'X-Captcha-Token'?: string;
+      };
       path: {
         id: string;
       };
@@ -44873,7 +45286,10 @@ export interface operations {
   ListRequestController_send: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /** @description Turnstile token; required when the shop runs a captcha */
+        'X-Captcha-Token'?: string;
+      };
       path?: never;
       cookie?: never;
     };
@@ -45675,7 +46091,10 @@ export interface operations {
   ContactController_send: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /** @description Turnstile token; required when the shop runs a captcha */
+        'X-Captcha-Token'?: string;
+      };
       path?: never;
       cookie?: never;
     };
@@ -45714,7 +46133,10 @@ export interface operations {
   ContactController_subscribe: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /** @description Turnstile token; required when the shop runs a captcha */
+        'X-Captcha-Token'?: string;
+      };
       path?: never;
       cookie?: never;
     };
@@ -49226,6 +49648,78 @@ export interface operations {
       };
       /** @description NOT_FOUND */
       404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminItemController_replicate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['AdminProductResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
         headers: {
           [name: string]: unknown;
         };
