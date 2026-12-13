@@ -5590,6 +5590,9 @@
     "empty": "This month is not imported yet."
   },
   "richEditor": {
+    "table": "Table",
+    "removeTable": "Remove table",
+    "addRow": "Add row below",
     "bold": "Bold",
     "italic": "Italic",
     "h2": "Heading",

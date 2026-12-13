@@ -6297,3 +6297,28 @@
     background: var(--row-bg);
   }
 }
+
+/* Tables in formatted text: a dark header row, light borders. */
+@layer components {
+  .prose-editor table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1em 0;
+    font-size: 0.95em;
+  }
+  .prose-editor th,
+  .prose-editor td {
+    border: 1px solid #c9bdb0;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-editor th {
+    background: #7a2620;
+    color: #fff;
+    font-weight: 600;
+  }
+  .prose-editor tbody tr:nth-child(even) td {
+    background: #f6f0ea;
+  }
+}

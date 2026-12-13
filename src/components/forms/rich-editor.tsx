@@ -1,6 +1,7 @@
 'use client';
 
 import { EditorContent, useEditor, useEditorState, type Editor } from '@tiptap/react';
+import { TableKit } from '@tiptap/extension-table';
 import StarterKit from '@tiptap/starter-kit';
 import { useTranslations } from 'next-intl';
 import { useEffect, type ReactNode } from 'react';
@@ -27,7 +28,7 @@ const toHtml = (value: string) =>
         .join('');
 
 // Writes HTML with only the tags the website shows: paragraphs, headings, bold, italic,
-// lists, quotes and links.
+// lists, tables, quotes and links.
 export function RichEditor({ id, value, onChange, invalid, placeholder }: RichEditorProps) {
   const t = useTranslations('richEditor');
   const editor = useEditor({
@@ -42,6 +43,7 @@ export function RichEditor({ id, value, onChange, invalid, placeholder }: RichEd
         underline: false,
         link: { openOnClick: false, autolink: true, protocols: ['https'] },
       }),
+      TableKit.configure({ table: { resizable: false } }),
     ],
     content: toHtml(value),
     editorProps: {
@@ -91,6 +93,7 @@ function Toolbar({ editor }: { editor: Editor }) {
       numbers: e.isActive('orderedList'),
       quote: e.isActive('blockquote'),
       link: e.isActive('link'),
+      table: e.isActive('table'),
       canUndo: e.can().undo(),
       canRedo: e.can().redo(),
     }),
@@ -145,6 +148,22 @@ function Toolbar({ editor }: { editor: Editor }) {
       <Tool label={t('quote')} active={on.quote} onClick={() => chain().toggleBlockquote().run()}>
         ❝
       </Tool>
+      <Tool
+        label={on.table ? t('removeTable') : t('table')}
+        active={on.table}
+        onClick={() =>
+          on.table
+            ? chain().deleteTable().run()
+            : chain().insertTable({ rows: 3, cols: 2, withHeaderRow: true }).run()
+        }
+      >
+        ▦
+      </Tool>
+      {on.table ? (
+        <Tool label={t('addRow')} onClick={() => chain().addRowAfter().run()}>
+          +↓
+        </Tool>
+      ) : null}
       <Tool label={on.link ? t('unlink') : t('link')} active={on.link} onClick={askLink}>
         🔗
       </Tool>
