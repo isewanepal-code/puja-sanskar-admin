@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 import { serverEnv } from '@/lib/env/server';
-import { isSameOriginWrite, safeNextPath } from '@/lib/security/request-guard';
+import { isSameOriginWrite, publicUrl, safeNextPath } from '@/lib/security/request-guard';
 import {
   clearTokens,
   refreshOnce,
@@ -56,7 +56,11 @@ export async function GET(request: NextRequest, { params }: RouteContext<'/api/a
   const refreshToken = request.cookies.get(SESSION_COOKIES.refresh)?.value;
   const tokens = refreshToken ? await refreshOnce(refreshToken) : null;
   const response = NextResponse.redirect(
-    new URL(tokens ? safeNext : `/login?next=${encodeURIComponent(safeNext)}`, request.url),
+    publicUrl(
+      tokens ? safeNext : `/login?next=${encodeURIComponent(safeNext)}`,
+      request.headers,
+      request.url,
+    ),
   );
   if (tokens) writeTokens(response.cookies, tokens);
   else clearTokens(response.cookies);

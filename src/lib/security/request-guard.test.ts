@@ -64,3 +64,13 @@ describe('safeNextPath', () => {
     },
   );
 });
+
+describe('publicUrl', () => {
+  it('uses the forwarded public host, never the container address', async () => {
+    const { publicUrl } = await import('./request-guard');
+    const headers = new Headers({ host: '0.0.0.0:3000', 'x-forwarded-host': 'admin.test' });
+    expect(publicUrl('/login', headers, 'https://0.0.0.0:3000/x').href).toBe(
+      'https://admin.test/login',
+    );
+  });
+});

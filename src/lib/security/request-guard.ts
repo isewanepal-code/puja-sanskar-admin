@@ -48,3 +48,14 @@ export function safeNextPath(next: string | null | undefined, fallback = '/'): s
 
   return next.includes('\\') || /[\u0000-\u001f]/.test(next) ? fallback : next;
 }
+
+// Behind the reverse proxy the request's own URL names the container (0.0.0.0:3000), so a
+// redirect built from it sends the browser to an address it cannot reach. Use the public host.
+export function publicUrl(path: string, headers: HeaderReader, fallback: string): URL {
+  const host = headers.get('x-forwarded-host') ?? headers.get('host');
+  if (!host) return new URL(path, fallback);
+  const local = /^(localhost|127\.|0\.0\.0\.0)/.test(host);
+  const proto =
+    headers.get('x-forwarded-proto')?.split(',')[0]?.trim() ?? (local ? 'http' : 'https');
+  return new URL(path, `${proto}://${host}`);
+}
