@@ -134,6 +134,9 @@ export type Resource<T> = {
   submitMethod?: 'POST' | 'PUT' | 'PATCH';
   // The order shown on the website is set by dragging rows, not by typing numbers.
   reorder?: boolean;
+  // Its own screen for arranging, for a list that is more than one flat row of records (a menu with
+  // headings and links under them). Used in place of the plain arranging list.
+  arrange?: (props: { open: boolean; onOpenChange: (open: boolean) => void }) => ReactNode;
   // Fields offered as columns of the bulk-entry grid; leave out for no bulk entry.
   bulk?: string[];
   // Where a row is used (groups, offers, kits ...): asked before a delete, and a row in use is not deleted.

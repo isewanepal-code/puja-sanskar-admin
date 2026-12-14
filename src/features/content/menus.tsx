@@ -2,6 +2,8 @@ import { PathText } from '@/components/display';
 import { activeColumn, type Resource } from '@/components/resource';
 import { Badge } from '@/components/ui/badge';
 import { request, type Schema } from '@/lib/api';
+
+import { MenuArrange } from './components/menu-arrange';
 import { PATH_SEPARATOR, wholeSource } from '@/lib/choices';
 
 type MenuItem = Schema<'AdminMenuItemResponse'>;
@@ -32,8 +34,8 @@ export function menusResource(name: Name): Resource<MenuItem> {
     key: 'menuItems',
     path: '/admin/menu-items',
     list: 'all',
-    // The order is set by dragging, not by typing numbers.
-    reorder: true,
+    // The order is set by dragging, not by typing numbers: by place, headings with their links inside.
+    arrange: (props) => <MenuArrange {...props} />,
     loadAll: async () => {
       const items = await loadAll();
       const names = new Map(items.map((item) => [item.id, item.labelNe]));

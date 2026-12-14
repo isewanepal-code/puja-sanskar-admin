@@ -197,7 +197,7 @@ export function ResourceScreen<T>({
               query={{ ...resource.listQuery, ...(resource.searchable !== false && { q: query }) }}
             />
           ) : null}
-          {resource.reorder && !resource.singleton ? (
+          {(resource.reorder || resource.arrange) && !resource.singleton ? (
             <Button variant="secondary" icon="list" onClick={() => setArranging(true)}>
               {tf('arrange')}
             </Button>
@@ -302,7 +302,9 @@ export function ResourceScreen<T>({
         editFooter={editFooter}
       />
 
-      {resource.reorder ? (
+      {resource.arrange ? (
+        resource.arrange({ open: arranging, onOpenChange: setArranging })
+      ) : resource.reorder ? (
         <ReorderModal resource={resource} open={arranging} onOpenChange={setArranging} />
       ) : null}
 
