@@ -24,6 +24,7 @@ import { cn } from '@/lib/utils';
 
 import { pujasResource } from '../resource';
 import type { Puja } from '../types';
+import { LoadingState } from '@/components/feedback';
 
 type Page<T> = { items: T[] };
 
@@ -199,7 +200,7 @@ export function GroupTree() {
     onError: (error) => toast.error(isApiError(error) ? error.message : tf('failed')),
   });
 
-  if (catalogue.isPending) return <p className="text-sm text-muted-foreground">{t('loading')}</p>;
+  if (catalogue.isPending) return <LoadingState />;
   if (catalogue.isError) {
     return (
       <p role="alert" className="text-sm text-destructive">

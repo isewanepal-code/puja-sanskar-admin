@@ -10,6 +10,7 @@ import { Modal } from '@/components/ui/modal';
 import { isApiError, request, type Schema } from '@/lib/api';
 
 import { parsePatroMonth, patroMonthName } from '../patro-file';
+import { LoadingState } from '@/components/feedback';
 
 type Day = Schema<'CalendarDayResponse'>;
 type Match = Schema<'FestivalMatchResponse'>;
@@ -171,9 +172,13 @@ export function PatroScreen() {
           </table>
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">
-          {days.isLoading ? t('loading') : t('empty')}
-        </p>
+        <>
+          {days.isLoading ? (
+            <LoadingState />
+          ) : (
+            <p className="text-sm text-muted-foreground">{t('empty')}</p>
+          )}
+        </>
       )}
       <Modal
         open={editing !== null}

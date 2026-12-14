@@ -7,6 +7,7 @@ import { useMediaLibrary, useUpload } from '@/components/media-library/media-pic
 import { useToast } from '@/components/overlays';
 import { Button, IconButton } from '@/components/ui/button';
 import { Thumb } from '@/components/media-library/thumb';
+import { LoadingState } from '@/components/feedback';
 
 // Every uploaded image, newest first; upload here and use the address anywhere.
 export function MediaLibraryScreen() {
@@ -43,7 +44,7 @@ export function MediaLibraryScreen() {
         </Button>
       </div>
       {library.isPending ? (
-        <p className="py-10 text-center text-sm text-muted-foreground">{t('loading')}</p>
+        <LoadingState />
       ) : items.length === 0 ? (
         <p className="py-10 text-center text-sm text-muted-foreground">{t('empty')}</p>
       ) : (

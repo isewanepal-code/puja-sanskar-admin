@@ -11,6 +11,7 @@ import { Modal } from '@/components/ui/modal';
 import { isApiError, request, type Schema } from '@/lib/api';
 
 import { billsResource, voidBillResource, type Invoice } from '../resources';
+import { LoadingState } from '@/components/feedback';
 
 type Print = Schema<'BillPrintResponse'>;
 type Share = Schema<'BillShareResponse'>;
@@ -134,7 +135,7 @@ export function BillsScreen() {
             </div>
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">{t('loading')}</p>
+          <LoadingState compact />
         )}
       </Modal>
     </>

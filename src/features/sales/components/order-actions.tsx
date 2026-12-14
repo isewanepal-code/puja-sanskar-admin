@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
+import { LoadingState } from '@/components/feedback';
 import { ActionModal, useResourceText } from '@/components/resource';
 import { useToast } from '@/components/overlays';
 import { Badge } from '@/components/ui/badge';
@@ -275,7 +276,7 @@ export function OrderActions({ order }: { order: Order }) {
             </div>
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">{t('loading')}</p>
+          <LoadingState compact />
         )}
       </Modal>
 
@@ -297,7 +298,7 @@ export function OrderActions({ order }: { order: Order }) {
         ) : qr.isError ? (
           <p className="text-sm text-destructive">{t('qrMissing')}</p>
         ) : (
-          <p className="text-sm text-muted-foreground">{t('loading')}</p>
+          <LoadingState compact />
         )}
       </Modal>
     </section>

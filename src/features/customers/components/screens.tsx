@@ -26,6 +26,7 @@ import {
 
 import { ListItemsEditor } from './list-items-editor';
 import { RegisterChatList } from './register-chat-list';
+import { LoadingState } from '@/components/feedback';
 
 type CustomerDetail = Schema<'CustomerDetailResponse'>;
 type Ready = Schema<'ReadyListResponse'>;
@@ -102,7 +103,7 @@ export function CustomersScreen() {
             </ul>
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">{ta('loading')}</p>
+          <LoadingState compact />
         )}
       </Modal>
     </>

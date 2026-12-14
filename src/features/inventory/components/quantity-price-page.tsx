@@ -19,6 +19,7 @@ import { measureOf } from '@/lib/unit-measure';
 import { usePageDraft } from '@/lib/use-page-draft';
 
 import { nameOf } from './pack-rows';
+import { LoadingState } from '@/components/feedback';
 
 type Product = Schema<'AdminProductResponse'>;
 type Variant = Schema<'AdminVariantResponse'>;
@@ -95,9 +96,7 @@ export function QuantityPricePage() {
         </Field>
       </section>
 
-      {itemId && item.isPending ? (
-        <p className="text-sm text-muted-foreground">{t('loading')}</p>
-      ) : null}
+      {itemId && item.isPending ? <LoadingState compact /> : null}
       {itemId && item.isError ? <p className="text-sm text-destructive">{t('notFound')}</p> : null}
 
       {product ? (

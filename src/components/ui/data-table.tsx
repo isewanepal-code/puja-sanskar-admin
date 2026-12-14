@@ -11,6 +11,7 @@ import { ColumnSearch } from './column-search';
 import { GroupHeading } from './data-table-group';
 import { filterOf, filterRows, groupRows, sortRows, yesNoColumns } from './data-table-rows';
 import type { DataTableProps } from './data-table-types';
+import { LoadingState } from '@/components/feedback';
 
 export type { Column, DataTableProps, GroupBy } from './data-table-types';
 
@@ -184,7 +185,7 @@ export function DataTable<T>({
                 colSpan={columns.length + 1}
                 className="px-3 py-10 text-center text-muted-foreground"
               >
-                {t('loading')}
+                <LoadingState compact />
               </td>
             </tr>
           ) : sorted.length === 0 ? (

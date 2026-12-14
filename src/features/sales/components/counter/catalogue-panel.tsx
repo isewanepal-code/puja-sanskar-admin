@@ -12,6 +12,7 @@ import { formatMoney } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 import type { Pack } from './types';
+import { LoadingState } from '@/components/feedback';
 
 type Shelf = Schema<'ShelfItemResponse'>;
 type Kit = Schema<'AdminKitResponse'>;
@@ -196,7 +197,7 @@ export function CataloguePanel({ onAdd, searchRef }: CataloguePanelProps) {
           </div>
         ) : null}
         {query.isPending ? (
-          <p className="py-10 text-center text-sm text-muted-foreground">{t('loading')}</p>
+          <LoadingState />
         ) : query.isError ? (
           <p role="alert" className="py-10 text-center text-sm text-destructive">
             {isApiError(query.error) ? query.error.message : t('loadFailed')}

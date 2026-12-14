@@ -3,7 +3,7 @@
     "description": "Staff panel for running the Puja Sanskar shop."
   },
   "common": {
-    "loading": "Loading...",
+    "loading": "Loading",
     "close": "Close",
     "keep": "Keep it",
     "remove": "Remove",
@@ -588,7 +588,7 @@
       "view": "Pujas view"
     },
     "tree": {
-      "loading": "Loading the tree...",
+      "loading": "Loading the tree",
       "failed": "The tree could not load.",
       "empty": "No groups yet. Start with a main group such as हिन्दु (H), or add them all at once.",
       "level": "Level {depth}",
@@ -642,7 +642,7 @@
     "search": "Search",
     "count": "{total, plural, one {# item} other {# items}}",
     "empty": "Nothing here yet.",
-    "loading": "Loading...",
+    "loading": "Loading",
     "failed": "The list could not load.",
     "actions": "Actions",
     "previous": "Previous",
@@ -3230,7 +3230,7 @@
     "uploaded": "{count, plural, one {# image uploaded} other {# images uploaded}}",
     "tooBig": "{name} is over 10 MB",
     "done": "Done",
-    "loading": "Loading images...",
+    "loading": "Loading images",
     "empty": "No images yet. Upload the first one.",
     "use": "Use",
     "more": "Show more",
@@ -3273,7 +3273,7 @@
     "message": "Message for the customer",
     "copy": "Copy",
     "copied": "Copied",
-    "loading": "Loading...",
+    "loading": "Loading",
     "fee": "Delivery fee",
     "feeTitle": "Delivery fee for {number}",
     "saved": "Saved",
@@ -3300,14 +3300,14 @@
     "shareTitle": "Share bill {number}",
     "copyLink": "Copy link",
     "copied": "Link copied",
-    "loading": "Loading...",
+    "loading": "Loading",
     "emailed": "Bill emailed",
     "popup": "Allow pop-ups for this site to print."
   },
   "counterSale": {
     "pack": "Item or kit",
     "choose": "Choose an item or kit",
-    "loading": "Loading…",
+    "loading": "Loading",
     "quantity": "Qty",
     "add": "Add",
     "price": "Price",
@@ -3392,7 +3392,7 @@
     "summary": "{orders, plural, one {# order} other {# orders}} · paid {paid} · due {due}",
     "addresses": "Saved addresses",
     "noAddresses": "No saved addresses.",
-    "loading": "Loading...",
+    "loading": "Loading",
     "cart": "Cart",
     "cartTitle": "Cart · {total}"
   },
@@ -3750,7 +3750,7 @@
   "select": {
     "choose": "Choose…",
     "search": "Type to search",
-    "loading": "Loading…",
+    "loading": "Loading",
     "noMatch": "Nothing matches",
     "failed": "Could not load the list",
     "none": "— None —",
@@ -5221,7 +5221,7 @@
     },
     "itemPage": {
       "back": "All items",
-      "loading": "Loading…",
+      "loading": "Loading",
       "notFound": "This item was not found. It may have been deleted.",
       "sellBy": {
         "PIECE": "sold by piece",
@@ -5377,7 +5377,7 @@
     "item": "Item",
     "itemHint": "Any item, of any category. Search by name or code.",
     "itemSearch": "Search by name, English name or code",
-    "loading": "Loading…",
+    "loading": "Loading",
     "notFound": "This item was not found.",
     "colPrice": "Selling price",
     "colSale": "On sale",
@@ -5595,7 +5595,7 @@
     "edit": "Edit",
     "holiday": "Holiday",
     "save": "Save",
-    "loading": "Loading…",
+    "loading": "Loading",
     "empty": "This month is not imported yet."
   },
   "richEditor": {

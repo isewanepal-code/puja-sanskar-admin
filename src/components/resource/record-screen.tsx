@@ -9,6 +9,7 @@ import { isApiError, request } from '@/lib/api';
 
 import { ResourceForm } from './resource-form';
 import type { Resource } from './types';
+import { LoadingState } from '@/components/feedback';
 
 // One record edited in place (the shop's settings, its business profile); a missing one starts empty.
 export function RecordScreen<T>({ resource }: { resource: Resource<T> }) {
@@ -28,7 +29,7 @@ export function RecordScreen<T>({ resource }: { resource: Resource<T> }) {
     },
   });
 
-  if (record.isPending) return <p className="text-sm text-muted-foreground">{tt('loading')}</p>;
+  if (record.isPending) return <LoadingState />;
   if (record.isError) {
     return (
       <p role="alert" className="text-sm text-destructive">

@@ -10,6 +10,7 @@ import { control } from '@/components/ui/input';
 import type { Choice, ChoiceSource } from '@/lib/choices';
 import { searchKey } from '@/lib/nepali-fold';
 import { cn } from '@/lib/utils';
+import { Spinner } from '@/components/feedback';
 
 const matches = (choice: Choice, words: string[]) => {
   const text = searchKey(`${choice.label} ${choice.detail ?? ''} ${choice.group ?? ''}`);
@@ -399,7 +400,10 @@ export function SearchSelect({
                 );
               })}
               {loading ? (
-                <li className="px-3 py-2 text-sm text-muted-foreground">{t('loading')}</li>
+                <li className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground">
+                  <Spinner size={14} />
+                  {t('loading')}
+                </li>
               ) : failed ? (
                 <li className="px-3 py-2 text-sm text-destructive">{t('failed')}</li>
               ) : choices.length === 0 ? (

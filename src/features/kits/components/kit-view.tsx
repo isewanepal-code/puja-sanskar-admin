@@ -10,6 +10,7 @@ import { formatMoney } from '@/lib/format';
 import { fetchKits } from '../lib/fetch-kits';
 import type { KitSetRow } from '../lib/kit-set';
 import { kitPriceFor } from '../lib/kit-offer-price';
+import { LoadingState } from '@/components/feedback';
 
 const money = (amount: string | number) => formatMoney(String(amount), 'en');
 
@@ -17,7 +18,6 @@ const money = (amount: string | number) => formatMoney(String(amount), 'en');
 // costs by how many are bought. Nothing here changes; the row's pencil does that.
 export function KitView({ row, onClose }: { row: KitSetRow | null; onClose: () => void }) {
   const t = useTranslations('kitView');
-  const tc = useTranslations('common');
   const te = useTranslations('error');
   // The items are fetched when a row is opened, not with the list.
   const ids = (row?.set ?? []).map((kit) => kit.id);
@@ -36,9 +36,13 @@ export function KitView({ row, onClose }: { row: KitSetRow | null; onClose: () =
     >
       <div className="grid gap-3">
         {row && !kits.data ? (
-          <p className="text-sm text-muted-foreground" role="status">
-            {kits.isError ? te('title') : tc('loading')}
-          </p>
+          kits.isError ? (
+            <p className="text-sm text-muted-foreground" role="status">
+              {te('title')}
+            </p>
+          ) : (
+            <LoadingState />
+          )
         ) : null}
         {(kits.data ?? []).map((kit, index) => {
           const main = kit.items.filter((line) => !line.isHawan);

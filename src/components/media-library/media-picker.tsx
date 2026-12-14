@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { isApiError, request, toApiError, type Schema } from '@/lib/api';
 import { Thumb } from '@/components/media-library/thumb';
+import { LoadingState } from '@/components/feedback';
 
 export type Media = Schema<'MediaResponse'>;
 type Page = { items: Media[]; meta: { page: number; totalPages: number } };
@@ -121,7 +122,7 @@ export function MediaPicker({ open, onOpenChange, onPick, multiple = false }: Me
       }
     >
       {library.isPending ? (
-        <p className="py-10 text-center text-sm text-muted-foreground">{t('loading')}</p>
+        <LoadingState />
       ) : items.length === 0 ? (
         <p className="py-10 text-center text-sm text-muted-foreground">{t('empty')}</p>
       ) : (
