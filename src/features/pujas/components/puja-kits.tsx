@@ -15,7 +15,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants, IconButton } from '@/components/ui/button';
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import { isApiError, request, type Schema } from '@/lib/api';
-import { groupKitSets, kitSetKey } from '@/features/kits';
+import { groupKitSets, kitSetKey, type KitCard } from '@/features/kits';
 import { PujaKitTable } from './puja-kit-table';
 import { choices, wholeSource } from '@/lib/choices';
 import { routes } from '@/lib/routes';
@@ -32,7 +32,11 @@ type Plan = {
 };
 type Draft = { productId: string; quantity: string; optional: boolean };
 // One choice for a whole kit (its packages together), read as "name (code)".
-const setChoice = (set: { key: string; lead: Kit; kits: Kit[] }) => ({
+const setChoice = (set: {
+  key: string;
+  lead: Pick<Kit, 'nameNe'>;
+  kits: Array<Pick<Kit, 'tier'>>;
+}) => ({
   value: set.key,
   label: `${set.lead.nameNe} (${set.key})`,
   detail: set.kits
@@ -40,20 +44,23 @@ const setChoice = (set: { key: string; lead: Kit; kits: Kit[] }) => ({
     .filter(Boolean)
     .join(' · '),
 });
-// Every kit, a page of 100 at a time (the most one call gives).
-async function allKits(): Promise<Kit[]> {
-  const kits: Kit[] = [];
+// Every kit, a page of 100 at a time (the most one call gives). `cards` leaves out the items, which a
+// list of choices has no use for.
+async function allKits<K extends Pick<Kit, 'code' | 'tier'> = Kit>(cards = false): Promise<K[]> {
+  const kits: K[] = [];
   for (let page = 1; page <= 50; page += 1) {
-    const { items } = await request<{ items: Kit[] }>('GET', '/admin/kits', {
-      query: { limit: 100, page },
-    });
+    const { items } = await request<{ items: K[] }>(
+      'GET',
+      cards ? '/admin/kits/cards' : '/admin/kits',
+      { query: { limit: 100, page } },
+    );
     kits.push(...items);
     if (items.length < 100) break;
   }
   return kits;
 }
 const kitSets = wholeSource('puja-kit-sets', async () =>
-  groupKitSets(await allKits()).map(setChoice),
+  groupKitSets(await allKits<KitCard>(true)).map(setChoice),
 );
 const tierName = (tier: string) => tier.charAt(0) + tier.slice(1).toLowerCase();
 const blank = (count: number): Draft[] =>
@@ -93,7 +100,7 @@ export function PujaKits({
   const [picked, setPicked] = useState<string[] | null>(null);
   const everyKit = useQuery({
     queryKey: ['kits', 'every'],
-    queryFn: allKits,
+    queryFn: () => allKits(),
     enabled: picked !== null,
   });
   // The table below follows the picker, so a pick shows what it holds before it is saved.

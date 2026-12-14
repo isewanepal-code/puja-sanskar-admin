@@ -16,6 +16,7 @@ import { routes } from '@/lib/routes';
 import { kitsResource } from '../resources';
 import { KitView } from './kit-view';
 import { cloneKitSet } from '../lib/clone-kit-set';
+import { fetchKits } from '../lib/fetch-kits';
 import type { KitSetRow } from '../lib/kit-set';
 
 // The kits, one row for each kit with a value for each of its packages. Adding and changing a kit
@@ -46,8 +47,9 @@ export function KitsScreen() {
   });
 
   const clone = useMutation({
-    mutationFn: (row: KitSetRow) =>
-      cloneKitSet(row.set, { ne: t('cloneSuffixNe'), en: t('cloneSuffixEn') }),
+    // The list holds no items, so the kits are fetched whole here, once, to be copied.
+    mutationFn: async (row: KitSetRow) =>
+      cloneKitSet(await fetchKits(row.set), { ne: t('cloneSuffixNe'), en: t('cloneSuffixEn') }),
     onSuccess: async (_, row) => {
       toast.success(t('cloned', { name: row.nameNe }));
       await queryClient.invalidateQueries({ queryKey: ['kits'] });

@@ -55,7 +55,7 @@ export function KitReminders({
     staleTime: 60_000,
     queryFn: async () =>
       (
-        await request<{ items: Array<{ id: string }> }>('GET', '/admin/kits', {
+        await request<{ items: Array<{ id: string }> }>('GET', '/admin/kits/cards', {
           query: { pujaId, limit: 100 },
         })
       ).items.map((kit) => kit.id),

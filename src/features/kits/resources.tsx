@@ -14,7 +14,7 @@ import { choices } from '@/lib/choices';
 import { formatMoney } from '@/lib/format';
 import { searchKey } from '@/lib/nepali-fold';
 
-import { kitSetKey, kitSetRows, type Kit, type KitSetRow } from './lib/kit-set';
+import { kitSetKey, kitSetRows, type Kit, type KitCard, type KitSetRow } from './lib/kit-set';
 
 export type { Kit };
 type Line = Schema<'AdminKitLineResponse'>;
@@ -33,21 +33,24 @@ const discount = discountFields({
   value: 'discountValue',
 });
 
-// Every kit, a set of packages (Basic, Standard, Premium) standing as one row with a value for each.
-async function loadKits(groupId: string): Promise<Kit[]> {
-  const all: Kit[] = [];
+// Every kit for the list, a set of packages (Basic, Standard, Premium) standing as one row with a value
+// for each. Only the cards come (no items): a kit's items are fetched when it is opened or copied.
+async function loadKits(groupId: string): Promise<KitCard[]> {
+  const all: KitCard[] = [];
   for (let page = 1; ; page += 1) {
     const { items, meta } = await request<{
-      items: Kit[];
+      items: KitCard[];
       meta: { page: number; totalPages: number };
-    }>('GET', '/admin/kits', { query: { page, limit: 100, ...(groupId && { groupId }) } });
+    }>('GET', '/admin/kits/cards', {
+      query: { page, limit: 100, ...(groupId && { groupId }) },
+    });
     all.push(...items);
     if (meta.page >= meta.totalPages) return all;
   }
 }
 
 // One line for each package of the row, so the columns line up (names, items, prices).
-const perPackage = (row: KitSetRow, show: (kit: Kit) => ReactNode) => (
+const perPackage = (row: KitSetRow, show: (kit: KitCard) => ReactNode) => (
   <div className="grid gap-0.5">
     {row.set.map((kit) => (
       <div key={kit.id} className="whitespace-nowrap">
@@ -58,7 +61,7 @@ const perPackage = (row: KitSetRow, show: (kit: Kit) => ReactNode) => (
 );
 
 export function kitsResource(name: Name, groupId = ''): Resource<KitSetRow> {
-  const tierName = (kit: Kit) => (kit.tier ? name(`tiers.${kit.tier}`) : '—');
+  const tierName = (kit: KitCard) => (kit.tier ? name(`tiers.${kit.tier}`) : '—');
   return {
     key: 'kits',
     path: '/admin/kits',
@@ -94,8 +97,8 @@ export function kitsResource(name: Name, groupId = ''): Resource<KitSetRow> {
       },
       {
         key: 'items',
-        cell: (row) => perPackage(row, (kit) => <Badge>{kit.items.length}</Badge>),
-        sortValue: (row) => row.items.length,
+        cell: (row) => perPackage(row, (kit) => <Badge>{kit.itemCount}</Badge>),
+        sortValue: (row) => row.itemCount,
         align: 'right',
       },
       {

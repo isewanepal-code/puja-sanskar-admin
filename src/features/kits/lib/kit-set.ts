@@ -11,18 +11,22 @@ import {
 } from '../components/kit-package';
 
 export type Kit = Schema<'AdminKitResponse'>;
-export type KitSet = { key: string; lead: Kit; kits: Kit[] };
-export type KitSetRow = Kit & { set: Kit[] };
+// A kit in the list: everything but its items, which come with the kit when it is opened.
+export type KitCard = Schema<'AdminKitCardResponse'>;
+export type KitSet<K extends Tiered = Kit> = { key: string; lead: K; kits: K[] };
+export type KitSetRow = KitCard & { set: KitCard[] };
+
+type Tiered = Pick<Kit, 'code' | 'tier'>;
 
 // A set is a kit's packages: BASIC_KIT, STANDARD_KIT… share the code before the tier.
 export const kitSetKey = (kit: Pick<Kit, 'code' | 'tier'>) =>
   kit.tier ? kit.code.replace(new RegExp(`_${kit.tier}$`), '') : kit.code;
 
-const tierRank = (kit: Kit) => (kit.tier ? TIERS.indexOf(kit.tier) : -1);
+const tierRank = (kit: Tiered) => (kit.tier ? TIERS.indexOf(kit.tier) : -1);
 
 // The kits as sets, a set standing where its first kit stands in the list; a kit with no tier is a set of one.
-export function groupKitSets(kits: Kit[]): KitSet[] {
-  const sets = new Map<string, Kit[]>();
+export function groupKitSets<K extends Tiered>(kits: K[]): KitSet<K>[] {
+  const sets = new Map<string, K[]>();
   for (const kit of kits) {
     const key = kitSetKey(kit);
     sets.set(key, [...(sets.get(key) ?? []), kit]);
@@ -34,7 +38,7 @@ export function groupKitSets(kits: Kit[]): KitSet[] {
 }
 
 // The first (lowest) kit of each set with the whole set beside it, as a row of the list.
-export const kitSetRows = (kits: Kit[]): KitSetRow[] =>
+export const kitSetRows = (kits: KitCard[]): KitSetRow[] =>
   groupKitSets(kits).map(({ lead, kits: set }) => ({ ...lead, set }));
 
 const asRow = (line: Kit['items'][number]): Row => ({

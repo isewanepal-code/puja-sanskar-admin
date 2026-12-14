@@ -1,11 +1,13 @@
 'use client';
 
+import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 
 import { Badge } from '@/components/ui/badge';
 import { Modal } from '@/components/ui/modal';
 import { formatMoney } from '@/lib/format';
 
+import { fetchKits } from '../lib/fetch-kits';
 import type { KitSetRow } from '../lib/kit-set';
 import { kitPriceFor } from '../lib/kit-offer-price';
 
@@ -15,6 +17,15 @@ const money = (amount: string | number) => formatMoney(String(amount), 'en');
 // costs by how many are bought. Nothing here changes; the row's pencil does that.
 export function KitView({ row, onClose }: { row: KitSetRow | null; onClose: () => void }) {
   const t = useTranslations('kitView');
+  const tc = useTranslations('common');
+  const te = useTranslations('error');
+  // The items are fetched when a row is opened, not with the list.
+  const ids = (row?.set ?? []).map((kit) => kit.id);
+  const kits = useQuery({
+    queryKey: ['kits', 'view', ...ids],
+    enabled: row !== null,
+    queryFn: () => fetchKits(row!.set),
+  });
   return (
     <Modal
       open={row !== null}
@@ -24,7 +35,12 @@ export function KitView({ row, onClose }: { row: KitSetRow | null; onClose: () =
       description={row ? [row.nameEn, row.puja?.nameNe].filter(Boolean).join(' · ') : undefined}
     >
       <div className="grid gap-3">
-        {(row?.set ?? []).map((kit, index) => {
+        {row && !kits.data ? (
+          <p className="text-sm text-muted-foreground" role="status">
+            {kits.isError ? te('title') : tc('loading')}
+          </p>
+        ) : null}
+        {(kits.data ?? []).map((kit, index) => {
           const main = kit.items.filter((line) => !line.isHawan);
           const hawan = kit.items.filter((line) => line.isHawan);
           const lines = (title: string, list: typeof kit.items) =>

@@ -3411,6 +3411,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/kits/cards': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Kits on sale as cards, without their lines (a light list)
+     * @description puja=<slug> lists that puja's kits.
+     */
+    get: operations['KitController_cards'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/kits/{slug}': {
     parameters: {
       query?: never;
@@ -3486,6 +3506,26 @@ export interface paths {
      * @description Add items afterwards.
      */
     post: operations['AdminKitController_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/kits/cards': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List kits without their items
+     * @description The same kits and filters as the list, each with its item count instead of the items: for screens that show many kits. Open one (GET /admin/kits/{id}) for its items.
+     */
+    get: operations['AdminKitController_cards'];
+    put?: never;
+    post?: never;
     delete?: never;
     options?: never;
     head?: never;
@@ -12034,6 +12074,83 @@ export interface components {
       /** @description Things to remind the shopper of, from the kit's reminder list: its part for this kit's package */
       reminders: components['schemas']['ReminderResponse'][];
     };
+    KitCardResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @example satyanarayan-puja-kit */
+      slug: string;
+      /** @example Satyanarayan Puja Kit */
+      nameEn: string;
+      /** @example सत्यनारायण पूजा सामग्री */
+      nameNe: string;
+      nameRomanized: string | null;
+      /**
+       * @example [
+       *       "rice",
+       *       "chamal"
+       *     ]
+       */
+      aliases: string[];
+      description: string | null;
+      puja: components['schemas']['KitPujaResponse'] | null;
+      /** @description The list of things to remind the shopper of beside this kit */
+      reminderList: components['schemas']['ReminderListRefResponse'] | null;
+      /**
+       * @description Which of the puja's packages this is
+       * @enum {string|null}
+       */
+      tier: 'BASIC' | 'STANDARD' | 'PREMIUM' | null;
+      images: components['schemas']['KitImageResponse'][];
+      /**
+       * @description Today's price of the included items
+       * @example 1450.00
+       */
+      price: string;
+      /**
+       * @description How the kit discount is given
+       * @enum {string}
+       */
+      discountKind: 'PERCENT' | 'FLAT';
+      /**
+       * @description Off the items as a kit, when PERCENT
+       * @example 10.00
+       */
+      discountPercent: string;
+      /**
+       * @description Rupees off one kit, when FLAT
+       * @example 0.00
+       */
+      discountAmount: string;
+      /**
+       * @description One kit after its discount: what the cart charges
+       * @example 1305.00
+       */
+      salePrice: string;
+      /** @description What buying more kits takes off, from offers on now: from this many kits, this much off */
+      offerTiers: components['schemas']['KitOfferTierResponse'][];
+      /**
+       * @description Price of the optional items
+       * @example 300.00
+       */
+      optionalPrice: string;
+      /** @example NPR */
+      currency: string;
+      /** @description Every included item is on sale and in stock */
+      isAvailable: boolean;
+      /** @description Search engine title */
+      metaTitle: string | null;
+      /** @description Search engine description */
+      metaDescription: string | null;
+      /** @description The puja's hawan set is optional for the customer (a note, no price effect) */
+      hawanOptional: boolean;
+      /**
+       * @description Lines in the kit's price (the optional ones left out)
+       * @example 24
+       */
+      itemCount: number;
+      /** @description Holds hawan samagri that goes with the kit */
+      hasHawan: boolean;
+    };
     KitPackageResponse: {
       /** Format: uuid */
       id: string;
@@ -12283,6 +12400,92 @@ export interface components {
        */
       availableCount: number;
       items: components['schemas']['AdminKitLineResponse'][];
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: date-time */
+      updatedAt: string;
+    };
+    AdminKitCardResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @example satyanarayan-puja-kit */
+      slug: string;
+      /** @example Satyanarayan Puja Kit */
+      nameEn: string;
+      /** @example सत्यनारायण पूजा सामग्री */
+      nameNe: string;
+      nameRomanized: string | null;
+      /**
+       * @example [
+       *       "rice",
+       *       "chamal"
+       *     ]
+       */
+      aliases: string[];
+      description: string | null;
+      puja: components['schemas']['KitPujaResponse'] | null;
+      /** @description The list of things to remind the shopper of beside this kit */
+      reminderList: components['schemas']['ReminderListRefResponse'] | null;
+      /**
+       * @description Which of the puja's packages this is
+       * @enum {string|null}
+       */
+      tier: 'BASIC' | 'STANDARD' | 'PREMIUM' | null;
+      images: components['schemas']['KitImageResponse'][];
+      /**
+       * @description Today's price of the included items
+       * @example 1450.00
+       */
+      price: string;
+      /**
+       * @description How the kit discount is given
+       * @enum {string}
+       */
+      discountKind: 'PERCENT' | 'FLAT';
+      /**
+       * @description Off the items as a kit, when PERCENT
+       * @example 10.00
+       */
+      discountPercent: string;
+      /**
+       * @description Rupees off one kit, when FLAT
+       * @example 0.00
+       */
+      discountAmount: string;
+      /**
+       * @description One kit after its discount: what the cart charges
+       * @example 1305.00
+       */
+      salePrice: string;
+      /** @description What buying more kits takes off, from offers on now: from this many kits, this much off */
+      offerTiers: components['schemas']['KitOfferTierResponse'][];
+      /**
+       * @description Price of the optional items
+       * @example 300.00
+       */
+      optionalPrice: string;
+      /** @example NPR */
+      currency: string;
+      /** @description Every included item is on sale and in stock */
+      isAvailable: boolean;
+      /** @description Search engine title */
+      metaTitle: string | null;
+      /** @description Search engine description */
+      metaDescription: string | null;
+      /** @description The puja's hawan set is optional for the customer (a note, no price effect) */
+      hawanOptional: boolean;
+      /** @example KIT001 */
+      code: string;
+      isActive: boolean;
+      packed: boolean;
+      sortOrder: number;
+      /** @example 12 */
+      availableCount: number;
+      /**
+       * @description How many items the kit holds
+       * @example 18
+       */
+      itemCount: number;
       /** Format: date-time */
       createdAt: string;
       /** Format: date-time */
@@ -12935,18 +13138,6 @@ export interface components {
       nameEn: string;
       /** @example दुर्गा पूजा */
       nameNe: string;
-    };
-    KitCardResponse: {
-      /** @example dashain-puja-kit */
-      slug: string;
-      /** @example Dashain Puja Kit */
-      nameEn: string;
-      /** @example दशैं पूजा सामग्री */
-      nameNe: string;
-      /** @example 2450.00 */
-      price: string;
-      isAvailable: boolean;
-      imageUrl: string | null;
     };
     UpcomingFestivalResponse: {
       /** Format: uuid */
@@ -33718,6 +33909,61 @@ export interface operations {
       };
     };
   };
+  KitController_cards: {
+    parameters: {
+      query?: {
+        page?: number;
+        limit?: number;
+        /** @description Nepali, English or romanized name */
+        q?: string;
+        /** @description Puja slug: that puja's kits */
+        puja?: string;
+        /** @description Item group slug (a group shown on the website): its kits and those of every group inside it */
+        group?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: {
+              items: components['schemas']['KitCardResponse'][];
+              meta: components['schemas']['PageMetaDto'];
+            };
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
   KitController_get: {
     parameters: {
       query?: never;
@@ -34062,6 +34308,75 @@ export interface operations {
       };
       /** @description UNPROCESSABLE_ENTITY */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminKitController_cards: {
+    parameters: {
+      query?: {
+        page?: number;
+        limit?: number;
+        /** @description Matches code or names */
+        q?: string;
+        isActive?: boolean;
+        /** @description Archived kits are left out; only lists just them, include both */
+        archived?: 'only' | 'include';
+        pujaId?: string;
+        /** @description Kits in this item group, and in every group inside it, to any depth */
+        groupId?: string;
+      };
+      header?: {
+        /** @description Branch code to narrow to; left out, every branch the user may see */
+        'X-Branch'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: {
+              items: components['schemas']['AdminKitCardResponse'][];
+              meta: components['schemas']['PageMetaDto'];
+            };
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
         headers: {
           [name: string]: unknown;
         };
