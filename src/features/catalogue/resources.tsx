@@ -28,6 +28,28 @@ export const categoryChoices = wholeSource('categories', async () => {
 });
 
 // `parentName` names a category's parent in the list.
+// The marks the website can draw for a category, named for staff (the keys are the site's icons).
+const CATEGORY_ICON_LABEL: Record<string, string> = {
+  diya: 'Diyo (दीयो)',
+  flower: 'Flower (फूल)',
+  spice: 'Spice (मसला)',
+  leaf: 'Leaf (पात)',
+  grain: 'Grain (अन्न)',
+  drop: 'Drop (तेल, जल)',
+  fruit: 'Fruit (फलफूल)',
+  fire: 'Fire (अग्नि, हवन)',
+  pot: 'Pot (कलश, भाँडा)',
+  cloth: 'Cloth (वस्त्र)',
+  idol: 'Idol (मूर्ति)',
+  thread: 'Thread (धागो)',
+  book: 'Book (पुस्तक)',
+  coin: 'Coin (दक्षिणा)',
+  box: 'Box (बाकस)',
+  gift: 'Gift (उपहार)',
+  star: 'Star (तारा)',
+  moon: 'Moon (चन्द्र)',
+};
+
 export function categoriesResource(
   parentName: (id: string) => string | undefined,
 ): Resource<Category> {
@@ -69,6 +91,11 @@ export function categoriesResource(
       { name: 'nameEn', kind: 'text', required: true, max: 120 },
       { name: 'nameRomanized', kind: 'text', max: 120 },
       { name: 'aliases', kind: 'tags', wide: true },
+      {
+        name: 'iconKey',
+        kind: 'select',
+        options: Object.entries(CATEGORY_ICON_LABEL).map(([value, label]) => ({ value, label })),
+      },
       { name: 'taxClassId', kind: 'select', optionsFrom: choices.taxClasses, editOnly: true },
       { name: 'sortOrder', kind: 'number', editOnly: true },
       { name: 'slug', kind: 'slug', max: 160, section: 'seo', wide: true },

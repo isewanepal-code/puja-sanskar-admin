@@ -98,17 +98,18 @@ export function menusResource(name: Name): Resource<MenuItem> {
       {
         name: 'parentId',
         kind: 'select',
-        createOnly: true,
-        // Only top items can hold links; the API checks the place matches.
-        optionsFrom: wholeSource('menu-headings', async () =>
-          (await loadAll())
-            .filter((item) => !item.parentId)
-            .map((item) => ({
-              value: item.id,
-              label: item.labelNe,
-              detail: name(`places.${item.place}`),
-            })),
-        ),
+        dependsOn: 'place',
+        // Only top items can hold links, and only of the same menu; changing it moves the link.
+        optionsFor: (values) =>
+          wholeSource(`menu-headings-${String(values.place ?? '')}`, async () =>
+            (await loadAll())
+              .filter((item) => !item.parentId && item.place === values.place)
+              .map((item) => ({
+                value: item.id,
+                label: item.labelNe,
+                detail: name(`places.${item.place}`),
+              })),
+          ),
       },
       { name: 'labelNe', kind: 'text', required: true, max: 80 },
       { name: 'labelEn', kind: 'text', required: true, max: 80 },

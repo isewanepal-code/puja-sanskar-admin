@@ -8345,6 +8345,8 @@ export interface components {
       depth: number;
       /** @example 0 */
       sortOrder: number;
+      /** @description The mark the website draws for the category, if one was chosen */
+      iconKey: string | null;
       /** @description Search engine title */
       metaTitle: string | null;
       /** @description Search engine description */
@@ -8377,6 +8379,8 @@ export interface components {
       depth: number;
       /** @example 0 */
       sortOrder: number;
+      /** @description The mark the website draws for the category, if one was chosen */
+      iconKey: string | null;
       /** @description Search engine title */
       metaTitle: string | null;
       /** @description Search engine description */
@@ -8410,6 +8414,8 @@ export interface components {
       depth: number;
       /** @example 0 */
       sortOrder: number;
+      /** @description The mark the website draws for the category, if one was chosen */
+      iconKey: string | null;
       /** @description Search engine title */
       metaTitle: string | null;
       /** @description Search engine description */
@@ -8445,6 +8451,8 @@ export interface components {
       depth: number;
       /** @example 0 */
       sortOrder: number;
+      /** @description The mark the website draws for the category, if one was chosen */
+      iconKey: string | null;
       /** @description Search engine title */
       metaTitle: string | null;
       /** @description Search engine description */
@@ -8491,6 +8499,8 @@ export interface components {
       depth: number;
       /** @example 0 */
       sortOrder: number;
+      /** @description The mark the website draws for the category, if one was chosen */
+      iconKey: string | null;
       /** @description Search engine title */
       metaTitle: string | null;
       /** @description Search engine description */
@@ -8545,6 +8555,30 @@ export interface components {
       sortOrder: number;
       /** @default true */
       isActive: boolean;
+      /**
+       * @description The mark the website draws for this category; empty keeps its own pick
+       * @enum {string|null}
+       */
+      iconKey?:
+        | 'diya'
+        | 'flower'
+        | 'spice'
+        | 'leaf'
+        | 'grain'
+        | 'drop'
+        | 'fruit'
+        | 'fire'
+        | 'pot'
+        | 'cloth'
+        | 'idol'
+        | 'thread'
+        | 'book'
+        | 'coin'
+        | 'box'
+        | 'gift'
+        | 'star'
+        | 'moon'
+        | null;
       /** @example Kapur for aarti: pure camphor tablets */
       metaTitle?: string | null;
       /** @example Pure camphor for aarti and havan, delivered home. */
@@ -8582,6 +8616,30 @@ export interface components {
       sortOrder: number;
       /** @default true */
       isActive: boolean;
+      /**
+       * @description The mark the website draws for this category; empty keeps its own pick
+       * @enum {string|null}
+       */
+      iconKey?:
+        | 'diya'
+        | 'flower'
+        | 'spice'
+        | 'leaf'
+        | 'grain'
+        | 'drop'
+        | 'fruit'
+        | 'fire'
+        | 'pot'
+        | 'cloth'
+        | 'idol'
+        | 'thread'
+        | 'book'
+        | 'coin'
+        | 'box'
+        | 'gift'
+        | 'star'
+        | 'moon'
+        | null;
       /** @example Kapur for aarti: pure camphor tablets */
       metaTitle?: string | null;
       /** @example Pure camphor for aarti and havan, delivered home. */
@@ -17601,6 +17659,11 @@ export interface components {
       sortOrder: number;
     };
     UpdateMenuItemDto: {
+      /**
+       * Format: uuid
+       * @description A top item of the same place; its sub-menu or footer column
+       */
+      parentId?: string | null;
       /** @example पूजा किट */
       labelNe?: string;
       /** @example Puja kits */

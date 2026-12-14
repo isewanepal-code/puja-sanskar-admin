@@ -916,6 +916,7 @@
         "metaTitle": "Search title",
         "metaDescription": "Search description",
         "subCategory": "This is a sub-category (inside another category)",
+        "iconKey": "Icon on the website",
         "aliases": "Other names"
       },
       "hints": {
@@ -926,6 +927,7 @@
         "metaTitle": "Shown as the title in search results; up to 70 characters. The name is used when empty.",
         "metaDescription": "Shown under the title in search results; up to 160 characters.",
         "subCategory": "For example Dhup inside Incense and lamps. Leave it off for a main category.",
+        "iconKey": "The small picture shown with this category on the home page. Empty lets the website pick one.",
         "aliases": "Add each other name on its own (press Enter or a comma). For example: chamal, rice, akshata, अक्षता. The website search and Google find the item by these names too. No # needed; one name once."
       },
       "sections": {
