@@ -3532,6 +3532,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/admin/kits/sets': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List kits as sets, a page of sets at a time
+     * @description Each row is a kit's packages together (Basic, Standard, Premium), without their items. The page, the limit and the totals count sets, so a screen loads only the rows it shows. Open a kit (GET /admin/kits/{id}) for its items.
+     */
+    get: operations['AdminKitController_sets'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/admin/kits/puja-plan': {
     parameters: {
       query?: never;
@@ -12548,6 +12568,94 @@ export interface components {
       /** Format: date-time */
       updatedAt: string;
     };
+    AdminKitSetResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @example satyanarayan-puja-kit */
+      slug: string;
+      /** @example Satyanarayan Puja Kit */
+      nameEn: string;
+      /** @example सत्यनारायण पूजा सामग्री */
+      nameNe: string;
+      nameRomanized: string | null;
+      /**
+       * @example [
+       *       "rice",
+       *       "chamal"
+       *     ]
+       */
+      aliases: string[];
+      description: string | null;
+      puja: components['schemas']['KitPujaResponse'] | null;
+      /** @description The list of things to remind the shopper of beside this kit */
+      reminderList: components['schemas']['ReminderListRefResponse'] | null;
+      /**
+       * @description Which of the puja's packages this is
+       * @enum {string|null}
+       */
+      tier: 'BASIC' | 'STANDARD' | 'PREMIUM' | null;
+      images: components['schemas']['KitImageResponse'][];
+      /**
+       * @description Today's price of the included items
+       * @example 1450.00
+       */
+      price: string;
+      /**
+       * @description How the kit discount is given
+       * @enum {string}
+       */
+      discountKind: 'PERCENT' | 'FLAT';
+      /**
+       * @description Off the items as a kit, when PERCENT
+       * @example 10.00
+       */
+      discountPercent: string;
+      /**
+       * @description Rupees off one kit, when FLAT
+       * @example 0.00
+       */
+      discountAmount: string;
+      /**
+       * @description One kit after its discount: what the cart charges
+       * @example 1305.00
+       */
+      salePrice: string;
+      /** @description What buying more kits takes off, from offers on now: from this many kits, this much off */
+      offerTiers: components['schemas']['KitOfferTierResponse'][];
+      /**
+       * @description Price of the optional items
+       * @example 300.00
+       */
+      optionalPrice: string;
+      /** @example NPR */
+      currency: string;
+      /** @description Every included item is on sale and in stock */
+      isAvailable: boolean;
+      /** @description Search engine title */
+      metaTitle: string | null;
+      /** @description Search engine description */
+      metaDescription: string | null;
+      /** @description The puja's hawan set is optional for the customer (a note, no price effect) */
+      hawanOptional: boolean;
+      /** @example KIT001 */
+      code: string;
+      isActive: boolean;
+      packed: boolean;
+      sortOrder: number;
+      /** @example 12 */
+      availableCount: number;
+      /**
+       * @description How many items the kit holds
+       * @example 18
+       */
+      itemCount: number;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: date-time */
+      updatedAt: string;
+      /** @description Every package of the set, Basic first; the first is this row itself */
+      set: components['schemas']['AdminKitCardResponse'][];
+    };
     PujaPlanLineResponse: {
       /**
        * Format: uuid
@@ -16338,7 +16446,7 @@ export interface components {
       /** @description Kept in the list but off the site */
       hiddenIds: string[];
       /** @description At most this many show; leave out to show all */
-      maxItems?: Record<string, never> | null;
+      maxItems?: number | null;
     };
     ScheduleFields: {
       sortOrder: number;
@@ -34433,6 +34541,75 @@ export interface operations {
             message: string;
             data: {
               items: components['schemas']['AdminKitCardResponse'][];
+              meta: components['schemas']['PageMetaDto'];
+            };
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminKitController_sets: {
+    parameters: {
+      query?: {
+        page?: number;
+        limit?: number;
+        /** @description Matches code or names */
+        q?: string;
+        isActive?: boolean;
+        /** @description Archived kits are left out; only lists just them, include both */
+        archived?: 'only' | 'include';
+        pujaId?: string;
+        /** @description Kits in this item group, and in every group inside it, to any depth */
+        groupId?: string;
+      };
+      header?: {
+        /** @description Branch code to narrow to; left out, every branch the user may see */
+        'X-Branch'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: {
+              items: components['schemas']['AdminKitSetResponse'][];
               meta: components['schemas']['PageMetaDto'];
             };
           };

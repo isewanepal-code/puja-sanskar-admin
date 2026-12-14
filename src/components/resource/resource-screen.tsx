@@ -90,7 +90,7 @@ export function ResourceScreen<T>({
   const list = useQuery({
     queryKey: [
       resource.scope ?? resource.key,
-      resource.path,
+      resource.listPath ?? resource.path,
       resource.listQuery ?? {},
       resource.list === 'paged' ? { q: query, page, pageSize } : 'all',
     ],
@@ -104,7 +104,7 @@ export function ResourceScreen<T>({
       // While searching, the list's usual order steps aside so the best match comes first.
       const { sort: _usualOrder, ...unsorted } = resource.listQuery ?? {};
       const searching = resource.searchable !== false && query.trim() !== '';
-      return request<Page<T>>('GET', resource.path, {
+      return request<Page<T>>('GET', resource.listPath ?? resource.path, {
         query: {
           ...(searching ? unsorted : resource.listQuery),
           ...(resource.searchable !== false && { q: query }),

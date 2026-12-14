@@ -14,7 +14,7 @@ import { choices } from '@/lib/choices';
 import { formatMoney } from '@/lib/format';
 import { searchKey } from '@/lib/nepali-fold';
 
-import { kitSetKey, kitSetRows, type Kit, type KitCard, type KitSetRow } from './lib/kit-set';
+import { kitSetKey, type Kit, type KitCard, type KitSetRow } from './lib/kit-set';
 
 export type { Kit };
 type Line = Schema<'AdminKitLineResponse'>;
@@ -33,22 +33,6 @@ const discount = discountFields({
   value: 'discountValue',
 });
 
-// Every kit for the list, a set of packages (Basic, Standard, Premium) standing as one row with a value
-// for each. Only the cards come (no items): a kit's items are fetched when it is opened or copied.
-async function loadKits(groupId: string): Promise<KitCard[]> {
-  const all: KitCard[] = [];
-  for (let page = 1; ; page += 1) {
-    const { items, meta } = await request<{
-      items: KitCard[];
-      meta: { page: number; totalPages: number };
-    }>('GET', '/admin/kits/cards', {
-      query: { page, limit: 100, ...(groupId && { groupId }) },
-    });
-    all.push(...items);
-    if (meta.page >= meta.totalPages) return all;
-  }
-}
-
 // One line for each package of the row, so the columns line up (names, items, prices).
 const perPackage = (row: KitSetRow, show: (kit: KitCard) => ReactNode) => (
   <div className="grid gap-0.5">
@@ -65,21 +49,10 @@ export function kitsResource(name: Name, groupId = ''): Resource<KitSetRow> {
   return {
     key: 'kits',
     path: '/admin/kits',
-    list: 'all',
-    loadAll: async () => kitSetRows(await loadKits(groupId)),
-    matches: (row, query) =>
-      searchKey(
-        [
-          row.nameNe,
-          row.nameEn,
-          row.nameRomanized,
-          ...row.aliases,
-          row.puja?.nameNe,
-          ...row.set.map((k) => k.code),
-        ]
-          .filter(Boolean)
-          .join(' '),
-      ).includes(query),
+    // A page of sets at a time, searched on the server: the list never holds more than it shows.
+    list: 'paged',
+    listPath: '/admin/kits/sets',
+    ...(groupId && { listQuery: { groupId } }),
     rowId: (row) => row.id,
     rowLabel: (row) => row.nameNe,
     canCreate: false,

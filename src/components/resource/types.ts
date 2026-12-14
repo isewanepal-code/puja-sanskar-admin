@@ -114,6 +114,8 @@ export type Resource<T> = {
   searchable?: boolean;
   // A list that comes inside another record (a kit's items), loaded whole.
   loadAll?: () => Promise<T[]>;
+  // Where a paged list is read from when that is not `path` (which still takes the edits).
+  listPath?: string;
   // Extra query sent with every list request.
   listQuery?: Record<string, string>;
   // An Excel download of the list, taking its filters and search.
