@@ -117,6 +117,34 @@
       "label": "Security check"
     }
   },
+  "notifications": {
+    "title": "Notifications",
+    "button": "Notifications",
+    "buttonUnread": "Notifications, {count} unread",
+    "readAll": "Mark all read",
+    "settings": "Settings",
+    "back": "Back",
+    "empty": "Nothing new yet.",
+    "settingsNote": "Choose what you are told about. This is only for you; others keep their own choice.",
+    "kinds": {
+      "ORDER_PLACED": "A new order",
+      "CUSTOMER_SIGNED_UP": "A new customer",
+      "LIST_REQUEST": "A list photo sent in",
+      "RETURN_REQUEST": "A return request",
+      "QUESTION": "A question about a product",
+      "REVIEW": "A new review",
+      "CONTACT_MESSAGE": "A contact message"
+    },
+    "sentence": {
+      "ORDER_PLACED": "New order #{number} from {name}, {total}",
+      "CUSTOMER_SIGNED_UP": "{name} signed up",
+      "LIST_REQUEST": "List photo #{number} from {name}",
+      "RETURN_REQUEST": "A customer asked to return an order",
+      "QUESTION": "A new question: {question}",
+      "REVIEW": "{name} wrote a {rating}-star review",
+      "CONTACT_MESSAGE": "Message from {name} ({phone})"
+    }
+  },
   "panel": {
     "menu": "Admin sections",
     "signOut": "Sign out",

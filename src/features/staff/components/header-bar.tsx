@@ -7,6 +7,7 @@ import { useState } from 'react';
 
 import { Icon } from '@/components/icons';
 import { NotesButton } from '@/features/notes';
+import { NotificationBell } from '@/features/notifications';
 import { routes } from '@/lib/routes';
 
 import { BranchSwitcher } from './branch-switcher';
@@ -84,6 +85,7 @@ export function HeaderBar({
             <TestModeSwitch initialOn={testMode} locked={testModeLocked} />
           </div>
           {canEditWebsite ? <EditWebsiteButton /> : null}
+          <NotificationBell />
           <NotesButton />
           <div className="hidden md:block">
             <BranchSwitcher current={branch} />

@@ -1,4 +1,32 @@
 {
+  "notifications": {
+    "title": "सूचनाहरू",
+    "button": "सूचनाहरू",
+    "buttonUnread": "सूचनाहरू, {count} नपढिएका",
+    "readAll": "सबै पढियो",
+    "settings": "सेटिङ",
+    "back": "फर्कनुहोस्",
+    "empty": "अहिले केही नयाँ छैन।",
+    "settingsNote": "कुन कुन कुराको सूचना चाहिने छान्नुहोस्। यो तपाईंको लागि मात्र हो; अरूले आ-आफ्नो छान्छन्।",
+    "kinds": {
+      "ORDER_PLACED": "नयाँ अर्डर",
+      "CUSTOMER_SIGNED_UP": "नयाँ ग्राहक",
+      "LIST_REQUEST": "सूचीको फोटो आयो",
+      "RETURN_REQUEST": "फिर्ता अनुरोध",
+      "QUESTION": "सामानबारे प्रश्न",
+      "REVIEW": "नयाँ समीक्षा",
+      "CONTACT_MESSAGE": "सम्पर्क सन्देश"
+    },
+    "sentence": {
+      "ORDER_PLACED": "{name} बाट नयाँ अर्डर #{number}, {total}",
+      "CUSTOMER_SIGNED_UP": "{name} ले खाता खोल्नुभयो",
+      "LIST_REQUEST": "{name} बाट सूचीको फोटो #{number}",
+      "RETURN_REQUEST": "एक ग्राहकले अर्डर फिर्ता गर्न अनुरोध गर्नुभयो",
+      "QUESTION": "नयाँ प्रश्न: {question}",
+      "REVIEW": "{name} ले {rating} ताराको समीक्षा लेख्नुभयो",
+      "CONTACT_MESSAGE": "{name} ({phone}) को सन्देश"
+    }
+  },
   "panel": {
     "language": "भाषा",
     "sections": {
