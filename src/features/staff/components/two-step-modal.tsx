@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Modal } from '@/components/ui/modal';
 import { isApiError, request } from '@/lib/api';
+import { LoadingState } from '@/components/feedback';
 
 type Setup = { secret: string; otpauthUri: string };
 
@@ -96,7 +97,7 @@ export function TwoStepModal({
   return (
     <Modal open={open} onOpenChange={close} size="sm" title={t('title')} description={t('note')}>
       {status.isPending ? (
-        <p className="text-sm text-muted-foreground">…</p>
+        <LoadingState />
       ) : recovery ? (
         <div className="grid gap-3">
           <p className="text-sm">{t('recoveryNote')}</p>

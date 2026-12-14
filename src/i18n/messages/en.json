@@ -5819,11 +5819,11 @@
       },
       "KITS_PAGE": {
         "name": "Kits page",
-        "note": "The order on the kits page."
+        "note": "What comes first on the kits page; every other kit follows."
       },
       "PUJAS_PAGE": {
         "name": "Pujas page",
-        "note": "The order on the pujas page."
+        "note": "What comes first on the pujas page; every other puja follows."
       }
     },
     "automatic": "Automatic",

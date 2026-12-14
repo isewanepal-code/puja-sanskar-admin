@@ -7,6 +7,7 @@ import { request } from '@/lib/api';
 
 import { groupKitSets, kitSetKey, type Kit } from '../lib/kit-set';
 import { KitSetEditor } from './kit-set-editor';
+import { LoadingState } from '@/components/feedback';
 
 // A saved kit as the same page that made it: its packages and their items, to change and save.
 export function KitSetPage({ id }: { id: string }) {
@@ -29,7 +30,7 @@ export function KitSetPage({ id }: { id: string }) {
   });
 
   if (kit.isPending || (key !== null && set.isPending)) {
-    return <p className="text-sm text-muted-foreground">…</p>;
+    return <LoadingState />;
   }
   if (kit.isError || !set.data) {
     return (

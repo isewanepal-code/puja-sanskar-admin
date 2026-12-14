@@ -19,6 +19,7 @@ import { useUnsavedGuard } from '@/lib/use-unsaved-guard';
 import { PujaKits } from './puja-kits';
 import { pujasResource } from '../resource';
 import type { Puja } from '../types';
+import { LoadingState } from '@/components/feedback';
 
 const STEPS = ['details', 'kits'] as const;
 type Step = (typeof STEPS)[number];
@@ -131,7 +132,7 @@ export function PujaPage({ id }: { id: string }) {
     else open(next);
   };
 
-  if (puja.isPending) return <p className="text-sm text-muted-foreground">…</p>;
+  if (puja.isPending) return <LoadingState />;
   if (puja.isError || !puja.data) {
     return (
       <p role="alert" className="text-sm text-destructive">

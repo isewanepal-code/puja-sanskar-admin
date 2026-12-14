@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons';
 import { isApiError, request, type Schema } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import { LoadingState } from '@/components/feedback';
 
 type Matrix = Schema<'RoleMatrixResponse'>;
 
@@ -18,7 +19,7 @@ export function RolesScreen() {
     queryFn: () => request<Matrix>('GET', '/admin/roles'),
   });
 
-  if (matrix.isPending) return <p className="text-sm text-muted-foreground">…</p>;
+  if (matrix.isPending) return <LoadingState />;
   if (matrix.isError) {
     return (
       <p role="alert" className="text-sm text-destructive">

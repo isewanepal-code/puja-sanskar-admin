@@ -29,6 +29,7 @@ import { isApiError, request } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 import type { Resource } from './types';
+import { LoadingState } from '@/components/feedback';
 
 type Page<T> = { items: T[]; meta: { totalPages: number } };
 
@@ -175,7 +176,7 @@ export function ReorderModal<T>({ resource, open, onOpenChange }: ReorderModalPr
       }
     >
       {list.isPending ? (
-        <p className="text-sm text-muted-foreground">…</p>
+        <LoadingState />
       ) : list.isError ? (
         <p role="alert" className="text-sm text-destructive">
           {isApiError(list.error) ? list.error.message : tf('failed')}

@@ -10,6 +10,7 @@ import { isApiError, request, type Schema } from '@/lib/api';
 import { formatDate } from '@/lib/format';
 
 import type { RepackPrefill } from './repack-form';
+import { LoadingState } from '@/components/feedback';
 
 type Level = Schema<'StockLevelResponse'>;
 type Pack = { variantId: string; label: string; quantity: number; undone?: boolean };
@@ -68,7 +69,7 @@ export function RepackHistory({
     >
       <div className="grid gap-3">
         <p className="text-sm text-muted-foreground">{t('note')}</p>
-        {list.isPending ? <p className="text-sm text-muted-foreground">…</p> : null}
+        {list.isPending ? <LoadingState /> : null}
         {list.data?.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t('none')}</p>
         ) : null}

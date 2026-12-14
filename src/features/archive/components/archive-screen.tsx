@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 
 import { ArchiveModal, RestoreModal, type ArchiveTarget } from './archive-modals';
 import { searchKey } from '@/lib/nepali-fold';
+import { LoadingState } from '@/components/feedback';
 
 type Summary = Schema<'ArchiveSummaryResponse'>;
 type Item = Schema<'ArchivedItemResponse'>;
@@ -284,7 +285,7 @@ type Row = {
 };
 
 function List({ rows, empty, loading }: { rows: Row[]; empty: string; loading?: boolean }) {
-  if (loading) return <p className="text-sm text-muted-foreground">…</p>;
+  if (loading) return <LoadingState />;
   if (rows.length === 0) {
     return (
       <p className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">

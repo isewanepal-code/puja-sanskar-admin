@@ -24,6 +24,7 @@ import { Icon } from '@/components/icons';
 import { useToast } from '@/components/overlays';
 import { isApiError, request, type Schema } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import { LoadingState } from '@/components/feedback';
 
 type Block = Schema<'HomeBlockResponse'>;
 
@@ -149,7 +150,7 @@ export function HomeLayoutPanel() {
       <h2 className="text-base font-semibold">{t('title')}</h2>
       <p className="mb-3 text-sm text-muted-foreground">{t('note')}</p>
       {layout.isPending ? (
-        <p className="text-sm text-muted-foreground">…</p>
+        <LoadingState />
       ) : layout.isError ? (
         <p role="alert" className="text-sm text-destructive">
           {isApiError(layout.error) ? layout.error.message : tf('failed')}

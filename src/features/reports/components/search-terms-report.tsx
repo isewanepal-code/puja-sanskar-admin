@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { request, type Schema } from '@/lib/api';
+import { LoadingState } from '@/components/feedback';
 
 type Term = Schema<'SearchTermResponse'>;
 
@@ -35,7 +36,7 @@ export function SearchTermsReport() {
         {t('onlyMissing')}
       </label>
       {list.isPending ? (
-        <p className="text-sm text-muted-foreground">…</p>
+        <LoadingState />
       ) : rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">{missing ? t('noneMissing') : t('none')}</p>
       ) : (

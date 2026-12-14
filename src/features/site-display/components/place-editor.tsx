@@ -108,12 +108,15 @@ export function PlaceEditor({
   list,
   choices,
   names,
+  wholePage = false,
 }: {
   list: DisplayList;
   // What can be added: kits or pujas, by what this place holds.
   choices: Choice[];
   // The names of everything that can be listed, to read a saved id.
   names: Map<string, string>;
+  // A whole page lists the chosen first and then the rest, so a count would only cut it short.
+  wholePage?: boolean;
 }) {
   const t = useTranslations('siteDisplay');
   const tf = useTranslations('forms');
@@ -138,7 +141,8 @@ export function PlaceEditor({
   const body = () => ({
     itemIds: entries.filter((entry) => entry.shown).map((entry) => entry.id),
     hiddenIds: entries.filter((entry) => !entry.shown).map((entry) => entry.id),
-    maxItems: max.trim() === '' ? null : Math.max(1, Math.min(200, Math.round(Number(max)))),
+    maxItems:
+      wholePage || max.trim() === '' ? null : Math.max(1, Math.min(200, Math.round(Number(max)))),
   });
 
   const save = useMutation({
@@ -194,19 +198,21 @@ export function PlaceEditor({
             }}
           />
         </div>
-        <label className="grid gap-1">
-          <span className="text-xs font-medium text-muted-foreground">{t('max')}</span>
-          <input
-            type="number"
-            min={1}
-            max={200}
-            inputMode="numeric"
-            value={max}
-            placeholder={t('all')}
-            onChange={(event) => setMax(event.target.value)}
-            className="h-9 w-28 rounded-md border border-border bg-background px-3 text-sm"
-          />
-        </label>
+        {wholePage ? null : (
+          <label className="grid gap-1">
+            <span className="text-xs font-medium text-muted-foreground">{t('max')}</span>
+            <input
+              type="number"
+              min={1}
+              max={200}
+              inputMode="numeric"
+              value={max}
+              placeholder={t('all')}
+              onChange={(event) => setMax(event.target.value)}
+              className="h-9 w-28 rounded-md border border-border bg-background px-3 text-sm"
+            />
+          </label>
+        )}
       </div>
 
       {automatic ? (

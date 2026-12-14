@@ -33,6 +33,7 @@ import { useModalFormDraft } from '@/lib/use-modal-form-draft';
 
 import { RepackSizesTable } from './repack-sizes-table';
 import { RepackSum } from './repack-sum';
+import { LoadingState } from '@/components/feedback';
 
 type Level = Schema<'StockLevelResponse'>;
 type Product = Schema<'AdminProductResponse'>;
@@ -353,7 +354,7 @@ export function RepackForm({
           </div>
         ) : null}
 
-        {product.isPending ? <p className="text-sm text-muted-foreground">…</p> : null}
+        {product.isPending ? <LoadingState /> : null}
         {!product.isPending && others.length === 0 ? (
           <div
             role="alert"

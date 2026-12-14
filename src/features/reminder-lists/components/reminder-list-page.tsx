@@ -7,6 +7,7 @@ import { request } from '@/lib/api';
 
 import type { ReminderList } from '../resources';
 import { ReminderListEditor } from './reminder-list-editor';
+import { LoadingState } from '@/components/feedback';
 
 // A saved list opened for change.
 export function ReminderListPage({ id }: { id: string }) {
@@ -15,7 +16,7 @@ export function ReminderListPage({ id }: { id: string }) {
     queryKey: ['reminderLists', id],
     queryFn: () => request<ReminderList>('GET', `/admin/reminder-lists/${id}`),
   });
-  if (list.isPending) return <p className="text-sm text-muted-foreground">…</p>;
+  if (list.isPending) return <LoadingState />;
   if (list.isError || !list.data) {
     return (
       <p role="alert" className="text-sm text-destructive">

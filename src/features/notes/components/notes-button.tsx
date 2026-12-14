@@ -13,6 +13,7 @@ import { Modal } from '@/components/ui/modal';
 import { usePathname } from '@/i18n/navigation';
 import { isApiError, request, type Schema } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import { LoadingState } from '@/components/feedback';
 
 type Note = Schema<'PageNoteResponse'>;
 type Tab = 'TODO' | 'DONE';
@@ -232,7 +233,7 @@ export function NotesButton() {
           </div>
 
           {notes.isPending ? (
-            <p className="text-sm text-muted-foreground">…</p>
+            <LoadingState />
           ) : shown.length === 0 ? (
             <p className="text-sm text-muted-foreground">
               {t(tab === 'TODO' ? 'noneOpen' : 'noneDone')}

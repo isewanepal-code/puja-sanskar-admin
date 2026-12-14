@@ -28,6 +28,7 @@ import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { isApiError, request, type Schema } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import { LoadingState } from '@/components/feedback';
 
 type MenuItem = Schema<'AdminMenuItemResponse'>;
 
@@ -226,7 +227,7 @@ export function MenuArrange({
         ))}
       </div>
       {list.isPending ? (
-        <p className="text-sm text-muted-foreground">…</p>
+        <LoadingState />
       ) : list.isError ? (
         <p role="alert" className="text-sm text-destructive">
           {isApiError(list.error) ? list.error.message : tf('failed')}

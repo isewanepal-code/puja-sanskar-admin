@@ -20,6 +20,7 @@ import { ItemEditPanel } from './item-edit-modal';
 import { OptionsPanel } from './options-panel';
 import { PhotosPanel } from './photos-panel';
 import { useProduct, type Product } from './use-product';
+import { LoadingState } from '@/components/feedback';
 
 // Prices and buying have pages of their own (Set quantity and price, Buy); this page keeps the rest.
 export const STEPS = ['basics', 'packs', 'photos', 'offers', 'more'] as const;
@@ -107,7 +108,7 @@ function PairsForm({ product }: { product: Product }) {
     queryKey: ['products', 'pairings', product.id],
     queryFn: () => request<Product[]>('GET', `/admin/products/${product.id}/pairings`),
   });
-  if (!paired.data) return <p className="text-sm text-muted-foreground">…</p>;
+  if (!paired.data) return <LoadingState />;
   return (
     <div className="grid gap-3">
       <ResourceForm
@@ -151,7 +152,7 @@ export function ItemPage({ id }: { id: string }) {
   const step: Step = asked && STEPS.includes(asked) ? asked : 'basics';
   const go = (next: Step) => router.replace(`${pathname}?step=${next}`, { scroll: false });
 
-  if (isPending) return <p className="text-sm text-muted-foreground">…</p>;
+  if (isPending) return <LoadingState />;
   if (isError || !product) {
     return (
       <p role="alert" className="text-sm text-destructive">

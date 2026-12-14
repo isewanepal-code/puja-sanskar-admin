@@ -24,6 +24,7 @@ import {
 import { useModalFormDraft } from '@/lib/use-modal-form-draft';
 
 import { useProduct, type Product } from './use-product';
+import { LoadingState } from '@/components/feedback';
 
 type Groups = Schema<'ItemGroupsResponse'>;
 
@@ -95,8 +96,10 @@ export function ItemEditModal({ id, onClose }: { id: string | null; onClose: () 
           onClose={onClose}
           withMore
         />
+      ) : product.isError ? (
+        <p className="text-sm text-muted-foreground">{t('notLoaded')}</p>
       ) : (
-        <p className="text-sm text-muted-foreground">{product.isError ? t('notLoaded') : '…'}</p>
+        <LoadingState />
       )}
     </Modal>
   );
@@ -105,7 +108,7 @@ export function ItemEditModal({ id, onClose }: { id: string | null; onClose: () 
 // The same form on the item's own page, filled and saved in place.
 export function ItemEditPanel({ id }: { id: string }) {
   const { ready } = useEditData(id);
-  if (!ready) return <p className="text-sm text-muted-foreground">…</p>;
+  if (!ready) return <LoadingState />;
   return (
     <EditBody
       key={`${ready.product.id}:${ready.product.updatedAt}`}

@@ -9,6 +9,7 @@ import { request } from '@/lib/api';
 import type { Choice } from '@/lib/choices';
 
 import { PlaceEditor, type DisplayList } from './place-editor';
+import { LoadingState } from '@/components/feedback';
 
 const GROUPS = [
   { key: 'hero', places: ['HERO_REEL_UP', 'HERO_REEL_DOWN'] },
@@ -63,7 +64,7 @@ export function SiteDisplayScreen() {
   }, [kits.data, pujas.data]);
 
   if (lists.isPending || kits.isPending || pujas.isPending) {
-    return <p className="text-sm text-muted-foreground">…</p>;
+    return <LoadingState />;
   }
   if (lists.isError || !lists.data) {
     return (
@@ -93,6 +94,7 @@ export function SiteDisplayScreen() {
                   list={list}
                   choices={list.kind === 'KITS' ? kitChoices : pujaChoices}
                   names={names}
+                  wholePage={group.key === 'pages'}
                 />
               ) : null;
             })}
