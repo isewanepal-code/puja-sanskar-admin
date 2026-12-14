@@ -71,6 +71,7 @@ export const routes = {
   articles: () => '/content/articles',
   banners: () => '/content/banners',
   homeSections: () => '/content/home-rows',
+  siteDisplay: () => '/content/site-display',
   reviews: () => '/content/reviews',
   questions: () => '/content/questions',
   returnRequests: () => '/orders/return-requests',

@@ -5544,6 +5544,63 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/display': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * The kits and pujas the shop chose for places on the site
+     * @description Only places the shop has set. A place that is not listed keeps its automatic order.
+     */
+    get: operations['DisplayController_chosen'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/display': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Every place on the site and the kits or pujas chosen for it */
+    get: operations['AdminDisplayController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/display/{place}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Choose, order and hide what one place shows
+     * @description Empty lists give the place back its automatic order.
+     */
+    put: operations['AdminDisplayController_save'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/admin/banners': {
     parameters: {
       query?: never;
@@ -16258,6 +16315,30 @@ export interface components {
       layout: components['schemas']['HomeBlockResponse'][];
       banners: components['schemas']['BannerResponse'][];
       sections: components['schemas']['HomeSectionResponse'][];
+    };
+    DisplayListResponse: {
+      /** @enum {string} */
+      place:
+        'HERO_REEL_UP' | 'HERO_REEL_DOWN' | 'HOME_KITS' | 'HOME_PUJAS' | 'KITS_PAGE' | 'PUJAS_PAGE';
+      /**
+       * @description What this place holds
+       * @enum {string}
+       */
+      kind: 'KITS' | 'PUJAS';
+      /** @description Shown, in display order */
+      itemIds: string[];
+      /** @description Kept in the list but off the site */
+      hiddenIds: string[];
+      /** @description At most this many show */
+      maxItems: number | null;
+    };
+    SaveDisplayListDto: {
+      /** @description Shown, in display order: kit ids for a kit place, puja ids for a puja place */
+      itemIds: string[];
+      /** @description Kept in the list but off the site */
+      hiddenIds: string[];
+      /** @description At most this many show; leave out to show all */
+      maxItems?: Record<string, never> | null;
     };
     ScheduleFields: {
       sortOrder: number;
@@ -43105,6 +43186,132 @@ export interface operations {
             message: string;
             data: components['schemas']['HomePageResponse'];
           };
+        };
+      };
+    };
+  };
+  DisplayController_chosen: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['DisplayListResponse'][];
+          };
+        };
+      };
+    };
+  };
+  AdminDisplayController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['DisplayListResponse'][];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminDisplayController_save: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        place: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SaveDisplayListDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['DisplayListResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
         };
       };
     };

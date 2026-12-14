@@ -70,6 +70,7 @@ export const searchPages: SearchPage[] = [
   page('articles', 'articles', 'blog', 'catalogue:read'),
   page('banners', 'banners', 'home slider offer', 'catalogue:read'),
   page('homeSections', 'homeSections', 'homepage rows', 'catalogue:read'),
+  page('siteDisplay', 'siteDisplay', 'hero home order hide show kits pujas', 'catalogue:read'),
   page('reviews', 'reviews', 'ratings testimonials', 'catalogue:read'),
   page('pandits', 'pandits', 'priest referral', 'promotions:manage'),
   page('discounts', 'discounts', 'coupon promo code offer', 'promotions:manage'),

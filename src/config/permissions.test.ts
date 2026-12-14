@@ -62,6 +62,7 @@ describe('can', () => {
       'articles',
       'banners',
       'homeSections',
+      'siteDisplay',
       'stories',
       'reviews',
       'questions',

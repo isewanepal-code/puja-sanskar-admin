@@ -200,7 +200,8 @@
       "patro": "Calendar",
       "questions": "Questions",
       "returnRequests": "Return requests",
-      "stockAlerts": "Stock alerts"
+      "stockAlerts": "Stock alerts",
+      "siteDisplay": "Site display"
     },
     "changePassword": "Change password",
     "groups": {
@@ -308,7 +309,8 @@
       "patro": "Dates, tithi and events. Import once a year.",
       "questions": "What shoppers ask about items. Write an answer to put it on the product page.",
       "returnRequests": "Buyers asking to send a delivered order back. Approve or decline.",
-      "stockAlerts": "People waiting for a sold-out pack to come back."
+      "stockAlerts": "People waiting for a sold-out pack to come back.",
+      "siteDisplay": "Choose, order and hide the kits and pujas shown in the hero, on the home page and on the other pages."
     },
     "sectionHint": {
       "dashboard": "Today's summary",
@@ -3047,7 +3049,8 @@
       "patro": "Calendar",
       "questions": "Questions",
       "returnRequests": "Return requests",
-      "stockAlerts": "Stock alerts"
+      "stockAlerts": "Stock alerts",
+      "siteDisplay": "Site display"
     }
   },
   "marketing": {
@@ -3890,7 +3893,8 @@
       "patro": "Calendar",
       "questions": "Questions",
       "returnRequests": "Return requests",
-      "stockAlerts": "Stock alerts"
+      "stockAlerts": "Stock alerts",
+      "siteDisplay": "Site display"
     },
     "pageGroups": {
       "dashboard": "Overview",
@@ -3952,7 +3956,8 @@
       "patro": "Website",
       "questions": "Website",
       "returnRequests": "Returns",
-      "stockAlerts": "Stock"
+      "stockAlerts": "Stock",
+      "siteDisplay": "Website"
     }
   },
   "kitPrice": {
@@ -5748,5 +5753,66 @@
     "recoveryNote": "Keep these recovery codes somewhere safe. Each works once if you lose your phone. They are not shown again.",
     "copy": "Copy codes",
     "done": "I have saved them"
+  },
+  "siteDisplay": {
+    "title": "Site display",
+    "intro": "Choose which kits and pujas the website shows in each place, in what order, and how many. A place you leave empty keeps its own automatic order. Switch an item off to keep it here but hide it from the site.",
+    "failed": "Could not load. Try again.",
+    "groups": {
+      "hero": {
+        "name": "Hero (top of the home page)",
+        "note": "The two columns of ready kits that move beside the big photo."
+      },
+      "home": {
+        "name": "Home page",
+        "note": "The kit and puja rows lower on the home page."
+      },
+      "pages": {
+        "name": "Other pages",
+        "note": "The full kits and pujas pages. What you list comes first, hidden ones are left out, the rest follow."
+      }
+    },
+    "places": {
+      "HERO_REEL_UP": {
+        "name": "Hero: the column that climbs",
+        "note": "Ready kits moving up. Only the kits listed show."
+      },
+      "HERO_REEL_DOWN": {
+        "name": "Hero: the column that falls",
+        "note": "Ready kits moving down. Only the kits listed show."
+      },
+      "HOME_KITS": {
+        "name": "Home page: ready kits",
+        "note": "The kits row on the home page. Only the kits listed show."
+      },
+      "HOME_PUJAS": {
+        "name": "Home page: pujas",
+        "note": "The pujas row on the home page. Only the pujas listed show."
+      },
+      "KITS_PAGE": {
+        "name": "Kits page",
+        "note": "The order on the kits page."
+      },
+      "PUJAS_PAGE": {
+        "name": "Pujas page",
+        "note": "The order on the pujas page."
+      }
+    },
+    "automatic": "Automatic",
+    "chosen": "{count} listed",
+    "automaticNote": "Nothing chosen: the site shows this place in its own order. Add a kit or puja above to take over.",
+    "addKit": "Add a kit",
+    "addPuja": "Add a puja",
+    "pickKit": "Search a kit…",
+    "pickPuja": "Search a puja…",
+    "max": "How many to show",
+    "all": "All",
+    "show": "Show {name}",
+    "remove": "Take {name} off the list",
+    "position": "No. {n}",
+    "gone": "Removed or not found",
+    "unsaved": "Not saved yet",
+    "save": "Save this place",
+    "saved": "Saved. The website follows within a minute."
   }
 }

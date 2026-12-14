@@ -73,6 +73,7 @@ export type NavSection = {
     | 'articles'
     | 'banners'
     | 'homeSections'
+    | 'siteDisplay'
     | 'stories'
     | 'reviews'
     | 'media'
@@ -358,6 +359,12 @@ export const navigation: NavGroup[] = [
       {
         key: 'homeSections',
         href: routes.homeSections(),
+        icon: 'grid',
+        permission: 'catalogue:read',
+      },
+      {
+        key: 'siteDisplay',
+        href: routes.siteDisplay(),
         icon: 'grid',
         permission: 'catalogue:read',
       },
