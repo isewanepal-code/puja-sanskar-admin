@@ -11,6 +11,7 @@ import { InfoTip } from '@/components/ui/info-tip';
 import { Input } from '@/components/ui/input';
 import { Modal } from '@/components/ui/modal';
 import { isApiError, request, type Schema } from '@/lib/api';
+import { LoadingState } from '@/components/feedback';
 
 type Preview = Schema<'DataResetPreviewResponse'>;
 type Extra = Schema<'ResetExtraResponse'>['key'];
@@ -76,7 +77,11 @@ export function DataResetScreen() {
               <b className="tabular-nums">{count.rows}</b>
             </li>
           ))}
-          {preview.isPending ? <li className="text-muted-foreground">…</li> : null}
+          {preview.isPending ? (
+            <li>
+              <LoadingState compact />
+            </li>
+          ) : null}
         </ul>
       </section>
 
