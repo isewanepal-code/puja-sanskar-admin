@@ -15,6 +15,7 @@ import { routes } from '@/lib/routes';
 
 import { kitsResource } from '../resources';
 import { KitView } from './kit-view';
+import { cloneKitSet } from '../lib/clone-kit-set';
 import type { KitSetRow } from '../lib/kit-set';
 
 // The kits, one row for each kit with a value for each of its packages. Adding and changing a kit
@@ -39,6 +40,16 @@ export function KitsScreen() {
     },
     onSuccess: async () => {
       setRemoving(null);
+      await queryClient.invalidateQueries({ queryKey: ['kits'] });
+    },
+    onError: (error) => toast.error(isApiError(error) ? error.message : tf('failed')),
+  });
+
+  const clone = useMutation({
+    mutationFn: (row: KitSetRow) =>
+      cloneKitSet(row.set, { ne: t('cloneSuffixNe'), en: t('cloneSuffixEn') }),
+    onSuccess: async (_, row) => {
+      toast.success(t('cloned', { name: row.nameNe }));
       await queryClient.invalidateQueries({ queryKey: ['kits'] });
     },
     onError: (error) => toast.error(isApiError(error) ? error.message : tf('failed')),
@@ -71,6 +82,12 @@ export function KitsScreen() {
         rowActions={(row) => (
           <>
             <IconButton icon="eye" label={tv('view')} onClick={() => setViewing(row)} />
+            <IconButton
+              icon="copy"
+              label={t('clone')}
+              disabled={clone.isPending}
+              onClick={() => clone.mutate(row)}
+            />
             <IconButton
               icon="trash"
               variant="danger"

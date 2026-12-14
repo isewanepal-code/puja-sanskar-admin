@@ -72,10 +72,14 @@ export function repeatedRows(rows: Row[], productOf: (row: Row) => string): numb
 }
 
 // A name that is already a kit's code (a copy of it, say) tries CODE_2, CODE_3 … until one is free.
-export async function createWithFreeCode<T>(base: string, make: (code: string) => Promise<T>) {
+export async function createWithFreeCode<T>(
+  base: string,
+  make: (code: string) => Promise<T>,
+  max = 22,
+) {
   for (let n = 1; ; n += 1) {
     const suffix = n === 1 ? '' : `_${n}`;
-    const code = `${base.slice(0, 22 - suffix.length)}${suffix}`;
+    const code = `${base.slice(0, max - suffix.length)}${suffix}`;
     try {
       return await make(code);
     } catch (error) {

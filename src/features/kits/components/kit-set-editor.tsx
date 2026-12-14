@@ -252,6 +252,16 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
     })),
   );
   const chosen = TIERS.filter((name) => packages[name].on);
+  // The hawan note is one choice for the whole kit, set once above the packages for all of them.
+  const hawanOptionalAll = (chosen.length ? chosen : TIERS).some(
+    (name) => packages[name].hawanOptional,
+  );
+  const setHawanOptionalAll = (value: boolean) =>
+    setPackages((all) => ({
+      BASIC: { ...all.BASIC, hawanOptional: value },
+      STANDARD: { ...all.STANDARD, hawanOptional: value },
+      PREMIUM: { ...all.PREMIUM, hawanOptional: value },
+    }));
   // What still keeps Save off, named, so nobody has to guess.
   const missing = [
     !nameNe.trim() && t('nameNe'),
@@ -426,6 +436,15 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
           <h2 className="font-heading text-base font-semibold">{t('packages')}</h2>
           <p className="text-sm text-muted-foreground">{t('packagesNote')}</p>
         </header>
+        <label className="flex items-center gap-2 border-b border-border px-5 py-3 text-sm font-medium">
+          <input
+            type="checkbox"
+            checked={hawanOptionalAll}
+            onChange={(e) => setHawanOptionalAll(e.target.checked)}
+            className="size-4"
+          />
+          {t('hawanOptional')}
+        </label>
         <div className="flex flex-wrap gap-2 border-b border-border px-5 py-3">
           {TIERS.map((name) => (
             <button

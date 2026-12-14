@@ -71,17 +71,6 @@ export function KitRowsTable({
       <p className="text-xs text-muted-foreground">
         {section === 'hawan' ? t('hawanNote') : t('itemsNote')}
       </p>
-      {section === 'hawan' ? (
-        <label className="inline-flex items-center gap-2 text-sm font-medium">
-          <input
-            type="checkbox"
-            checked={pkg.hawanOptional}
-            onChange={(e) => change({ hawanOptional: e.target.checked })}
-            className="size-4"
-          />
-          {t('hawanOptional')}
-        </label>
-      ) : null}
       <div className="overflow-x-auto rounded-md border border-border">
         <table className="w-full border-collapse text-sm">
           <thead className="bg-muted/60 text-xs text-muted-foreground uppercase">
