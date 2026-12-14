@@ -210,9 +210,19 @@ export function PlaceEditor({
       </div>
 
       {automatic ? (
-        <p className="rounded-lg border border-dashed border-border px-3 py-4 text-sm text-muted-foreground">
-          {t('automaticNote')}
-        </p>
+        <div className="grid justify-items-start gap-3 rounded-lg border border-dashed border-border px-3 py-4 text-sm text-muted-foreground">
+          <p>{t('automaticNote')}</p>
+          {choices.length > 0 ? (
+            <Button
+              variant="secondary"
+              onClick={() =>
+                setEntries(choices.map((choice) => ({ id: String(choice.value), shown: true })))
+              }
+            >
+              {t(list.kind === 'KITS' ? 'fillKits' : 'fillPujas', { count: choices.length })}
+            </Button>
+          ) : null}
+        </div>
       ) : (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
           <SortableContext items={ids} strategy={verticalListSortingStrategy}>

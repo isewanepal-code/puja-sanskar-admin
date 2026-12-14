@@ -5801,6 +5801,8 @@
     "automatic": "Automatic",
     "chosen": "{count} listed",
     "automaticNote": "Nothing chosen: the site shows this place in its own order. Add a kit or puja above to take over.",
+    "fillKits": "Fill with all {count} kits, then arrange",
+    "fillPujas": "Fill with all {count} pujas, then arrange",
     "addKit": "Add a kit",
     "addPuja": "Add a puja",
     "pickKit": "Search a kit…",
