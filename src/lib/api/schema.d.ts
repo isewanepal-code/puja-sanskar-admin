@@ -7577,6 +7577,7 @@ export interface components {
         | 'expenses:write'
         | 'expenses:manage'
         | 'notes:use'
+        | 'notifications:use'
         | 'site-texts:edit'
         | 'data:reset'
       )[];

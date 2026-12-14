@@ -85,7 +85,7 @@ export function HeaderBar({
             <TestModeSwitch initialOn={testMode} locked={testModeLocked} />
           </div>
           {canEditWebsite ? <EditWebsiteButton /> : null}
-          <NotificationBell />
+          {staff.permissions.includes('notifications:use') ? <NotificationBell /> : null}
           <NotesButton />
           <div className="hidden md:block">
             <BranchSwitcher current={branch} />
