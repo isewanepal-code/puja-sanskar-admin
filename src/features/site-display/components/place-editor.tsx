@@ -125,6 +125,9 @@ export function PlaceEditor({
   const [entries, setEntries] = useState<Entry[]>(() => entriesOf(list));
   const [max, setMax] = useState(list.maxItems ? String(list.maxItems) : '');
   const [picked, setPicked] = useState('');
+  // Only a hero reel moves, so only it has a pace to set.
+  const isReel = list.place.startsWith('HERO_REEL');
+  const [speed, setSpeed] = useState(list.secondsPerKit ? String(list.secondsPerKit) : '');
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
@@ -143,6 +146,8 @@ export function PlaceEditor({
     hiddenIds: entries.filter((entry) => !entry.shown).map((entry) => entry.id),
     maxItems:
       wholePage || max.trim() === '' ? null : Math.max(1, Math.min(200, Math.round(Number(max)))),
+    secondsPerKit:
+      !isReel || speed.trim() === '' ? null : Math.max(2, Math.min(120, Math.round(Number(speed)))),
   });
 
   const save = useMutation({
@@ -159,6 +164,7 @@ export function PlaceEditor({
     itemIds: list.itemIds,
     hiddenIds: list.hiddenIds,
     maxItems: list.maxItems,
+    secondsPerKit: list.secondsPerKit ?? null,
   });
   const dirty = JSON.stringify(body()) !== saved;
   const automatic = entries.length === 0;
@@ -198,6 +204,22 @@ export function PlaceEditor({
             }}
           />
         </div>
+        {isReel ? (
+          <label className="grid gap-1">
+            <span className="text-xs font-medium text-muted-foreground">{t('speed')}</span>
+            <input
+              type="number"
+              min={2}
+              max={120}
+              inputMode="numeric"
+              value={speed}
+              placeholder={t('speedDefault')}
+              onChange={(event) => setSpeed(event.target.value)}
+              aria-describedby={`${list.place}-speed-hint`}
+              className="h-9 w-28 rounded-md border border-border bg-background px-3 text-sm"
+            />
+          </label>
+        ) : null}
         {wholePage ? null : (
           <label className="grid gap-1">
             <span className="text-xs font-medium text-muted-foreground">{t('max')}</span>
@@ -214,6 +236,11 @@ export function PlaceEditor({
           </label>
         )}
       </div>
+      {isReel ? (
+        <p id={`${list.place}-speed-hint`} className="-mt-1 text-xs text-muted-foreground">
+          {t('speedHint')}
+        </p>
+      ) : null}
 
       {automatic ? (
         <div className="grid justify-items-start gap-3 rounded-lg border border-dashed border-border px-3 py-4 text-sm text-muted-foreground">
@@ -262,6 +289,7 @@ export function PlaceEditor({
           onClick={() => {
             setEntries(entriesOf(list));
             setMax(list.maxItems ? String(list.maxItems) : '');
+            setSpeed(list.secondsPerKit ? String(list.secondsPerKit) : '');
           }}
         >
           {tf('cancel')}

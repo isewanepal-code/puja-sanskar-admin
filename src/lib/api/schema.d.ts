@@ -16567,6 +16567,8 @@ export interface components {
       hiddenIds: string[];
       /** @description At most this many show */
       maxItems: number | null;
+      /** @description Seconds each kit takes to pass in a hero reel */
+      secondsPerKit: number | null;
     };
     SaveDisplayListDto: {
       /** @description Shown, in display order: kit ids for a kit place, puja ids for a puja place */
@@ -16575,6 +16577,8 @@ export interface components {
       hiddenIds: string[];
       /** @description At most this many show; leave out to show all */
       maxItems?: number | null;
+      /** @description Seconds each kit takes to pass in a hero reel; leave out for the default pace */
+      secondsPerKit?: number | null;
     };
     ScheduleFields: {
       sortOrder: number;
