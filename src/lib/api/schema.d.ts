@@ -5235,6 +5235,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/admin/catalogue-overview': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Items, kits and pujas: how many, how many shown, what is missing */
+    get: operations['AdminCatalogueOverviewController_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/orders/track': {
     parameters: {
       query?: never;
@@ -15885,6 +15902,69 @@ export interface components {
       /** @description Oldest first */
       items: components['schemas']['ReceivableRowResponse'][];
       meta: components['schemas']['PageMetaResponse'];
+    };
+    NamedCountResponse: {
+      total: number;
+      /** @description Shown on the website */
+      shown: number;
+      id: string;
+      nameEn: string;
+      nameNe: string;
+    };
+    UnfinishedItemResponse: {
+      id: string;
+      nameEn: string;
+      nameNe: string;
+      /** @enum {string} */
+      missing: 'price' | 'photo';
+    };
+    ItemCountsResponse: {
+      total: number;
+      /** @description Shown on the website */
+      shown: number;
+      withoutPrice: number;
+      withoutPhoto: number;
+      byCategory: components['schemas']['NamedCountResponse'][];
+      needsWork: components['schemas']['UnfinishedItemResponse'][];
+    };
+    KitCountsResponse: {
+      total: number;
+      /** @description Shown on the website */
+      shown: number;
+      ofAPuja: number;
+    };
+    PujaGroupCountResponse: {
+      total: number;
+      /** @description Shown on the website */
+      shown: number;
+      id: string;
+      nameEn: string;
+      nameNe: string;
+      withKit: number;
+    };
+    PujaKitCountResponse: {
+      total: number;
+      /** @description Shown on the website */
+      shown: number;
+      id: string;
+      nameEn: string;
+      nameNe: string;
+      kits: number;
+      kitsShown: number;
+    };
+    PujaCountsResponse: {
+      total: number;
+      /** @description Shown on the website */
+      shown: number;
+      withKit: number;
+      ungrouped: number;
+      byGroup: components['schemas']['PujaGroupCountResponse'][];
+      rows: components['schemas']['PujaKitCountResponse'][];
+    };
+    CatalogueOverviewResponse: {
+      items: components['schemas']['ItemCountsResponse'];
+      kits: components['schemas']['KitCountsResponse'];
+      pujas: components['schemas']['PujaCountsResponse'];
     };
     TrackedStepResponse: {
       /** @enum {string} */
@@ -42282,6 +42362,49 @@ export interface operations {
         };
         content: {
           'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCatalogueOverviewController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['CatalogueOverviewResponse'];
+          };
         };
       };
       /** @description UNAUTHORIZED */

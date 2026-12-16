@@ -786,7 +786,47 @@
     "margin": "{percent}% मार्जिन",
     "expenses": "खर्च",
     "netProfit": "खुद नाफा",
-    "netNote": "खर्च र टुटफुट घटाएर, VAT बाहेक"
+    "netNote": "खर्च र टुटफुट घटाएर, VAT बाहेक",
+    "views": {
+      "business": "बिक्री र पैसा",
+      "catalogue": "सामान, किट र पूजा"
+    },
+    "catalogue": {
+      "items": "सामान",
+      "kits": "किट",
+      "pujas": "पूजा",
+      "split": "{shown} देखिने · {hidden} लुकेको",
+      "withKit": "{count} मा किट छ",
+      "noPrice": "मोल नराखिएका सामान",
+      "noPhoto": "{count} मा फोटो छैन",
+      "everyKit": "सबै किट",
+      "noKits": "अझै किट छैन।",
+      "kit": "किट",
+      "puja": "पूजा",
+      "price": "मोल",
+      "canSell": "बेच्न सकिने",
+      "status": "वेबसाइटमा",
+      "shown": "देखिन्छ",
+      "hidden": "लुकेको",
+      "open": "खोल्नुहोस्",
+      "byCategory": "Category अनुसार सामान",
+      "allItems": "सबै सामान",
+      "category": "Category",
+      "unfinished": "पूरा गर्न बाँकी सामान",
+      "allDone": "देखिने सबै सामानको मोल र फोटो छ।",
+      "item": "सामान",
+      "missing": "के छैन",
+      "lacks": {
+        "price": "मोल",
+        "photo": "फोटो"
+      },
+      "everyPuja": "सबै पूजा र तिनका किट",
+      "kitsShown": "देखिने किट",
+      "byGroup": "समूह अनुसार पूजा",
+      "group": "समूह",
+      "haveKit": "किट भएका",
+      "noGroup": "समूहमा नराखिएका"
+    }
   },
   "counterSale": {
     "pack": "सामान वा किट",

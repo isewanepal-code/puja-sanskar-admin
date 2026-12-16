@@ -620,7 +620,47 @@
     "margin": "{percent}% margin",
     "expenses": "Expenses",
     "netProfit": "Net profit",
-    "netNote": "After expenses and damage, without VAT"
+    "netNote": "After expenses and damage, without VAT",
+    "views": {
+      "business": "Sales and money",
+      "catalogue": "Items, kits and pujas"
+    },
+    "catalogue": {
+      "items": "Items",
+      "kits": "Kits",
+      "pujas": "Pujas",
+      "split": "{shown} shown · {hidden} hidden",
+      "withKit": "{count} with a kit",
+      "noPrice": "Items with no price",
+      "noPhoto": "{count} with no photo",
+      "everyKit": "Every kit",
+      "noKits": "No kits yet.",
+      "kit": "Kit",
+      "puja": "Puja",
+      "price": "Price",
+      "canSell": "Can sell",
+      "status": "On website",
+      "shown": "Shown",
+      "hidden": "Hidden",
+      "open": "Open",
+      "byCategory": "Items by category",
+      "allItems": "Every item",
+      "category": "Category",
+      "unfinished": "Shown items to finish",
+      "allDone": "Every shown item has a price and a photo.",
+      "item": "Item",
+      "missing": "Missing",
+      "lacks": {
+        "price": "Price",
+        "photo": "Photo"
+      },
+      "everyPuja": "Every puja and its kits",
+      "kitsShown": "Kits shown",
+      "byGroup": "Pujas by group",
+      "group": "Group",
+      "haveKit": "Have a kit",
+      "noGroup": "In no group"
+    }
   },
   "orders": {
     "title": "Orders",

@@ -6,10 +6,14 @@ import { addDays, changeOf, parseRange, periodsFor, shopToday } from '../lib/per
 import { Attention } from './attention';
 import { BarRow } from './bar-row';
 import { BranchFlow } from './branch-flow';
+import { CatalogueView } from './catalogue-view';
+import { VIEWS, ViewTabs, type View } from './view-tabs';
 import { ArchivePanel, CashAndBank, PujasPanel } from './cash-and-pujas';
 import { FlowPanels } from './flow-panels';
 import {
   getAccounts,
+  getAllKits,
+  getCatalogue,
   getArchiveSummary,
   getAttention,
   getFlow,
@@ -47,6 +51,8 @@ export async function DashboardScreen({
   const locale = await resolveLocale(params);
   const t = await getTranslations({ locale, namespace: 'dashboard' });
   const me = await getMe();
+  const asked = (await searchParams).view?.toString();
+  const view: View = VIEWS.find((name) => name === asked) ?? 'business';
   const range = parseRange((await searchParams).range?.toString());
   const { current, previous } = periodsFor(range);
   const showReports = can(me.permissions, 'reports:read');
@@ -55,6 +61,31 @@ export async function DashboardScreen({
   const showStock = can(me.permissions, 'inventory:read');
 
   const showMoney = can(me.permissions, 'money:read');
+  const tabs = showCatalogue ? (
+    <ViewTabs current={view} label={(name) => t(`views.${name}`)} />
+  ) : null;
+  if (view === 'catalogue' && showCatalogue) {
+    const day0 = shopToday();
+    const [catalogue, kits, shop, pujaCounts, archived] = await Promise.all([
+      getCatalogue(),
+      getAllKits(),
+      getShopCounts({ kits: true, items: true, stock: showStock }),
+      getPujaCounts(day0, addDays(day0, 45)),
+      getArchiveSummary(),
+    ]);
+    return (
+      <div className="grid gap-6">
+        <h1 className="font-heading text-2xl font-semibold">{t('title')}</h1>
+        {tabs}
+        <CatalogueView catalogue={catalogue} kits={kits} locale={locale} />
+        <ShopCounts counts={shop} />
+        <section className="grid gap-4 lg:grid-cols-2">
+          <PujasPanel pujas={pujaCounts} />
+          <ArchivePanel archive={archived} />
+        </section>
+      </div>
+    );
+  }
   const today = shopToday();
   const drawn = periodsFor(range === 1 ? 7 : range);
   const day = { from: today, to: today };
@@ -68,8 +99,6 @@ export async function DashboardScreen({
     flowToday,
     flow,
     accounts,
-    pujas,
-    archive,
     soldToday,
     profitToday,
     profit,
@@ -83,12 +112,10 @@ export async function DashboardScreen({
     showReports ? getSalesTrend(drawn.current) : null,
     showReports ? getSalesTrend(drawn.previous) : null,
     showOrders ? listOrders({ page: 1, status: 'PENDING' }, 5) : null,
-    getShopCounts({ kits: showCatalogue, items: showCatalogue, stock: showStock }),
+    getShopCounts({ kits: false, items: false, stock: showStock }),
     showReports ? getFlow(day) : null,
     showReports ? getFlow(current) : null,
     showMoney ? getAccounts() : null,
-    showCatalogue ? getPujaCounts(today, addDays(today, 45)) : null,
-    showCatalogue ? getArchiveSummary() : null,
     showReports ? getSummary(day) : null,
     showReports ? getProfit(day) : null,
     showReports ? getProfit(current) : null,
@@ -131,6 +158,8 @@ export async function DashboardScreen({
           />
         ) : null}
       </header>
+
+      {tabs}
 
       {flowToday && soldToday && profitToday ? (
         <TodayStrip
@@ -422,13 +451,9 @@ export async function DashboardScreen({
       {flow ? <FlowPanels flow={flow} /> : null}
       {flow ? <BranchFlow flow={flow} /> : null}
 
-      <ShopCounts counts={counts} />
-
-      {accounts || pujas || archive ? (
-        <section className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
-          {accounts ? <CashAndBank accounts={accounts} /> : null}
-          {pujas ? <PujasPanel pujas={pujas} /> : null}
-          {archive ? <ArchivePanel archive={archive} /> : null}
+      {accounts ? (
+        <section className="grid gap-4 lg:grid-cols-2">
+          <CashAndBank accounts={accounts} />
         </section>
       ) : null}
     </div>

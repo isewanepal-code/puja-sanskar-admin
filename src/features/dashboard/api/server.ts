@@ -195,3 +195,20 @@ export async function getAttention(may: {
     expiring: batches?.length ?? 0,
   };
 }
+
+// Items, kits and pujas: how many, how many the website shows, and what is missing.
+export async function getCatalogue() {
+  return unwrap((await sessionApi()).GET('/api/v1/admin/catalogue-overview'));
+}
+
+// Every kit the shop has, shown or hidden.
+export async function getAllKits() {
+  const api = await sessionApi();
+  const at = (page: number) =>
+    unwrap(api.GET('/api/v1/admin/kits', { params: { query: { page, limit: 100 } } }));
+  const first = await at(1);
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(0, first.meta.totalPages - 1) }, (_, i) => at(i + 2)),
+  );
+  return [first, ...rest].flatMap((page) => page.items);
+}
