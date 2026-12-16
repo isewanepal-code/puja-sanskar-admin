@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { ERRORS_NE, WITH_DETAIL } from './errors-ne';
+
 const errorEnvelopeSchema = z.object({
   success: z.literal(false),
   message: z.string(),
@@ -34,22 +36,29 @@ export class ApiError extends Error {
 export const isApiError = (error: unknown, ...codes: string[]): error is ApiError =>
   error instanceof ApiError && (codes.length === 0 || codes.includes(error.code));
 
-const chooseBranch = () =>
-  globalThis.document?.documentElement.lang === 'ne'
-    ? 'पहिले स्क्रिनको माथि शाखा छान्नुहोस्।'
-    : 'Choose a branch at the top of the screen first.';
+// The message staff read: the API's own in English, ours by code in Nepali.
+export function inPanelLanguage(code: string, message: string): string {
+  const nepali = globalThis.document?.documentElement.lang === 'ne';
+  // The API speaks of a header; staff choose the branch at the top of the screen.
+  if (code === 'BRANCH_REQUIRED') {
+    return nepali
+      ? 'पहिले स्क्रिनको माथि शाखा छान्नुहोस्।'
+      : 'Choose a branch at the top of the screen first.';
+  }
+  const translated = nepali ? ERRORS_NE[code] : undefined;
+  if (!translated) return message;
+  return WITH_DETAIL.has(code) ? `${translated} (${message})` : translated;
+}
 
 export function toApiError(status: number, body: unknown): ApiError {
   const parsed = errorEnvelopeSchema.safeParse(body);
   if (!parsed.success) {
-    return new ApiError('The server returned an unexpected answer.', {
-      status,
-      code: status === 0 ? 'NETWORK_ERROR' : 'INVALID_RESPONSE',
-    });
+    const code = status === 0 ? 'NETWORK_ERROR' : 'INVALID_RESPONSE';
+    const message = inPanelLanguage(code, 'The server returned an unexpected answer.');
+    return new ApiError(message, { status, code });
   }
   const { message, error, requestId } = parsed.data;
-  // The API speaks of a header; staff choose the branch at the top of the screen.
-  const shown = error.code === 'BRANCH_REQUIRED' ? chooseBranch() : message;
+  const shown = inPanelLanguage(error.code, message);
   return new ApiError(shown, { status, code: error.code, details: error.details, requestId });
 }
 

@@ -19,6 +19,17 @@ describe('API errors', () => {
     expect(isApiError(error, 'CART_EMPTY')).toBe(false);
   });
 
+  it('should answer Nepali staff in Nepali, keeping a name the English holds', () => {
+    document.documentElement.lang = 'ne';
+    expect(toApiError(400, envelope('CART_EMPTY')).message).toBe('कार्ट खाली छ');
+    expect(toApiError(409, envelope('BRAND_ALREADY_EXISTS')).message).toContain(
+      '(English for staff)',
+    );
+    expect(toApiError(400, envelope('SOMETHING_NEW')).message).toBe('English for staff');
+    document.documentElement.lang = 'en';
+    expect(toApiError(400, envelope('CART_EMPTY')).message).toBe('English for staff');
+  });
+
   it('should name an answer that is no envelope', () => {
     expect(toApiError(502, '<html>').code).toBe('INVALID_RESPONSE');
   });

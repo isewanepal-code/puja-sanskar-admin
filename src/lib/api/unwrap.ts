@@ -1,4 +1,4 @@
-import { ApiError, toApiError } from './errors';
+import { ApiError, inPanelLanguage, toApiError } from './errors';
 
 type Result<D> = { data?: D; error?: unknown; response: Response };
 
@@ -6,7 +6,8 @@ async function settle<D>(call: Promise<Result<D>>): Promise<Result<D>> {
   try {
     return await call;
   } catch {
-    throw new ApiError('Unable to reach the server.', { status: 0, code: 'NETWORK_ERROR' });
+    const message = inPanelLanguage('NETWORK_ERROR', 'Unable to reach the server.');
+    throw new ApiError(message, { status: 0, code: 'NETWORK_ERROR' });
   }
 }
 
