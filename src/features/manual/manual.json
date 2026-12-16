@@ -1,14 +1,14 @@
 {
-  "title": "Puja Sanskar Admin — Full Manual",
+  "title": "Ritam Puja Mart Admin — Full Manual",
   "subtitle": "From setting up the shop to selling: every page, every box and every column, in plain words.",
-  "updated": "2026-11-23",
+  "updated": "2026-12-16",
   "chapters": [
     {
       "id": "start",
       "title": "0 · Before you start",
       "nepali": "सुरु गर्नु अघि यो पढ्नुहोस्।",
       "where": "Every page",
-      "intro": "The sidebar on the left goes in the order the work is done: 1 Setup, 2 Items, 3 Buy, 4 Stock, 5 Pujas, 6 Kits, 7 Sell, 8 Returns, 9 Money, then Offers, Website and Settings. Do them in that order the first time. Every page is a sidebar entry; there are no tabs to look for. Click a group's name to open or close it (the one you are in stays open; \"Expand all\" opens everything). Switch language with EN | नेपाली at the top.",
+      "intro": "The sidebar on the left goes in the order the work is done: 1 Setup, 2 Items, 3 Buy, 4 Stock, 5 Pujas, 6 Kits, 7 Sell, 8 Returns, 9 Money, 10 Reports, then Offers, Website and Settings. Do them in that order the first time. Every page is a sidebar entry; there are no tabs to look for. Click a group's name to open or close it (the one you are in stays open; \"Expand all\" opens everything). Switch language with EN | नेपाली at the top.",
       "steps": [
         "Look at the top bar: Staging (yellow strip) is for practice; anything can be deleted. Production is real work: things already bought or sold cannot be deleted.",
         "Main branch (top right) is the shop whose stock you see and change.",
@@ -49,6 +49,48 @@
         [
           "Grey / yellow / white rows in Excel",
           "Grey = already in the shop, locked. Pale yellow = may be changed (price, supplier). White = new rows you can fill."
+        ]
+      ]
+    },
+    {
+      "id": "signin",
+      "title": "0.1 · Sign in and keep your account safe",
+      "nepali": "लगइन र खाताको सुरक्षा।",
+      "where": "Sign-in page; your name (top right)",
+      "steps": [
+        "Sign in with your staff email and password. After several wrong tries a security check appears, then the account is locked for a while.",
+        "Forgot password: press “Forgot password” on the sign-in page, enter your staff email, open the link sent to it and set a new password.",
+        "Two-step sign-in: your name → Two-step sign-in → scan the QR code with an authenticator app (Google Authenticator, Authy), type the 6-digit code and keep the recovery codes somewhere safe.",
+        "If your role requires two-step, the panel shows only the set-up screen until you finish it.",
+        "Your name → Change password (if the shop allows it for staff). You are then signed out everywhere and sign in again.",
+        "Lost a phone or used a shared computer: your name → Sign out everywhere."
+      ]
+    },
+    {
+      "id": "dashboard",
+      "title": "0.2 · Dashboard",
+      "nepali": "आजको हिसाब एकै नजरमा।",
+      "where": "Sidebar → Overview → Dashboard",
+      "intro": "The first page. Each box opens the screen its figure comes from. You see only what your role may see. Pick Today, 7, 30 or 90 days at the top.",
+      "terms": [
+        [
+          "Today",
+          "Sold, money received, money paid out, cost of the goods sold, expenses and the profit or loss of today."
+        ],
+        [
+          "Right now",
+          "What customers owe you, what you owe suppliers, cash and bank, and the value of the stock at cost."
+        ],
+        [
+          "Needs attention",
+          "Orders to confirm, return requests, list photos, unanswered questions, sizes out of stock or running low, batches expiring. Press one to deal with it."
+        ],
+        ["Cost of goods sold", "What the things you sold had cost you to buy."],
+        ["Gross profit", "Sales (without VAT) less the cost of goods sold."],
+        ["Net profit", "Gross profit less expenses and damaged or lost stock."],
+        [
+          "Below",
+          "Sales per day, online and counter, best selling items, how customers paid, orders by status, money and stock in and out, stock by branch, kits, items, pujas."
         ]
       ]
     },
@@ -264,7 +306,8 @@
         "Download Excel: the whole list, one sheet per category, in your Excel layout.",
         "Upload Excel: add new items and change words, prices and suppliers (chapter 2.4).",
         "Row icons: the tag sets quantities and prices; the pen changes the item's details (the same form as Add item); then archive and delete.",
-        "Columns Quantities and Selling price show up to 4; press either to see all quantities and prices of the item in a popup."
+        "Columns Quantities and Selling price show up to 4; press either to see all quantities and prices of the item in a popup.",
+        "The copy button on a row (Make a copy of this item to edit) makes a hidden draft to change and publish."
       ]
     },
     {
@@ -619,7 +662,8 @@
         ["Discount", "5 %", "Taken off the items' total when bought as a kit."]
       ],
       "tips": [
-        "The fastest way: in the Excel (chapter 5.3) write \"Make from puja samagri = हो\" and the kit is filled from the puja's samagri list."
+        "The fastest way: in the Excel (chapter 5.3) write \"Make from puja samagri = हो\" and the kit is filled from the puja's samagri list.",
+        "Make a copy starts a new kit from an existing one. A kit has one hawan choice. It can also show a reminder list (Items → Reminder lists)."
       ]
     },
     {
@@ -630,7 +674,8 @@
       "steps": [
         "Puja groups form a tree, as deep as needed: चाडपर्व → दशैं → नवरात्र. Levels are called वर्ग, उपवर्ग, समूह.",
         "Each puja sits in a group, has a type (पूजा, चाडपर्व, संस्कार, व्रत, शान्ति, श्राद्ध, पाठ, हवन) and a samagri list.",
-        "The samagri list names search groups (अबिर, धूप, कलश) with how much and Required / Optional. The website shows this list and the puja's kits."
+        "The samagri list names search groups (अबिर, धूप, कलश) with how much and Required / Optional. The website shows this list and the puja's kits.",
+        "Make a copy starts a new puja from an existing one; the detailed information takes formatted text and tables."
       ]
     },
     {
@@ -748,16 +793,170 @@
       ]
     },
     {
+      "id": "orders-web",
+      "title": "6.2 · Orders, bills, customers and requests from the website",
+      "nepali": "वेबसाइटबाट आएका अर्डर र अनुरोध।",
+      "where": "Sidebar → 7 Sell, 8 Returns, 4 Stock and Website",
+      "terms": [
+        [
+          "Orders",
+          "Every online and counter order. Open one to confirm it, take payment, move it to delivered or cancel it. Filter by status, channel and how it was paid for."
+        ],
+        ["Bills", "Tax invoices issued for orders; open one to print it."],
+        [
+          "Customers / Carts",
+          "Who bought, their orders, and what is waiting in carts (view only)."
+        ],
+        [
+          "Chat and photo lists",
+          "A list sent by photo, WhatsApp, Messenger or Viber: fill each line with our item and quantity, press Mark ready and share, send the link to the customer."
+        ],
+        ["Messages / Reminders", "Messages from the website, and reminders customers asked for."],
+        [
+          "Return requests",
+          "A buyer asks to send a delivered order back, within the return window set in Rules. Approve or decline; record the goods under Customer returns."
+        ],
+        [
+          "Questions / Reviews",
+          "Answer a question to put it on the item page. Publish or hide reviews."
+        ],
+        ["Stock alerts", "People waiting for a sold-out size to come back."]
+      ]
+    },
+    {
       "id": "money",
-      "title": "7 · Money, offers, website, settings",
-      "nepali": "पैसा, अफर, वेबसाइट र सेटिङ।",
-      "where": "Sidebar → 7 Money, Offers, Website, Settings",
+      "title": "7 · Money and expenses",
+      "nepali": "पैसा र खर्च।",
+      "where": "Sidebar → 9 Money",
       "steps": [
-        "Cash and bank: the shop's accounts and what moved in and out.",
-        "Expenses: rent, salary, transport; Reports: what sold, by item and day.",
-        "Offers / Coupons / Pandits: price offers, coupon codes, and pandit partners.",
-        "Website → Pages and banners: FAQs, pages and the home banners.",
-        "Settings: Business profile (needed for bills), tax, delivery areas, branches. Staff: who may log in and what they may do. Clear data: wipes shop data (only when switched on)."
+        "Cash and bank: every account and what it holds. Open one for its book: each line in or out with the balance after it. Transfer money between accounts here.",
+        "Expenses: rent, salary, transport and the like, with the account they were paid from. Expense categories are the kinds.",
+        "Pay a supplier: Buy → Supplier payments, or from the supplier statement."
+      ]
+    },
+    {
+      "id": "reports",
+      "title": "8 · Reports, print and PDF",
+      "nepali": "रिपोर्ट, प्रिन्ट र PDF।",
+      "where": "Sidebar → 10 Reports → All reports",
+      "intro": "All reports lists every report and list in one place. Choose the dates or search first, then press the button you need.",
+      "steps": [
+        "Print / PDF: makes a clean sheet with every row (all pages, not only the one on screen). In the print window choose your printer, or “Save as PDF” to get a file.",
+        "Excel: reports and lists that have an Excel button download a sheet with the same filters.",
+        "The printer icon at the top prints the page you are on (dashboard, one order, one kit) without the menu."
+      ],
+      "terms": [
+        ["Sales book", "Every bill with its VAT split."],
+        [
+          "Item sales",
+          "By size: bought, sold online and at the counter, returned, damaged, money from sales and stock left."
+        ],
+        ["Profit and loss", "Sales, cost of sales, expenses, net profit and VAT to pay."],
+        ["Day book", "Money in and out each day, by way of paying."],
+        ["Owed to the shop", "Unpaid orders (dues) and refunds still to give."],
+        ["VAT", "VAT month by month."],
+        [
+          "Purchase book / Supplier statement",
+          "Every purchase with VAT; and everything with one supplier."
+        ],
+        ["Searches", "What customers typed on the website, to see what to stock."]
+      ]
+    },
+    {
+      "id": "offers",
+      "title": "9 · Offers, coupons and pandits",
+      "nepali": "अफर, कुपन र पण्डित।",
+      "where": "Sidebar → Offers",
+      "steps": [
+        "Offers: lower a price always, in a season, on a weekday or for a festival; on items, groups, categories or kits.",
+        "Coupons: codes and order discounts the customer or the counter enters.",
+        "Pandits and Jyotish: partners and their referral codes."
+      ]
+    },
+    {
+      "id": "website",
+      "title": "10 · What the website shows",
+      "nepali": "वेबसाइटमा के देखिन्छ।",
+      "where": "Sidebar → Website; “Edit website” at the top",
+      "terms": [
+        [
+          "Edit website",
+          "Opens the website with its wording editable in place (only for roles allowed to edit it)."
+        ],
+        ["Menus", "The website menu: headings and links, arranged by dragging."],
+        [
+          "Banners / Home rows",
+          "The big photos on the home page, and the sections and their order."
+        ],
+        [
+          "Site display",
+          "Which kits and pujas show in the hero, on the home page and on other pages, in what order, how many and how fast the hero moves. An empty place keeps its own order."
+        ],
+        ["FAQs / Articles / Stories", "Questions with answers, guides and pages, stories."],
+        ["Images", "Every uploaded picture."]
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "11 · Settings",
+      "nepali": "पसलका सेटिङ।",
+      "where": "Sidebar → Settings",
+      "terms": [
+        [
+          "Business profile",
+          "Name, address and PAN printed on bills. Fill this before the first bill."
+        ],
+        ["Tax classes", "Kinds of VAT and their rates."],
+        [
+          "Shop rules",
+          "VAT on prices, discounts, delivery, cash on delivery, search words and admin language."
+        ],
+        [
+          "Delivery areas / times",
+          "Where you deliver, the fee, and the times a customer can pick."
+        ],
+        ["Branches", "Each shop with its own stock and orders."],
+        ["Sidebar menus", "Hide menu entries for a role. It only tidies the menu."],
+        [
+          "Data tools / Clear data",
+          "Master Excel import and search index. Clear data is for development only."
+        ]
+      ]
+    },
+    {
+      "id": "staff",
+      "title": "12 · Staff, roles, rules and activity log",
+      "nepali": "कर्मचारी, भूमिका र नियम।",
+      "where": "Sidebar → Settings → Staff, Roles and access, Rules, Activity log",
+      "steps": [
+        "Staff: add a person with email and a starting password, tick their roles and branches, or turn an account off. You confirm before it is saved.",
+        "Roles and access (super admin): tick what each role may see, add or change, and delete. New role: give it a name, optionally copy another. Saving applies at once to everyone with that role.",
+        "Buttons a person may not use are not shown to them, and the server refuses them too.",
+        "Deleting a whole record needs the “Deleting records” tick in addition to Add / change.",
+        "Rules (super admin): password length, wrong tries before captcha and lock, required two-step by role, return window, how long carts, links, notifications and the log are kept.",
+        "Activity log: who did what, and when."
+      ],
+      "tips": [
+        "Give two owners the Super admin role, so one can help if the other cannot sign in.",
+        "Give each person their own account; never share a password."
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "13 · Search, notifications and notes",
+      "nepali": "खोज, सूचना र नोट।",
+      "where": "Top bar",
+      "terms": [
+        ["Search", "Find an item, order, customer, page or setting from anywhere."],
+        [
+          "Bell",
+          "New orders, customers, list photos, return requests, questions, reviews and messages. Each person picks what to be told about."
+        ],
+        [
+          "Pencil (notes)",
+          "Write what needs fixing on a screen, with screenshots; tick it when done."
+        ],
+        ["Staging | Production", "Staging is for practice; Production is the real shop."]
       ]
     },
     {
@@ -1054,13 +1253,13 @@
       "nepali": "हरेक दिन गर्ने काम।",
       "where": "—",
       "steps": [
-        "Morning: Dashboard; Stock → Running low; Expiring stock.",
+        "Morning: Dashboard → Needs attention. Morning: Dashboard; Stock → Running low; Expiring stock.",
         "Goods arrive: Buy (or the Buy sheet) with the paper bill.",
         "Bulk opened: Stock → Make packets.",
         "Customer in the shop: Counter sale → Orders and bills → payment and bill.",
         "Something broken or expired: Stock → Damaged / lost.",
         "New item: Add item → Buy → set the price on the item page.",
-        "End of day: Cash and bank; count a few shelves with Count."
+        "End of day: check Today on the Dashboard (sales, money in and out, profit) and the Day book against the cash drawer."
       ]
     }
   ]
