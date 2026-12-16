@@ -3194,6 +3194,7 @@
         "APPROVED": "Approved",
         "REJECTED": "Declined"
       },
+      "aboutForm": "Approve or decline this return. The buyer sees your decision and your note.",
       "about": "Buyers ask to send back a delivered order within seven days. Decide each one, then settle approved ones as a customer return."
     },
     "stockAlerts": {

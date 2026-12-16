@@ -86,6 +86,11 @@ export function returnRequestsResource(name: Name): Resource<ReturnRequest> {
     rowLabel: (row) => `#${row.orderNumber}`,
     initialSort: { key: 'createdAt', direction: 'desc' },
     modalSize: 'sm',
+    // A request still waiting opens with no decision picked.
+    formRow: (row) => ({
+      status: row.status === 'REQUESTED' ? '' : row.status,
+      note: row.staffNote ?? '',
+    }),
     columns: [
       {
         key: 'orderNumber',
