@@ -37,6 +37,7 @@ export const PERMISSIONS = [
   'expenses:write',
   'expenses:manage',
   'site-texts:edit',
+  'roles:manage',
   'data:reset',
 ] as const;
 

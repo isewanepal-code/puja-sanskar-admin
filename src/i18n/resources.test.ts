@@ -124,7 +124,7 @@ const RESOURCES: Resource<never>[] = [
   taxClassesResource((key) => key),
   deliveryZonesResource,
   deliverySlotsResource,
-  usersResource((key) => key),
+  usersResource((key) => key, []),
   productsResource,
   variantsResource(PRODUCT),
   gradesResource(PRODUCT),

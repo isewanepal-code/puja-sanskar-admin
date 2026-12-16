@@ -624,7 +624,8 @@
     "stillNeeded": "To save, fill in: {fields}",
     "deleteKitNote": "All {count, plural, one {# package} other {# packages}} of this kit are deleted. This can't be undone.",
     "confirmSave": "Yes, save",
-    "confirmBack": "Go back"
+    "confirmBack": "Go back",
+    "confirmYes": "Yes"
   },
   "pujas": {
     "title": "Pujas",
@@ -5740,12 +5741,6 @@
     "title": "Roles and access",
     "note": "What each staff role may see and do. This is the access the system enforces. To give someone only the website content, give them the Content manager role.",
     "role": "Role",
-    "easy": "Content only",
-    "easyNote": "Easiest for someone who only edits the website: items, kits, pujas, festivals and pictures. No money, orders or staff.",
-    "group": "Area",
-    "yes": "Allowed",
-    "no": "Not allowed",
-    "all": "Everything",
     "roles": {
       "SUPER_ADMIN": "Super admin",
       "ADMIN": "Admin",
@@ -5758,7 +5753,7 @@
     "groups": {
       "catalogue": "Items and website content",
       "inventory": "Stock",
-      "orders": "Orders and billing",
+      "orders": "Orders",
       "carts": "Carts",
       "customers": "Customers",
       "reports": "Reports",
@@ -5776,11 +5771,12 @@
       "site-texts": "Website wording",
       "dataset": "Data import",
       "knowledge": "Knowledge",
-      "data": "Data reset"
+      "data": "Data reset",
+      "billing": "Bills"
     },
     "actions": {
       "read": "See",
-      "write": "Change",
+      "write": "Add / change",
       "delete": "Delete",
       "manage": "Manage",
       "use": "Use",
@@ -5793,7 +5789,27 @@
       "all": "All branches",
       "edit": "Edit",
       "reset": "Reset"
-    }
+    },
+    "manageNote": "Pick a role, tick what it may do and save. It applies at once, without anyone signing in again.",
+    "newRole": "New role",
+    "newRoleNote": "Give it a name. Start from an existing role to copy what it may do.",
+    "create": "Create role",
+    "roleName": "Role name",
+    "roleNameExample": "e.g. Night counter",
+    "startFrom": "Start from",
+    "startEmpty": "Nothing ticked",
+    "members": "{count, plural, =0 {nobody} one {# person} other {# people}}",
+    "fixed": "This role is fixed and cannot be changed: the shop must always have one that can do everything.",
+    "remove": "Delete role",
+    "restore": "Restore default",
+    "removed": "Role deleted",
+    "restored": "Back to the default",
+    "saveTitle": "Change what {name} may do?",
+    "saveNote": "{count, plural, =0 {Nobody has this role yet.} one {It applies to # person at once.} other {It applies to # people at once.}}",
+    "removeTitle": "Delete the role {name}?",
+    "removeNote": "A role someone still has cannot be deleted.",
+    "restoreTitle": "Restore {name} to the default?",
+    "restoreNote": "{count, plural, =0 {Nobody has this role yet.} other {It applies to # at once.}}"
   },
   "twoStep": {
     "title": "Two-step sign-in",

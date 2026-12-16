@@ -7,22 +7,18 @@ import { formatDateTime } from '@/lib/format';
 type User = Schema<'UserResponse'>;
 type Name = (key: string) => string;
 
-export const ROLES = [
-  'SUPER_ADMIN',
-  'ADMIN',
-  'CONTENT_MANAGER',
-  'INVENTORY_MANAGER',
-  'ORDER_MANAGER',
-  'ACCOUNTANT',
-  'STORE_STAFF',
-] as const;
+export type RoleChoice = { key: string; label: string; grantable: boolean };
 
 // The API's own floor for a staff password.
 const PASSWORD = { regex: /^.{12,128}$/, message: 'At least 12 characters' };
 
 // Staff accounts; they are switched off, never deleted, so their history keeps a name.
-export function usersResource(name: Name): Resource<User> {
-  const roleChoices = ROLES.map((role) => ({ value: role, label: name(`roles.${role}`) }));
+export function usersResource(name: Name, roles: RoleChoice[]): Resource<User> {
+  const labelOf = (key: string) => roles.find((role) => role.key === key)?.label ?? key;
+  // Only what the signed-in person may hand out; the API refuses the rest.
+  const roleChoices = roles
+    .filter((role) => role.grantable)
+    .map((role) => ({ value: role.key, label: role.label }));
   return {
     key: 'users',
     path: '/admin/users',
@@ -33,11 +29,11 @@ export function usersResource(name: Name): Resource<User> {
     canDelete: false,
     // Who can get into the shop's books changes here, so it is read back before it is saved.
     confirm: (values, row) => {
-      const roles = (values.roles as string[]).map((role) => name(`roles.${role}`)).join(', ');
+      const chosen = (values.roles as string[]).map(labelOf).join(', ');
       const lines = [
         `${name('fields.fullName')}: ${String(values.fullName)}`,
         `${name('fields.email')}: ${String(values.email)}`,
-        `${name('fields.roles')}: ${roles}`,
+        `${name('fields.roles')}: ${chosen}`,
         row ? `${name('fields.status')}: ${name(`statuses.${String(values.status)}`)}` : '',
         row ? name('confirm.editNote') : name('confirm.addNote'),
       ];
@@ -63,7 +59,7 @@ export function usersResource(name: Name): Resource<User> {
           <div className="flex flex-wrap gap-1">
             {row.roles.map((role) => (
               <Badge key={role} tone="info">
-                {name(`roles.${role}`)}
+                {labelOf(role)}
               </Badge>
             ))}
           </div>

@@ -25,5 +25,14 @@ export const getHiddenMenus = cache(async (): Promise<string[]> => {
   }
 });
 
+// What each admin change asks for; if it cannot be read, the API's own refusals still hold.
+export const getAccessMap = cache(async () => {
+  try {
+    return await unwrap((await sessionApi()).GET('/api/v1/admin/access-map'));
+  } catch {
+    return [];
+  }
+});
+
 // The signed-in staff member with their roles and permissions; one call per request.
 export const getMe = cache(async () => unwrap((await sessionApi()).GET('/api/v1/auth/me')));

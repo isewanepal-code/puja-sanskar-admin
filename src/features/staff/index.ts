@@ -1,4 +1,4 @@
-export { getAdminLanguage, getHiddenMenus, getMe } from './api/server';
+export { getAccessMap, getAdminLanguage, getHiddenMenus, getMe } from './api/server';
 export { BranchSwitcher } from './components/branch-switcher';
 export { HeaderBar } from './components/header-bar';
 export { TestModeSwitch } from './components/test-mode-switch';

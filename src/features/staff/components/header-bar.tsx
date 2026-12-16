@@ -22,7 +22,13 @@ import { usePanel } from './panel-shell';
 import { TestModeBanner, TestModeSwitch } from './test-mode-switch';
 
 type HeaderBarProps = {
-  staff: { fullName: string; email: string; roles: string[]; permissions: string[] };
+  staff: {
+    fullName: string;
+    email: string;
+    roles: string[];
+    roleNames: string[];
+    permissions: string[];
+  };
   // The branch code chosen, or empty for every branch.
   branch: string;
   // May change the website's wording from the website itself.
@@ -78,6 +84,15 @@ export function HeaderBar({
     await signOut();
   }
 
+  // The shop's own roles come by name; the system's are translated.
+  const roleNames = useTranslations('rolesScreen.roles') as unknown as ((key: string) => string) & {
+    has: (key: string) => boolean;
+  };
+  const roleLine = [
+    ...staff.roles.filter((role) => roleNames.has(role)).map((role) => roleNames(role)),
+    ...staff.roleNames,
+  ].join(', ');
+
   return (
     <>
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-card px-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_4px_12px_-4px_rgb(0_0_0/0.08)] md:px-6">
@@ -112,7 +127,7 @@ export function HeaderBar({
               <span className="hidden text-left sm:block">
                 <span className="block leading-tight font-medium">{staff.fullName}</span>
                 <span className="block text-xs leading-tight text-muted-foreground">
-                  {staff.roles.join(', ')}
+                  {roleLine}
                 </span>
               </span>
               <Icon name="down" size={14} className="text-muted-foreground" />

@@ -5,6 +5,7 @@ import { navigationFor } from '@/config/navigation';
 import { can } from '@/config/permissions';
 import {
   BranchSwitcher,
+  getAccessMap,
   getAdminLanguage,
   getHiddenMenus,
   getMe,
@@ -15,6 +16,7 @@ import {
   SIDEBAR_COOKIE,
   TestModeSwitch,
 } from '@/features/staff';
+import { AccessProvider } from '@/lib/access';
 import { BRANCH_COOKIE, TEST_MODE_COOKIE } from '@/lib/session';
 import { resolveLocale } from '@/i18n/server';
 import { isApiError } from '@/lib/api';
@@ -25,10 +27,11 @@ export default async function PanelLayout({ children, params }: LayoutProps<'/[l
   await resolveLocale(params);
 
   // The language is asked for together with who is signed in, not after it.
-  const [me, defaultLanguage, hiddenMenus] = await Promise.all([
+  const [me, defaultLanguage, hiddenMenus, accessMap] = await Promise.all([
     getMe(),
     getAdminLanguage(),
     getHiddenMenus(),
+    getAccessMap(),
   ]).catch((error: unknown) => {
     // A session the API no longer accepts goes back to sign-in.
     if (isApiError(error) && error.status === 401) redirect(routes.login());
@@ -61,7 +64,9 @@ export default async function PanelLayout({ children, params }: LayoutProps<'/[l
           defaultLanguage={defaultLanguage}
         />
         <main className="min-w-0 flex-1 p-4 md:p-8">
-          <PageGuard permissions={me.permissions}>{children}</PageGuard>
+          <AccessProvider routes={accessMap} permissions={me.permissions}>
+            <PageGuard permissions={me.permissions}>{children}</PageGuard>
+          </AccessProvider>
         </main>
       </div>
     </PanelShell>

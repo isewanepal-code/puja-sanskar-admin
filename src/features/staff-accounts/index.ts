@@ -1,3 +1,4 @@
 export { UsersScreen } from './components/users-screen';
-export { ROLES, resetPasswordResource, usersResource } from './resources';
+export { resetPasswordResource, usersResource } from './resources';
+export { useRoleLabel, useRoleMatrix } from './api/roles';
 export { RolesScreen } from './components/roles-screen';

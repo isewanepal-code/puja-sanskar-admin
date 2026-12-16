@@ -7,6 +7,7 @@ import { useRef, useState } from 'react';
 import { useToast } from '@/components/overlays';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
+import { useAllowed } from '@/lib/access';
 import { isApiError, upload, type Schema } from '@/lib/api';
 
 import { ExportButton } from './export-button';
@@ -191,6 +192,8 @@ export function WorkbookUploadButton({
   const t = useTranslations('spreadsheets');
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
+  const allowed = useAllowed();
+  if (!allowed('POST', upload.path)) return null;
   return (
     <>
       <Button variant="secondary" icon="upload" onClick={() => setOpen(true)}>

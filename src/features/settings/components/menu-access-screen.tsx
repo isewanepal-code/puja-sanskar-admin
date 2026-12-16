@@ -7,18 +7,9 @@ import { useState } from 'react';
 import { useToast } from '@/components/overlays';
 import { Button } from '@/components/ui/button';
 import { ALWAYS_SHOWN, navigation } from '@/config/navigation';
+import { useRoleLabel, useRoleMatrix } from '@/features/staff-accounts';
 import { isApiError, request } from '@/lib/api';
 import { useUnsavedGuard } from '@/lib/use-unsaved-guard';
-
-const ROLES = [
-  'SUPER_ADMIN',
-  'ADMIN',
-  'CONTENT_MANAGER',
-  'INVENTORY_MANAGER',
-  'ORDER_MANAGER',
-  'ACCOUNTANT',
-  'STORE_STAFF',
-] as const;
 
 type Hidden = Record<string, string[]>;
 
@@ -31,6 +22,11 @@ export function MenuAccessScreen() {
   const toast = useToast();
   const queryClient = useQueryClient();
   const [edited, setEdited] = useState<Hidden | null>(null);
+  const roleLabel = useRoleLabel();
+  const roles = (useRoleMatrix().data?.roles ?? []).map((role) => ({
+    key: role.key,
+    label: roleLabel(role),
+  }));
 
   const settings = useQuery({
     queryKey: ['settings', 'menus'],
@@ -74,9 +70,9 @@ export function MenuAccessScreen() {
               <th className="sticky left-0 z-10 bg-muted px-3 py-2 text-left font-semibold">
                 {t('entry')}
               </th>
-              {ROLES.map((role) => (
-                <th key={role} className="px-3 py-2 text-center font-semibold">
-                  {t(`roles.${role}`)}
+              {roles.map((role) => (
+                <th key={role.key} className="px-3 py-2 text-center font-semibold">
+                  {role.label}
                 </th>
               ))}
             </tr>
@@ -89,6 +85,7 @@ export function MenuAccessScreen() {
               return (
                 <GroupRows
                   key={group.key}
+                  roles={roles}
                   title={tp(`groups.${group.key}`)}
                   keys={keys}
                   rows={group.sections.map((section) => ({
@@ -132,7 +129,9 @@ function GroupRows({
   fixedLabel,
   isHidden,
   setMany,
+  roles,
 }: {
+  roles: { key: string; label: string }[];
   title: string;
   keys: string[];
   rows: { key: string; label: string; fixed: boolean }[];
@@ -147,7 +146,7 @@ function GroupRows({
         <th className="sticky left-0 z-[5] bg-muted/40 px-3 py-2 text-left font-heading font-bold">
           {title}
         </th>
-        {ROLES.map((role) => {
+        {roles.map(({ key: role, label }) => {
           const allShown = keys.length > 0 && keys.every((key) => !isHidden(role, key));
           return (
             <td key={role} className="px-3 py-2 text-center">
@@ -155,7 +154,7 @@ function GroupRows({
                 <input
                   type="checkbox"
                   className="size-4"
-                  aria-label={`${groupLabel}: ${title} · ${role}`}
+                  aria-label={`${groupLabel}: ${title} · ${label}`}
                   checked={allShown}
                   onChange={(e) => setMany(role, keys, !e.target.checked)}
                 />
@@ -169,7 +168,7 @@ function GroupRows({
           <td className="sticky left-0 z-[5] border-t border-border bg-card py-2 pr-3 pl-6">
             {row.label}
           </td>
-          {ROLES.map((role) => (
+          {roles.map(({ key: role, label }) => (
             <td key={role} className="border-t border-border px-3 py-2 text-center">
               {row.fixed ? (
                 <span className="text-xs text-muted-foreground" title={fixedLabel}>
@@ -179,7 +178,7 @@ function GroupRows({
                 <input
                   type="checkbox"
                   className="size-4"
-                  aria-label={`${row.label} · ${role}`}
+                  aria-label={`${row.label} · ${label}`}
                   checked={!isHidden(role, row.key)}
                   onChange={(e) => setMany(role, [row.key], !e.target.checked)}
                 />

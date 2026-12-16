@@ -498,11 +498,44 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /**
-     * What each staff role may see and do
-     * @description Read from the access policy the API enforces.
-     */
+    /** What each staff role may see and do */
     get: operations['AdminRoleController_matrix'];
+    put?: never;
+    /** Make a new role */
+    post: operations['AdminRoleController_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/roles/{key}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Set what a role may do; applies at once */
+    put: operations['AdminRoleController_update'];
+    post?: never;
+    /** Remove a role of the shop’s own, or reset a system role */
+    delete: operations['AdminRoleController_remove'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/access-map': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** The permissions every admin change asks for */
+    get: operations['AdminAccessMapController_list'];
     put?: never;
     post?: never;
     delete?: never;
@@ -7469,16 +7502,7 @@ export interface components {
       emailVerified: boolean;
       /** @description False for Google/Facebook-only accounts */
       hasPassword: boolean;
-      roles: (
-        | 'SUPER_ADMIN'
-        | 'ADMIN'
-        | 'CONTENT_MANAGER'
-        | 'INVENTORY_MANAGER'
-        | 'ORDER_MANAGER'
-        | 'ACCOUNTANT'
-        | 'STORE_STAFF'
-        | 'CUSTOMER'
-      )[];
+      roles: string[];
       /** @enum {string} */
       status: 'ACTIVE' | 'DISABLED';
       /** Format: date-time */
@@ -7536,16 +7560,7 @@ export interface components {
       emailVerified: boolean;
       /** @description False for Google/Facebook-only accounts */
       hasPassword: boolean;
-      roles: (
-        | 'SUPER_ADMIN'
-        | 'ADMIN'
-        | 'CONTENT_MANAGER'
-        | 'INVENTORY_MANAGER'
-        | 'ORDER_MANAGER'
-        | 'ACCOUNTANT'
-        | 'STORE_STAFF'
-        | 'CUSTOMER'
-      )[];
+      roles: string[];
       /** @enum {string} */
       status: 'ACTIVE' | 'DISABLED';
       /** Format: date-time */
@@ -7596,8 +7611,11 @@ export interface components {
         | 'notes:use'
         | 'notifications:use'
         | 'site-texts:edit'
+        | 'roles:manage'
         | 'data:reset'
       )[];
+      /** @description Names of the roles made in the admin panel, among those held */
+      roleNames: string[];
     };
     MfaStatusResponse: {
       enabled: boolean;
@@ -7673,15 +7691,7 @@ export interface components {
        *       "CONTENT_MANAGER"
        *     ]
        */
-      roles: (
-        | 'SUPER_ADMIN'
-        | 'ADMIN'
-        | 'CONTENT_MANAGER'
-        | 'INVENTORY_MANAGER'
-        | 'ORDER_MANAGER'
-        | 'ACCOUNTANT'
-        | 'STORE_STAFF'
-      )[];
+      roles: string[];
       /** @description Branches the person works at; the branch serving online orders when left out */
       branchIds?: string[];
     };
@@ -7695,15 +7705,7 @@ export interface components {
        *       "CONTENT_MANAGER"
        *     ]
        */
-      roles?: (
-        | 'SUPER_ADMIN'
-        | 'ADMIN'
-        | 'CONTENT_MANAGER'
-        | 'INVENTORY_MANAGER'
-        | 'ORDER_MANAGER'
-        | 'ACCOUNTANT'
-        | 'STORE_STAFF'
-      )[];
+      roles?: string[];
       /** @enum {string} */
       status?: 'ACTIVE' | 'DISABLED';
     };
@@ -7712,23 +7714,120 @@ export interface components {
       password: string;
     };
     RoleAccessResponse: {
-      /** @enum {string} */
-      role:
-        | 'SUPER_ADMIN'
-        | 'ADMIN'
-        | 'CONTENT_MANAGER'
-        | 'INVENTORY_MANAGER'
-        | 'ORDER_MANAGER'
-        | 'ACCOUNTANT'
-        | 'STORE_STAFF'
-        | 'CUSTOMER';
+      key: string;
+      name: string | null;
+      custom: boolean;
+      editable: boolean;
+      changed: boolean;
       /** @description What this role may do */
       permissions: string[];
+      members: number;
     };
     RoleMatrixResponse: {
       /** @description Every permission the system knows */
       permissions: string[];
+      /** @description Those a role may be given */
+      grantable: string[];
       roles: components['schemas']['RoleAccessResponse'][];
+    };
+    CreateRoleDto: {
+      permissions: (
+        | 'catalogue:read'
+        | 'catalogue:write'
+        | 'catalogue:delete'
+        | 'dataset:import'
+        | 'knowledge:verify'
+        | 'inventory:read'
+        | 'inventory:write'
+        | 'carts:read'
+        | 'orders:read'
+        | 'orders:write'
+        | 'orders:sell'
+        | 'billing:read'
+        | 'billing:write'
+        | 'billing:manage'
+        | 'reports:read'
+        | 'users:read'
+        | 'users:write'
+        | 'customers:read'
+        | 'activity:read'
+        | 'promotions:manage'
+        | 'settings:manage'
+        | 'requests:handle'
+        | 'discounts:override'
+        | 'branches:read'
+        | 'branches:manage'
+        | 'branches:all'
+        | 'money:read'
+        | 'money:write'
+        | 'money:manage'
+        | 'purchases:read'
+        | 'purchases:write'
+        | 'expenses:read'
+        | 'expenses:write'
+        | 'expenses:manage'
+        | 'notes:use'
+        | 'notifications:use'
+        | 'site-texts:edit'
+      )[];
+      /**
+       * @description Only for a role of the shop’s own
+       * @example Night counter
+       */
+      name?: string;
+    };
+    SaveRoleDto: {
+      permissions: (
+        | 'catalogue:read'
+        | 'catalogue:write'
+        | 'catalogue:delete'
+        | 'dataset:import'
+        | 'knowledge:verify'
+        | 'inventory:read'
+        | 'inventory:write'
+        | 'carts:read'
+        | 'orders:read'
+        | 'orders:write'
+        | 'orders:sell'
+        | 'billing:read'
+        | 'billing:write'
+        | 'billing:manage'
+        | 'reports:read'
+        | 'users:read'
+        | 'users:write'
+        | 'customers:read'
+        | 'activity:read'
+        | 'promotions:manage'
+        | 'settings:manage'
+        | 'requests:handle'
+        | 'discounts:override'
+        | 'branches:read'
+        | 'branches:manage'
+        | 'branches:all'
+        | 'money:read'
+        | 'money:write'
+        | 'money:manage'
+        | 'purchases:read'
+        | 'purchases:write'
+        | 'expenses:read'
+        | 'expenses:write'
+        | 'expenses:manage'
+        | 'notes:use'
+        | 'notifications:use'
+        | 'site-texts:edit'
+      )[];
+      /**
+       * @description Only for a role of the shop’s own
+       * @example Night counter
+       */
+      name?: string;
+    };
+    RouteAccessResponse: {
+      /** @example PATCH */
+      method: string;
+      /** @example admin/brands/: */
+      path: string;
+      permissions: string[];
     };
     BranchResponse: {
       /** Format: uuid */
@@ -19425,15 +19524,7 @@ export interface operations {
         /** @description Matches email or full name */
         q?: string;
         status?: 'ACTIVE' | 'DISABLED';
-        role?:
-          | 'SUPER_ADMIN'
-          | 'ADMIN'
-          | 'CONTENT_MANAGER'
-          | 'INVENTORY_MANAGER'
-          | 'ORDER_MANAGER'
-          | 'ACCOUNTANT'
-          | 'STORE_STAFF'
-          | 'CUSTOMER';
+        role?: string;
       };
       header?: never;
       path?: never;
@@ -19834,6 +19925,254 @@ export interface operations {
             /** @example Request successful */
             message: string;
             data: components['schemas']['RoleMatrixResponse'];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminRoleController_create: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateRoleDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['RoleAccessResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description CONFLICT */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminRoleController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        key: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SaveRoleDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['RoleAccessResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description CONFLICT */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminRoleController_remove: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        key: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminAccessMapController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['RouteAccessResponse'][];
           };
         };
       };

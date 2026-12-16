@@ -17,5 +17,11 @@ export async function generateMetadata({
 export default async function StaffPage({ params }: PageProps<'/[locale]/staff'>) {
   await resolveLocale(params);
   const me = await getMe();
-  return <UsersScreen canManage={can(me.permissions, 'users:write')} />;
+  return (
+    <UsersScreen
+      canManage={can(me.permissions, 'users:write')}
+      isSuperAdmin={me.roles.includes('SUPER_ADMIN')}
+      permissions={me.permissions}
+    />
+  );
 }

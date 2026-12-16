@@ -10,6 +10,7 @@ import { DataTable } from '@/components/ui/data-table';
 import { InfoTip } from '@/components/ui/info-tip';
 import { Input } from '@/components/ui/input';
 import { Pagination } from '@/components/ui/pagination';
+import { useAllowed } from '@/lib/access';
 import { isApiError, request } from '@/lib/api';
 import { searchKey } from '@/lib/nepali-fold';
 
@@ -124,8 +125,18 @@ export function ResourceScreen<T>({
       ? shownRows.filter((row) => resource.matches!(row, searchKey(query)))
       : shownRows;
 
+  // A button the signed-in role would be refused is left out.
+  const allowed = useAllowed();
+  const canCreate =
+    resource.canCreate !== false && allowed(resource.submitMethod ?? 'POST', resource.path);
+  const canEdit =
+    resource.canEdit !== false &&
+    (resource.singleton
+      ? allowed(resource.singleton, resource.path)
+      : allowed('PATCH', `${resource.path}/_`));
+  const canDelete = resource.canDelete !== false && allowed('DELETE', `${resource.path}/_`);
   const linked =
-    openId && !dismissed && resource.canEdit !== false
+    openId && !dismissed && canEdit
       ? rows.find((row) => resource.rowId(row) === openId)
       : undefined;
   // An old link that opens a record in a window goes to the record's page when it has one.
@@ -158,10 +169,8 @@ export function ResourceScreen<T>({
   };
 
   const meta = list.data?.meta;
-  const canCreate = resource.canCreate !== false;
-  const canEdit = resource.canEdit !== false;
   // No buttons on any row: no actions column.
-  const hasActions = !!rowActions || canEdit || resource.canDelete !== false;
+  const hasActions = !!rowActions || canEdit || canDelete;
 
   const columns = resourceColumns(resource, t, canEdit, queryClient);
 
@@ -197,12 +206,12 @@ export function ResourceScreen<T>({
               query={{ ...resource.listQuery, ...(resource.searchable !== false && { q: query }) }}
             />
           ) : null}
-          {(resource.reorder || resource.arrange) && !resource.singleton ? (
+          {(resource.reorder || resource.arrange) && !resource.singleton && canEdit ? (
             <Button variant="secondary" icon="list" onClick={() => setArranging(true)}>
               {tf('arrange')}
             </Button>
           ) : null}
-          {resource.bulk ? (
+          {resource.bulk && canCreate ? (
             <Button variant="secondary" icon="list" onClick={() => setBulk(true)}>
               {tf('bulkAdd')}
             </Button>
@@ -266,7 +275,7 @@ export function ResourceScreen<T>({
                       onClick={() => (pages ? router.push(pages.edit(row)) : setEditing(row))}
                     />
                   ) : null}
-                  {resource.canDelete !== false ? (
+                  {canDelete ? (
                     <IconButton
                       icon="trash"
                       variant="danger"
