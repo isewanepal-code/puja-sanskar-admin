@@ -27,6 +27,7 @@ type HeaderBarProps = {
     email: string;
     roles: string[];
     roleNames: string[];
+    mayChangePassword: boolean;
     permissions: string[];
   };
   // The branch code chosen, or empty for every branch.
@@ -136,10 +137,12 @@ export function HeaderBar({
               <Menu.Positioner sideOffset={6} align="end" className="z-50">
                 <Menu.Popup className="min-w-56 rounded-md bg-card p-1 shadow-lg ring-1 ring-border">
                   <div className="px-2.5 py-2 text-xs text-muted-foreground">{staff.email}</div>
-                  <Menu.Item className={item} onClick={() => setChanging(true)}>
-                    <Icon name="lock" size={16} />
-                    {t('changePassword')}
-                  </Menu.Item>
+                  {staff.mayChangePassword ? (
+                    <Menu.Item className={item} onClick={() => setChanging(true)}>
+                      <Icon name="lock" size={16} />
+                      {t('changePassword')}
+                    </Menu.Item>
+                  ) : null}
                   <Menu.Item className={item} onClick={() => setTwoStep(true)}>
                     <Icon name="lock" size={16} />
                     {t('twoStep')}

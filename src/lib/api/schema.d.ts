@@ -527,6 +527,41 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/admin/system-rules': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** The rules in force */
+    get: operations['AdminRulesController_get'];
+    /** Set the rules; they apply at once */
+    put: operations['AdminRulesController_save'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/settings/rules': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Password length and the return window */
+    get: operations['PublicRulesController_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/admin/access-map': {
     parameters: {
       query?: never;
@@ -7611,11 +7646,15 @@ export interface components {
         | 'notes:use'
         | 'notifications:use'
         | 'site-texts:edit'
+        | 'records:delete'
         | 'roles:manage'
         | 'data:reset'
       )[];
       /** @description Names of the roles made in the admin panel, among those held */
       roleNames: string[];
+      /** @description The shop demands two-step sign-in and it is not set up yet */
+      mustSetUpTwoStep: boolean;
+      mayChangePassword: boolean;
     };
     MfaStatusResponse: {
       enabled: boolean;
@@ -7769,6 +7808,7 @@ export interface components {
         | 'notes:use'
         | 'notifications:use'
         | 'site-texts:edit'
+        | 'records:delete'
       )[];
       /**
        * @description Only for a role of the shop’s own
@@ -7815,12 +7855,30 @@ export interface components {
         | 'notes:use'
         | 'notifications:use'
         | 'site-texts:edit'
+        | 'records:delete'
       )[];
       /**
        * @description Only for a role of the shop’s own
        * @example Night counter
        */
       name?: string;
+    };
+    SystemRulesDto: {
+      returnWindowDays: number;
+      guestCartDays: number;
+      shareLinkDays: number;
+      notificationKeepDays: number;
+      activityKeepDays: number;
+      passwordMinLength: number;
+      loginCaptchaAfter: number;
+      loginLockAfter: number;
+      loginLockMinutes: number;
+      staffMayChangePassword: boolean;
+      twoStepRoles: string[];
+    };
+    PublicRulesResponse: {
+      passwordMinLength: number;
+      returnWindowDays: number;
     };
     RouteAccessResponse: {
       /** @example PATCH */
@@ -20149,6 +20207,130 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminRulesController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['SystemRulesDto'];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminRulesController_save: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SystemRulesDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['SystemRulesDto'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  PublicRulesController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['PublicRulesResponse'];
+          };
         };
       };
     };

@@ -85,6 +85,7 @@ export type NavSection = {
     | 'sidebarMenus'
     | 'dataTools'
     | 'roles'
+    | 'rules'
     | 'activity';
   href: string;
   icon: IconName;
@@ -244,7 +245,7 @@ export const navigation: NavGroup[] = [
   {
     key: 'pujaGroup',
     sections: [
-      { key: 'newPuja', href: routes.newPujaPage(), icon: 'plus', permission: 'catalogue:read' },
+      { key: 'newPuja', href: routes.newPujaPage(), icon: 'plus', permission: 'catalogue:write' },
       { key: 'pujaList', href: routes.pujas(), icon: 'temple', permission: 'catalogue:read' },
       // The tree of puja groups is reached from the list; it keeps its header but has no sidebar line.
       {
@@ -259,7 +260,7 @@ export const navigation: NavGroup[] = [
   {
     key: 'kits',
     sections: [
-      { key: 'newKit', href: routes.newKit(), icon: 'plus', permission: 'catalogue:read' },
+      { key: 'newKit', href: routes.newKit(), icon: 'plus', permission: 'catalogue:write' },
       { key: 'kits', href: routes.kits(), icon: 'gift', permission: 'catalogue:read' },
     ],
   },
@@ -412,6 +413,7 @@ export const navigation: NavGroup[] = [
       { key: 'dataTools', href: routes.dataTools(), icon: 'box', permission: 'settings:manage' },
       { key: 'staff', href: routes.staff(), icon: 'users', permission: 'users:read' },
       { key: 'roles', href: routes.roles(), icon: 'users', permission: 'users:read' },
+      { key: 'rules', href: routes.rules(), icon: 'lock', permission: 'roles:manage' },
       { key: 'activity', href: routes.activity(), icon: 'clock', permission: 'users:read' },
       { key: 'dataReset', href: routes.dataReset(), icon: 'trash', permission: 'data:reset' },
     ],

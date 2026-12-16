@@ -111,6 +111,7 @@ export const routes = {
 
   staff: () => '/staff',
   roles: () => '/staff/roles',
+  rules: () => '/staff/rules',
   activity: () => '/staff/activity',
   dataTools: () => '/settings/data',
 

@@ -9,8 +9,8 @@ type Name = (key: string) => string;
 
 export type RoleChoice = { key: string; label: string; grantable: boolean };
 
-// The API's own floor for a staff password.
-const PASSWORD = { regex: /^.{12,128}$/, message: 'At least 12 characters' };
+// The lowest the shop may set; the length in force is a system rule the API enforces.
+const PASSWORD = { regex: /^.{8,128}$/, message: 'At least 8 characters' };
 
 // Staff accounts; they are switched off, never deleted, so their history keeps a name.
 export function usersResource(name: Name, roles: RoleChoice[]): Resource<User> {

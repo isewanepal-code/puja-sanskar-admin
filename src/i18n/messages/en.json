@@ -241,7 +241,8 @@
       "questions": "Questions",
       "returnRequests": "Return requests",
       "stockAlerts": "Stock alerts",
-      "siteDisplay": "Site display"
+      "siteDisplay": "Site display",
+      "rules": "Rules"
     },
     "changePassword": "Change password",
     "groups": {
@@ -350,7 +351,8 @@
       "questions": "What shoppers ask about items. Write an answer to put it on the product page.",
       "returnRequests": "Buyers asking to send a delivered order back. Approve or decline.",
       "stockAlerts": "People waiting for a sold-out pack to come back.",
-      "siteDisplay": "Choose, order and hide the kits and pujas shown in the hero, on the home page and on the other pages."
+      "siteDisplay": "Choose, order and hide the kits and pujas shown in the hero, on the home page and on the other pages.",
+      "rules": "Sign-in safety, required two-step and time limits."
     },
     "sectionHint": {
       "dashboard": "Today's summary",
@@ -403,6 +405,12 @@
     "noAccess": {
       "title": "You cannot open this page",
       "note": "Your role does not include it. Ask a super admin if you need it."
+    },
+    "twoStepRequired": {
+      "title": "Set up two-step sign-in",
+      "note": "The shop requires it for your role before you can go on.",
+      "setUp": "Set up now",
+      "signOut": "Sign out"
     }
   },
   "dashboard": {
@@ -1222,7 +1230,7 @@
         "branchIds": "Works at"
       },
       "hints": {
-        "password": "At least 12 characters; they can change it after signing in.",
+        "password": "As long as the password rule asks (usually 12 characters or more).",
         "roles": "What they may see and do.",
         "branchIds": "Left empty, the branch serving online orders."
       },
@@ -5772,7 +5780,8 @@
       "dataset": "Data import",
       "knowledge": "Knowledge",
       "data": "Data reset",
-      "billing": "Bills"
+      "billing": "Bills",
+      "records": "Deleting records"
     },
     "actions": {
       "read": "See",
@@ -5895,5 +5904,31 @@
     "unsaved": "Not saved yet",
     "save": "Save this place",
     "saved": "Saved. The website follows within a minute."
+  },
+  "rulesScreen": {
+    "title": "Rules",
+    "note": "Sign-in safety and the shop’s time limits. They apply at once.",
+    "between": "{min} to {max}",
+    "saveTitle": "Save these rules?",
+    "saveNote": "They apply to everyone at once.",
+    "twoStep": "Two-step sign-in required",
+    "twoStepNote": "People with a ticked role cannot use the admin until they set up the authenticator app.",
+    "groups": {
+      "signIn": "Sign-in",
+      "shop": "Orders and carts",
+      "history": "History kept"
+    },
+    "fields": {
+      "passwordMinLength": "Shortest password (characters)",
+      "loginCaptchaAfter": "Captcha after this many wrong tries",
+      "loginLockAfter": "Lock after this many wrong tries",
+      "loginLockMinutes": "Stay locked (minutes)",
+      "returnWindowDays": "Return window after delivery (days)",
+      "guestCartDays": "Keep a visitor’s cart (days)",
+      "shareLinkDays": "Shared cart link works (days)",
+      "notificationKeepDays": "Keep notifications (days)",
+      "activityKeepDays": "Keep the activity log (days)",
+      "staffMayChangePassword": "Staff may change their own password"
+    }
   }
 }

@@ -15,6 +15,7 @@ import {
   Sidebar,
   SIDEBAR_COOKIE,
   TestModeSwitch,
+  TwoStepRequired,
 } from '@/features/staff';
 import { AccessProvider } from '@/lib/access';
 import { BRANCH_COOKIE, TEST_MODE_COOKIE } from '@/lib/session';
@@ -65,7 +66,11 @@ export default async function PanelLayout({ children, params }: LayoutProps<'/[l
         />
         <main className="min-w-0 flex-1 p-4 md:p-8">
           <AccessProvider routes={accessMap} permissions={me.permissions}>
-            <PageGuard permissions={me.permissions}>{children}</PageGuard>
+            {me.mustSetUpTwoStep ? (
+              <TwoStepRequired />
+            ) : (
+              <PageGuard permissions={me.permissions}>{children}</PageGuard>
+            )}
           </AccessProvider>
         </main>
       </div>
