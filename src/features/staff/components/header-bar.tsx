@@ -96,7 +96,7 @@ export function HeaderBar({
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-card px-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_4px_12px_-4px_rgb(0_0_0/0.08)] md:px-6 print:hidden">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-card px-2 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_4px_12px_-4px_rgb(0_0_0/0.08)] sm:px-4 md:px-6 print:hidden">
         <button
           type="button"
           onClick={panel.toggle}
@@ -106,12 +106,12 @@ export function HeaderBar({
         >
           <Icon name="sidebar" size={18} />
         </button>
-        <div className="mr-auto ml-3 min-w-9 overflow-hidden">
+        <div className="mr-auto ml-1 min-w-9 overflow-hidden sm:ml-3">
           <GlobalSearch permissions={staff.permissions} />
         </div>
-        <div className="flex shrink-0 items-center gap-2 md:gap-3">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-2 md:gap-3">
           <LanguageSwitch defaultLanguage={defaultLanguage} />
-          <div className="hidden md:block">
+          <div className="hidden xl:block">
             <TestModeSwitch initialOn={testMode} locked={testModeLocked} />
           </div>
           {canEditWebsite ? <EditWebsiteButton /> : null}
@@ -122,11 +122,11 @@ export function HeaderBar({
             onClick={() => window.print()}
             aria-label={t('printPage')}
             title={t('printPage')}
-            className="hidden size-9 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground md:grid"
+            className="hidden size-9 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground lg:grid"
           >
             <Icon name="printer" size={18} />
           </button>
-          <div className="hidden md:block">
+          <div className="hidden xl:block">
             <BranchSwitcher current={branch} />
           </div>
           <Menu.Root>
@@ -134,7 +134,7 @@ export function HeaderBar({
               <span className="grid size-8 place-items-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
                 {initials(staff.fullName)}
               </span>
-              <span className="hidden text-left sm:block">
+              <span className="hidden text-left 2xl:block">
                 <span className="block leading-tight font-medium">{staff.fullName}</span>
                 <span className="block text-xs leading-tight text-muted-foreground">
                   {roleLine}

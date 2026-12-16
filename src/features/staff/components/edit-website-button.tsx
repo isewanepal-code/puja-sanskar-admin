@@ -39,10 +39,11 @@ export function EditWebsiteButton() {
       onClick={() => open.mutate()}
       disabled={open.isPending}
       title={t('editWebsiteHint')}
+      aria-label={t('editWebsite')}
       className="flex h-9 items-center gap-2 rounded-md px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-60"
     >
       <Icon name="store" size={16} />
-      <span className="hidden md:inline">{t('editWebsite')}</span>
+      <span className="hidden 2xl:inline">{t('editWebsite')}</span>
     </button>
   );
 }

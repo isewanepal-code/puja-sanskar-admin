@@ -170,7 +170,11 @@ export function Sidebar({
           aria-label={t('menu')}
           className={cn('flex-1 overflow-y-auto px-3 py-4', collapsed && 'md:px-2')}
         >
-          {extras ? <div className="mb-4 grid gap-2 md:hidden">{extras}</div> : null}
+          {extras ? (
+            <div className={cn('mb-4 grid gap-2 xl:hidden', collapsed && 'md:hidden')}>
+              {extras}
+            </div>
+          ) : null}
           <div className={cn('mb-3 flex justify-end gap-3 px-1 text-xs', collapsed && 'md:hidden')}>
             <button
               type="button"
