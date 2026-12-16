@@ -31,6 +31,21 @@ export function usersResource(name: Name): Resource<User> {
     rowLabel: (row) => row.fullName,
     initialSort: { key: 'fullName', direction: 'asc' },
     canDelete: false,
+    // Who can get into the shop's books changes here, so it is read back before it is saved.
+    confirm: (values, row) => {
+      const roles = (values.roles as string[]).map((role) => name(`roles.${role}`)).join(', ');
+      const lines = [
+        `${name('fields.fullName')}: ${String(values.fullName)}`,
+        `${name('fields.email')}: ${String(values.email)}`,
+        `${name('fields.roles')}: ${roles}`,
+        row ? `${name('fields.status')}: ${name(`statuses.${String(values.status)}`)}` : '',
+        row ? name('confirm.editNote') : name('confirm.addNote'),
+      ];
+      return {
+        title: name(row ? 'confirm.editTitle' : 'confirm.addTitle'),
+        description: lines.filter(Boolean).join('\n'),
+      };
+    },
     columns: [
       {
         key: 'fullName',
@@ -91,12 +106,16 @@ export function usersResource(name: Name): Resource<User> {
 }
 
 // A new password set by an administrator; it ends the person's sessions.
-export const resetPasswordResource = (user: User): Resource<never> => ({
+export const resetPasswordResource = (user: User, name: Name): Resource<never> => ({
   key: 'users',
   path: `/admin/users/${user.id}/password`,
   list: 'all',
   rowId: () => '',
   rowLabel: () => user.fullName,
   columns: [],
+  confirm: () => ({
+    title: name('confirm.passwordTitle'),
+    description: `${user.fullName} (${user.email})\n${name('confirm.passwordNote')}`,
+  }),
   fields: [{ name: 'password', kind: 'password', required: true, pattern: PASSWORD }],
 });

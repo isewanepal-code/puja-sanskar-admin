@@ -9,6 +9,7 @@ import {
   getHiddenMenus,
   getMe,
   HeaderBar,
+  PageGuard,
   PanelShell,
   Sidebar,
   SIDEBAR_COOKIE,
@@ -59,7 +60,9 @@ export default async function PanelLayout({ children, params }: LayoutProps<'/[l
           testModeLocked={serverEnv.TEST_MODE_ALWAYS}
           defaultLanguage={defaultLanguage}
         />
-        <main className="min-w-0 flex-1 p-4 md:p-8">{children}</main>
+        <main className="min-w-0 flex-1 p-4 md:p-8">
+          <PageGuard permissions={me.permissions}>{children}</PageGuard>
+        </main>
       </div>
     </PanelShell>
   );

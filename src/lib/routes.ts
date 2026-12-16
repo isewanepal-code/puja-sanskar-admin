@@ -15,6 +15,7 @@ export const routes = {
   bills: () => '/orders/bills',
   customerReturns: () => '/orders/returns',
   newCustomerReturn: (orderId?: string) => withQuery('/orders/returns/new', { order: orderId }),
+  forgotPassword: () => '/forgot-password',
   login: (next?: string) => (next ? `/login?next=${encodeURIComponent(next)}` : '/login'),
 
   // The tree, opened at a group.

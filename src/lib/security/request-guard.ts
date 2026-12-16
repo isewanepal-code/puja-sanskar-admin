@@ -41,12 +41,19 @@ export function isSafeProxyPath(segments: string[]): boolean {
   });
 }
 
-// Where to go after sign-in or a refresh: a path on this site, never another address.
-// `//host`, `/\host` and a tab or newline inside the path are all read by browsers as another site.
+// Where to go after sign-in or a refresh: a page on this site, never another address.
+// `//host`, `/\host` and a tab or newline inside the path are all read by browsers as another site,
+// and `/..//host` turns into `//host` once the dots are resolved. Sign-in pages and the site's own
+// endpoints are not places to land either.
+const NOT_A_DESTINATION = /^\/(?:(?:ne|en)\/)?(?:api|login|signup)(?:\/|$)/;
+
 export function safeNextPath(next: string | null | undefined, fallback = '/'): string {
   if (!next?.startsWith('/') || next.startsWith('//')) return fallback;
+  if (next.includes('\\') || /[\u0000-\u001f]/.test(next)) return fallback;
 
-  return next.includes('\\') || /[\u0000-\u001f]/.test(next) ? fallback : next;
+  const { pathname, search, hash } = new URL(next, 'http://site.invalid');
+  if (pathname.startsWith('//') || NOT_A_DESTINATION.test(pathname)) return fallback;
+  return `${pathname}${search}${hash}`;
 }
 
 // Behind the reverse proxy the request's own URL names the container (0.0.0.0:3000), so a

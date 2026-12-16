@@ -16,6 +16,8 @@ import { GlobalSearch } from './global-search';
 import { LanguageSwitch } from './language-switch';
 import { ChangePasswordModal } from './change-password-modal';
 import { TwoStepModal } from './two-step-modal';
+import { ConfirmDialog, useToast } from '@/components/overlays';
+import { isApiError, request } from '@/lib/api';
 import { usePanel } from './panel-shell';
 import { TestModeBanner, TestModeSwitch } from './test-mode-switch';
 
@@ -56,12 +58,24 @@ export function HeaderBar({
   const router = useRouter();
   const [changing, setChanging] = useState(false);
   const [twoStep, setTwoStep] = useState(false);
+  const [leavingAll, setLeavingAll] = useState(false);
+  const toast = useToast();
   const panel = usePanel();
 
   async function signOut() {
     await fetch('/api/auth/logout', { method: 'POST' }).catch(() => undefined);
     router.replace(routes.login());
     router.refresh();
+  }
+
+  async function signOutEverywhere() {
+    try {
+      await request('POST', '/auth/logout-all');
+    } catch (error) {
+      toast.error(isApiError(error) ? error.message : t('signOutAllFailed'));
+      return;
+    }
+    await signOut();
   }
 
   return (
@@ -119,6 +133,10 @@ export function HeaderBar({
                     <Icon name="logout" size={16} />
                     {t('signOut')}
                   </Menu.Item>
+                  <Menu.Item className={item} onClick={() => setLeavingAll(true)}>
+                    <Icon name="logout" size={16} />
+                    {t('signOutAll')}
+                  </Menu.Item>
                 </Menu.Popup>
               </Menu.Positioner>
             </Menu.Portal>
@@ -126,6 +144,15 @@ export function HeaderBar({
         </div>
         <ChangePasswordModal open={changing} onOpenChange={setChanging} />
         <TwoStepModal open={twoStep} onOpenChange={setTwoStep} />
+        <ConfirmDialog
+          open={leavingAll}
+          onOpenChange={setLeavingAll}
+          title={t('signOutAllTitle')}
+          description={t('signOutAllNote')}
+          confirmLabel={t('signOutAll')}
+          danger={false}
+          onConfirm={() => void signOutEverywhere()}
+        />
       </header>
       <TestModeBanner initialOn={testMode} locked={testModeLocked} />
     </>

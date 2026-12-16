@@ -15,12 +15,16 @@ import { resetPasswordResource, usersResource } from '../resources';
 
 type User = Schema<'UserResponse'>;
 
-export function UsersScreen() {
+// `canManage`: only the super admin makes or changes accounts; others get the list to read.
+export function UsersScreen({ canManage }: { canManage: boolean }) {
   const t = useResourceText('users');
   const ta = useTranslations('actions');
   const tf = useTranslations('forms');
   const toast = useToast();
-  const resource = useMemo(() => usersResource(t), [t]);
+  const resource = useMemo(
+    () => ({ ...usersResource(t), canCreate: canManage, canEdit: canManage }),
+    [t, canManage],
+  );
   const [resetting, setResetting] = useState<User | null>(null);
   const [placing, setPlacing] = useState<User | null>(null);
   const placed = useQuery({
@@ -41,18 +45,22 @@ export function UsersScreen() {
         resource={resource}
         rowActions={(row) => (
           <>
-            <IconButton icon="store" label={ta('branches')} onClick={() => setPlacing(row)} />
-            <IconButton icon="lock" label={ta('unlock')} onClick={() => unlock.mutate(row)} />
-            <IconButton
-              icon="refresh"
-              label={ta('resetPassword')}
-              onClick={() => setResetting(row)}
-            />
+            {canManage ? (
+              <>
+                <IconButton icon="store" label={ta('branches')} onClick={() => setPlacing(row)} />
+                <IconButton icon="lock" label={ta('unlock')} onClick={() => unlock.mutate(row)} />
+                <IconButton
+                  icon="refresh"
+                  label={ta('resetPassword')}
+                  onClick={() => setResetting(row)}
+                />
+              </>
+            ) : null}
           </>
         )}
       />
       <ActionModal
-        resource={resetting ? resetPasswordResource(resetting) : null}
+        resource={resetting ? resetPasswordResource(resetting, t) : null}
         title={ta('resetPasswordFor', { name: resetting?.fullName ?? '' })}
         description={ta('resetPasswordNote')}
         submitLabel={ta('resetPassword')}

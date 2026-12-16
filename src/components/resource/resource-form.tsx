@@ -8,7 +8,7 @@ import { useForm, type UseFormReturn } from 'react-hook-form';
 
 import { ChipInput, SearchSelect } from '@/components/controls';
 import { Field as FieldShell, RichEditor } from '@/components/forms';
-import { useToast } from '@/components/overlays';
+import { ConfirmDialog, useToast } from '@/components/overlays';
 import { BsDatePicker } from '@/components/ui/bs-date-picker';
 import { Button } from '@/components/ui/button';
 import { useModalDirty, useModalDraft } from '@/components/ui/modal';
@@ -220,6 +220,12 @@ export function ResourceForm<T>({
   const mode = row ? 'edit' : 'create';
   // One key for this form's life: sending again after a lost answer replays the first result.
   const [idempotencyKey] = useState(() => crypto.randomUUID());
+  // What was submitted, held while the person is asked whether to save it.
+  const [asking, setAsking] = useState<{
+    values: FormValues;
+    title: string;
+    description: string;
+  } | null>(null);
   const guide = useTranslations('fieldGuide') as unknown as Translate;
   const inMode = resource.fields.filter((field) =>
     mode === 'create' ? !field.editOnly : !field.createOnly,
@@ -383,7 +389,9 @@ export function ResourceForm<T>({
             toast.error(tf('fixFields', { fields: t(`fields.${issue.field}`) }));
             return;
           }
-          save.mutate(values);
+          const question = resource.confirm?.(values, row);
+          if (question) setAsking({ values, ...question });
+          else save.mutate(values);
         },
         // Name what is wrong: in a long form the marked field may be out of sight.
         (invalid) => {
@@ -472,6 +480,16 @@ export function ResourceForm<T>({
           </Fragment>
         );
       })}
+      <ConfirmDialog
+        open={!!asking}
+        onOpenChange={(open) => (open ? undefined : setAsking(null))}
+        title={asking?.title}
+        description={<span className="whitespace-pre-line">{asking?.description}</span>}
+        confirmLabel={tf('confirmSave')}
+        keepLabel={tf('confirmBack')}
+        danger={false}
+        onConfirm={() => asking && save.mutate(asking.values)}
+      />
     </form>
   );
 }

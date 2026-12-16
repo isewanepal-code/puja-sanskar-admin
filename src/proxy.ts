@@ -8,9 +8,9 @@ import { isExpiring, SESSION_COOKIES } from '@/lib/session';
 
 const intl = createMiddleware(routing);
 
-const PUBLIC_PATHS = new Set([routes.login()]);
+const PUBLIC_PATHS = new Set([routes.login(), routes.forgotPassword()]);
 
-// Every page but sign-in needs a session; an expiring one is refreshed before the page renders.
+// Every page but sign-in and the forgotten password needs a session; an expiring one is refreshed before the page renders.
 export default function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (!PUBLIC_PATHS.has(pathname)) {

@@ -12,6 +12,7 @@ import full from '@/assets/brand/logo-full.png';
 import { Captcha, Field } from '@/components/forms';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Link } from '@/i18n/navigation';
 import { safeNextPath } from '@/lib/security/request-guard';
 import { routes } from '@/lib/routes';
 
@@ -132,6 +133,12 @@ export function LoginForm() {
       <Button type="submit" size="lg" disabled={form.formState.isSubmitting}>
         {form.formState.isSubmitting ? t('submitting') : t('submit')}
       </Button>
+      <Link
+        href={routes.forgotPassword()}
+        className="text-sm text-primary underline underline-offset-2"
+      >
+        {t('forgot')}
+      </Link>
     </form>
   );
 }

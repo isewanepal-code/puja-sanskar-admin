@@ -11,7 +11,7 @@ import {
 } from '@/lib/session';
 
 // The API limits and locks sign-ins per client address, so it must see the visitor's, not ours.
-const api = (path: string, body: unknown, client?: Headers) => {
+const api = (path: string, body: unknown, client?: Headers, captcha?: string) => {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     Accept: 'application/json',
@@ -19,6 +19,7 @@ const api = (path: string, body: unknown, client?: Headers) => {
   // Only the last address, the one our own proxy added: whatever a browser put before it is its own word.
   const ip = client?.get('x-forwarded-for')?.split(',').at(-1)?.trim();
   if (ip) headers['X-Forwarded-For'] = ip;
+  if (captcha) headers['X-Captcha-Token'] = captcha;
   const agent = client?.get('user-agent');
   if (agent) headers['User-Agent'] = agent;
   return fetch(`${serverEnv.API_URL}/api/v1/${path}`, {
@@ -41,6 +42,17 @@ export async function POST(request: NextRequest, { params }: RouteContext<'/api/
     const response = new NextResponse(null, { status: 204 });
     clearTokens(response.cookies);
     return response;
+  }
+
+  // A reset link by email; the API answers the same whether or not the address has an account.
+  if (action === 'forgot') {
+    const { email, captchaToken } = (await request.json()) as {
+      email?: string;
+      captchaToken?: string;
+    };
+    const upstream = await api('auth/forgot-password', { email }, request.headers, captchaToken);
+    if (upstream.ok) return new NextResponse(null, { status: 204 });
+    return NextResponse.json(await upstream.json(), { status: upstream.status });
   }
 
   if (action !== 'login') return NextResponse.json({ success: false }, { status: 404 });

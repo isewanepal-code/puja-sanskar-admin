@@ -439,3 +439,15 @@ export function navigationFor(
     }))
     .filter((group) => group.sections.length > 0);
 }
+
+// What the page at this path asks for: the permission of the sidebar section it belongs to (the
+// longest one its address starts with), so a typed address is refused like a hidden menu entry.
+export function pagePermission(pathname: string): Permission | undefined {
+  const sections = navigation.flatMap((group) => group.sections);
+  const matching = sections.filter(
+    (section) =>
+      pathname === section.href ||
+      (section.href !== '/' && pathname.startsWith(`${section.href.split('?')[0]}/`)),
+  );
+  return matching.sort((a, b) => b.href.length - a.href.length)[0]?.permission;
+}

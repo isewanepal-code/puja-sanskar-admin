@@ -63,6 +63,19 @@ describe('safeNextPath', () => {
       expect(safeNextPath(next, '/home')).toBe('/home');
     },
   );
+
+  it.each([
+    '/..//evil.com',
+    '/.//evil.com',
+    '/%2e%2e//evil.com',
+    '/login',
+    '/ne/login?next=/x',
+    '/signup',
+    '/api/auth/refresh?next=/x',
+    '/x/../api/auth/refresh',
+  ])('does not land on %j', (next) => {
+    expect(safeNextPath(next, '/home')).toBe('/home');
+  });
 });
 
 describe('publicUrl', () => {

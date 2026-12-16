@@ -115,6 +115,18 @@
     "captchaBox": {
       "notRobot": "I'm not a robot",
       "label": "Security check"
+    },
+    "forgot": "Forgot password?",
+    "forgotPage": {
+      "title": "Forgot password",
+      "note": "Enter your staff email; a link to set a new password is sent there.",
+      "email": "Email",
+      "emailInvalid": "Enter an email address",
+      "send": "Send the link",
+      "sent": "If that email has an account, a link is on its way. Open it, set a new password, then sign in here.",
+      "back": "Back to sign in",
+      "tooMany": "Too many tries. Wait a while and try again.",
+      "failed": "Could not send. Try again."
     }
   },
   "notifications": {
@@ -383,7 +395,15 @@
     "subgroups": {
       "pujaKnowledge": "Puja knowledge"
     },
-    "twoStep": "Two-step sign-in"
+    "twoStep": "Two-step sign-in",
+    "signOutAll": "Sign out on all devices",
+    "signOutAllTitle": "Sign out everywhere?",
+    "signOutAllNote": "Every phone and computer signed in with this account, this one too, has to sign in again.",
+    "signOutAllFailed": "Could not sign out everywhere. Try again.",
+    "noAccess": {
+      "title": "You cannot open this page",
+      "note": "Your role does not include it. Ask a super admin if you need it."
+    }
   },
   "dashboard": {
     "title": "Dashboard",
@@ -602,7 +622,9 @@
     "undo": "Undo",
     "fixFields": "Fill in or fix: {fields}",
     "stillNeeded": "To save, fill in: {fields}",
-    "deleteKitNote": "All {count, plural, one {# package} other {# packages}} of this kit are deleted. This can't be undone."
+    "deleteKitNote": "All {count, plural, one {# package} other {# packages}} of this kit are deleted. This can't be undone.",
+    "confirmSave": "Yes, save",
+    "confirmBack": "Go back"
   },
   "pujas": {
     "title": "Pujas",
@@ -1216,7 +1238,15 @@
         "ACTIVE": "Active",
         "DISABLED": "Switched off"
       },
-      "about": "Staff and their roles. A role decides what a person may do."
+      "about": "Staff and their roles. A role decides what a person may do.",
+      "confirm": {
+        "addTitle": "Create this staff account?",
+        "addNote": "They can sign in with this password as soon as it is saved.",
+        "editTitle": "Save these changes?",
+        "editNote": "A change of role or status signs them out everywhere.",
+        "passwordTitle": "Set this new password?",
+        "passwordNote": "The old password stops working and they are signed out everywhere."
+      }
     },
     "products": {
       "title": "Items",

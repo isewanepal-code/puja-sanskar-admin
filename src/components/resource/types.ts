@@ -124,6 +124,11 @@ export type Resource<T> = {
   shapeBody?: (body: Record<string, unknown>) => Record<string, unknown>;
   // A rule across fields, checked before sending; names the field to mark.
   check?: (values: Record<string, unknown>) => { field: string; message: string } | null;
+  // Asks before saving something that changes what people can do; null saves straight away.
+  confirm?: (
+    values: Record<string, unknown>,
+    row?: T,
+  ) => { title: string; description: string } | null;
   // A record as its form edits it, when the API nests what the form sends as ids.
   formRow?: (row: T) => Record<string, unknown>;
   // The query root it refreshes with: packs of a product refresh the product list too.
