@@ -1,23 +1,24 @@
 import { getTranslations } from 'next-intl/server';
 
-import { Link } from '@/i18n/navigation';
 import { formatDate, formatMoney } from '@/lib/format';
 import { routes } from '@/lib/routes';
 
-import type { getFlow } from '../api/server';
+import type { getFlow, getProfit } from '../api/server';
+import { StatTile, type Stat } from './stat-tile';
 
 type Flow = Awaited<ReturnType<typeof getFlow>>;
+type Profit = Awaited<ReturnType<typeof getProfit>>;
 
-type Tile = { label: string; value: string; note?: string; href: string; tone?: 'good' | 'bad' };
-
-// Today at a glance: sales, money in and out, and stock in and out.
+// Today at a glance: what was sold, what it cost, what was spent and what is left.
 export async function TodayStrip({
   today,
   flow,
+  profit,
   sold,
 }: {
   today: string;
   flow: Flow;
+  profit: Profit;
   sold: { bills: number; total: string };
 }) {
   const t = await getTranslations('dashboard.today');
@@ -26,18 +27,19 @@ export async function TodayStrip({
     weekday: 'long',
     timeZone: 'UTC',
   });
-  const tiles: Tile[] = [
+  const net = Number(profit.netProfit);
+  const tiles: Stat[] = [
     {
       label: t('sold'),
       value: money(sold.total),
       note: t('bills', { count: sold.bills }),
-      href: routes.orders(),
+      href: routes.salesBook(),
     },
     {
       label: t('moneyIn'),
       value: money(flow.money.receipts),
       note: t('moneyInNote'),
-      href: routes.moneyAccounts(),
+      href: routes.dayBook(),
       tone: 'good',
     },
     {
@@ -47,20 +49,27 @@ export async function TodayStrip({
         expenses: money(flow.money.expenses),
         suppliers: money(flow.money.supplierPayments),
       }),
-      href: routes.expenses(),
+      href: routes.dayBook(),
       tone: 'bad',
     },
     {
-      label: t('stockIn'),
-      value: t('units', { count: flow.stock.unitsIn }),
-      note: t('stockInNote'),
-      href: routes.stock(),
+      label: t('cost'),
+      value: money(profit.costOfSales),
+      note: t('costNote'),
+      href: routes.profitAndLoss(),
     },
     {
-      label: t('stockOut'),
-      value: t('units', { count: flow.stock.unitsOut }),
-      note: t('stockOutNote'),
-      href: routes.stock(),
+      label: t('expenses'),
+      value: money(profit.totalExpenses),
+      note: t('expensesNote'),
+      href: routes.expenses(),
+    },
+    {
+      label: net < 0 ? t('loss') : t('profit'),
+      value: money(profit.netProfit),
+      note: t('profitNote'),
+      href: routes.profitAndLoss(),
+      tone: net < 0 ? 'bad' : 'good',
     },
   ];
 
@@ -72,27 +81,9 @@ export async function TodayStrip({
           {weekday}, {formatDate(today, 'en')}
         </span>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {tiles.map((tile) => (
-          <Link
-            key={tile.label}
-            href={tile.href}
-            className="panel border-l-4 transition-colors hover:border-primary"
-            style={{
-              borderLeftColor:
-                tile.tone === 'good'
-                  ? 'var(--color-success)'
-                  : tile.tone === 'bad'
-                    ? 'var(--color-destructive)'
-                    : 'var(--color-border)',
-            }}
-          >
-            <div className="text-sm text-muted-foreground">{tile.label}</div>
-            <div className="mt-1 font-heading text-xl font-semibold tabular-nums">{tile.value}</div>
-            {tile.note ? (
-              <div className="mt-1 text-xs text-muted-foreground">{tile.note}</div>
-            ) : null}
-          </Link>
+          <StatTile key={tile.label} {...tile} />
         ))}
       </div>
     </section>

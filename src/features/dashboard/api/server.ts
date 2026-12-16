@@ -108,3 +108,90 @@ export async function getPujaCounts(today: string, until: string) {
 export async function getArchiveSummary() {
   return unwrap((await sessionApi()).GET('/api/v1/admin/archive/summary'));
 }
+
+// What the goods sold cost, the expenses and what is left as profit, for the days given.
+export async function getProfit(days: Days) {
+  return unwrap(
+    (await sessionApi()).GET('/api/v1/admin/reports/profit-and-loss', { params: { query: days } }),
+  );
+}
+
+// The sizes that sold the most units in the days given.
+export async function getTopItems(days: Days) {
+  const report = await unwrap(
+    (await sessionApi()).GET('/api/v1/admin/reports/item-sales', {
+      params: { query: { ...days, page: 1, limit: 8 } },
+    }),
+  );
+  return report.items
+    .map((item) => ({
+      id: item.variantId,
+      name: item.productNameEn,
+      pack: item.packLabel,
+      sold: item.onlineSingle + item.onlineInKits + item.counterSingle + item.counterInKits,
+      value: item.salesValue,
+      left: item.inStock,
+    }))
+    .filter((item) => item.sold > 0);
+}
+
+// What the shop still owes its suppliers, and to how many of them.
+export async function getSupplierDues() {
+  const api = await sessionApi();
+  const at = (page: number) =>
+    unwrap(api.GET('/api/v1/admin/suppliers', { params: { query: { page, limit: 100 } } }));
+  const first = await at(1);
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(0, first.meta.totalPages - 1) }, (_, i) => at(i + 2)),
+  );
+  // A supplier paid in advance does not lower what the others are owed.
+  const owed = [first, ...rest]
+    .flatMap((page) => page.items)
+    .map((supplier) => Number(supplier.owed))
+    .filter((amount) => amount > 0);
+  return {
+    total: owed.reduce((sum, amount) => sum + amount, 0).toFixed(2),
+    suppliers: owed.length,
+  };
+}
+
+// Work that waits for someone, counted only where the role may open it.
+export async function getAttention(may: {
+  returns: boolean;
+  questions: boolean;
+  lists: boolean;
+  batches: boolean;
+}) {
+  const api = await sessionApi();
+  const one = { page: 1, limit: 1 };
+  const [returns, questions, lists, batches] = await Promise.all([
+    may.returns
+      ? unwrap(
+          api.GET('/api/v1/admin/return-requests', {
+            params: { query: { ...one, status: 'REQUESTED' } },
+          }),
+        )
+      : null,
+    may.questions
+      ? unwrap(
+          api.GET('/api/v1/admin/questions', { params: { query: { ...one, status: 'PENDING' } } }),
+        )
+      : null,
+    may.lists
+      ? unwrap(
+          api.GET('/api/v1/admin/list-requests', {
+            params: { query: { ...one, status: 'RECEIVED' } },
+          }),
+        )
+      : null,
+    may.batches
+      ? unwrap(api.GET('/api/v1/admin/stock-batches', { params: { query: { withinDays: 30 } } }))
+      : null,
+  ]);
+  return {
+    returns: returns?.meta.total ?? 0,
+    questions: questions?.meta.total ?? 0,
+    lists: lists?.meta.total ?? 0,
+    expiring: batches?.length ?? 0,
+  };
+}

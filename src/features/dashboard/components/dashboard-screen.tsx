@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { EmptyState } from '@/components/feedback';
 import { can } from '@/config/permissions';
 import { addDays, changeOf, parseRange, periodsFor, shopToday } from '../lib/periods';
+import { Attention } from './attention';
 import { BarRow } from './bar-row';
 import { BranchFlow } from './branch-flow';
 import { ArchivePanel, CashAndBank, PujasPanel } from './cash-and-pujas';
@@ -10,15 +11,21 @@ import { FlowPanels } from './flow-panels';
 import {
   getAccounts,
   getArchiveSummary,
+  getAttention,
   getFlow,
+  getProfit,
   getPujaCounts,
   getSalesTrend,
   getShopCounts,
   getSummary,
+  getSupplierDues,
+  getTopItems,
 } from '../api/server';
 import { KpiCard } from './kpi-card';
 import { RangeTabs } from './range-tabs';
+import { PaymentMethods, TopItems } from './sales-panels';
 import { ShopCounts } from './shop-counts';
+import { Standing } from './standing';
 import { TodayStrip } from './today-strip';
 import { TrendChart } from './trend-chart';
 import { listOrders } from '@/features/orders';
@@ -49,6 +56,8 @@ export async function DashboardScreen({
 
   const showMoney = can(me.permissions, 'money:read');
   const today = shopToday();
+  const drawn = periodsFor(range === 1 ? 7 : range);
+  const day = { from: today, to: today };
   const [
     now,
     before,
@@ -61,35 +70,47 @@ export async function DashboardScreen({
     accounts,
     pujas,
     archive,
+    soldToday,
+    profitToday,
+    profit,
+    profitBefore,
+    top,
+    supplierDues,
+    attention,
   ] = await Promise.all([
     showReports ? getSummary(current) : null,
     showReports ? getSummary(previous) : null,
-    showReports ? getSalesTrend(current) : null,
-    showReports ? getSalesTrend(previous) : null,
+    showReports ? getSalesTrend(drawn.current) : null,
+    showReports ? getSalesTrend(drawn.previous) : null,
     showOrders ? listOrders({ page: 1, status: 'PENDING' }, 5) : null,
     getShopCounts({ kits: showCatalogue, items: showCatalogue, stock: showStock }),
-    showReports ? getFlow({ from: today, to: today }) : null,
+    showReports ? getFlow(day) : null,
     showReports ? getFlow(current) : null,
     showMoney ? getAccounts() : null,
     showCatalogue ? getPujaCounts(today, addDays(today, 45)) : null,
     showCatalogue ? getArchiveSummary() : null,
+    showReports ? getSummary(day) : null,
+    showReports ? getProfit(day) : null,
+    showReports ? getProfit(current) : null,
+    showReports ? getProfit(previous) : null,
+    showReports ? getTopItems(current) : null,
+    can(me.permissions, 'purchases:read') ? getSupplierDues() : null,
+    getAttention({
+      returns: showOrders,
+      questions: showCatalogue,
+      lists: can(me.permissions, 'requests:handle'),
+      batches: showStock,
+    }),
   ]);
   const money = (amount: string) => formatMoney(amount, 'en');
-  const against = t('against', { days: range });
+  const against = range === 1 ? t('againstYesterday') : t('against', { days: range });
+  const periodName = range === 1 ? t('today.title') : t('lastDays', { days: range });
+  const change = (value: string, earlier: string) => changeOf(Number(value), Number(earlier));
+  const averageBill = (sales: { grossTotal: string; bills: number }) =>
+    sales.bills > 0 ? (Number(sales.grossTotal) / sales.bills).toFixed(2) : '0';
 
   return (
     <div className="grid gap-8">
-      {/* The way in for new staff: the whole flow, every box and column, in plain words. */}
-      <Link
-        href={routes.manual()}
-        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm hover:bg-primary/10"
-      >
-        <span>
-          <span className="font-semibold">{t('manualTitle')}</span>{' '}
-          <span className="text-muted-foreground">{t('manualNote')}</span>
-        </span>
-        <span className="font-medium text-primary">{t('manualOpen')}</span>
-      </Link>
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-heading text-2xl font-semibold">{t('title')}</h1>
@@ -99,71 +120,146 @@ export async function DashboardScreen({
               to: formatDate(current.to, 'en'),
             })}
           </p>
+          <Link href={routes.manual()} className="text-sm text-primary hover:underline">
+            {t('manualOpen')}
+          </Link>
         </div>
         {showReports ? (
-          <RangeTabs current={range} label={(days) => t('lastDays', { days })} />
+          <RangeTabs
+            current={range}
+            label={(days) => (days === 1 ? t('today.title') : t('lastDays', { days }))}
+          />
         ) : null}
       </header>
 
-      {flowToday && trend ? (
+      {flowToday && soldToday && profitToday ? (
         <TodayStrip
           today={today}
           flow={flowToday}
-          sold={{
-            bills: trend.days.at(-1)?.bills ?? 0,
-            total: trend.days.at(-1)?.grossTotal ?? '0',
-          }}
+          profit={profitToday}
+          sold={{ bills: soldToday.sales.bills, total: soldToday.sales.grossTotal }}
         />
       ) : null}
 
-      {now && before && trend && trendBefore ? (
+      <Standing
+        customers={
+          now
+            ? {
+                due: now.outstanding.due.outstanding,
+                refunds: now.outstanding.refunds.outstanding,
+              }
+            : null
+        }
+        suppliers={supplierDues}
+        cash={
+          accounts
+            ? {
+                total: sum(accounts.map((account) => Number(account.balance))).toFixed(2),
+                accounts: accounts.length,
+              }
+            : null
+        }
+        stock={
+          counts.stock
+            ? {
+                value: counts.stock.stockValue,
+                unitsIn: flowToday?.stock.unitsIn ?? null,
+                unitsOut: flowToday?.stock.unitsOut ?? null,
+              }
+            : null
+        }
+      />
+
+      <Attention
+        counts={{
+          ...attention,
+          orders: waiting?.meta.total ?? 0,
+          out: counts.stock?.out ?? 0,
+          low: counts.stock?.low ?? 0,
+        }}
+      />
+
+      {now && before && trend && trendBefore && profit && profitBefore && top ? (
         <>
-          <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-            <KpiCard
-              label={t('sales')}
-              value={money(now.sales.grossTotal)}
-              change={changeOf(Number(now.sales.grossTotal), Number(before.sales.grossTotal))}
-              against={against}
-              newLabel={t('newFigure')}
-              spark={trend.days.map((day) => Number(day.grossTotal))}
-            />
-            <KpiCard
-              label={t('collected')}
-              value={money(now.collections.net)}
-              change={changeOf(Number(now.collections.net), Number(before.collections.net))}
-              against={against}
-              newLabel={t('newFigure')}
-              note={t('collectedNote', {
-                count: now.collections.count,
-                refunds: money(now.collections.refunds),
-              })}
-            />
-            <KpiCard
-              label={t('bills')}
-              value={String(now.sales.bills)}
-              change={changeOf(now.sales.bills, before.sales.bills)}
-              against={against}
-              newLabel={t('newFigure')}
-              spark={trend.days.map((day) => day.bills)}
-            />
-            <KpiCard
-              label={t('ordersPlaced')}
-              value={String(sum(now.ordersByStatus.map((row) => row.orders)))}
-              change={changeOf(
-                sum(now.ordersByStatus.map((row) => row.orders)),
-                sum(before.ordersByStatus.map((row) => row.orders)),
-              )}
-              against={against}
-              newLabel={t('newFigure')}
-            />
-            <div className="panel grid content-start gap-1">
-              <div className="text-sm text-muted-foreground">{t('due')}</div>
-              <div className="font-heading text-2xl font-semibold tabular-nums">
-                {money(now.outstanding.due.outstanding)}
-              </div>
-              <div className="text-xs text-muted-foreground">
-                {t('dueNote', { refunds: money(now.outstanding.refunds.outstanding) })}
-              </div>
+          <section className="grid gap-3">
+            <h2 className="text-base font-semibold">{periodName}</h2>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <KpiCard
+                label={t('sales')}
+                value={money(now.sales.grossTotal)}
+                change={change(now.sales.grossTotal, before.sales.grossTotal)}
+                against={against}
+                newLabel={t('newFigure')}
+                spark={trend.days.map((row) => Number(row.grossTotal))}
+              />
+              <KpiCard
+                label={t('collected')}
+                value={money(now.collections.net)}
+                change={change(now.collections.net, before.collections.net)}
+                against={against}
+                newLabel={t('newFigure')}
+                note={t('collectedNote', {
+                  count: now.collections.count,
+                  refunds: money(now.collections.refunds),
+                })}
+              />
+              <KpiCard
+                label={t('bills')}
+                value={String(now.sales.bills)}
+                change={changeOf(now.sales.bills, before.sales.bills)}
+                against={against}
+                newLabel={t('newFigure')}
+                note={t('ordersNote', {
+                  count: sum(now.ordersByStatus.map((row) => row.orders)),
+                })}
+              />
+              <KpiCard
+                label={t('averageBill')}
+                value={money(averageBill(now.sales))}
+                change={change(averageBill(now.sales), averageBill(before.sales))}
+                against={against}
+                newLabel={t('newFigure')}
+              />
+              <KpiCard
+                label={t('costOfSales')}
+                value={money(profit.costOfSales)}
+                change={change(profit.costOfSales, profitBefore.costOfSales)}
+                against={against}
+                newLabel={t('newFigure')}
+                inverse
+              />
+              <KpiCard
+                label={t('grossProfit')}
+                value={money(profit.grossProfit)}
+                change={change(profit.grossProfit, profitBefore.grossProfit)}
+                against={against}
+                newLabel={t('newFigure')}
+                note={
+                  Number(profit.sales) > 0
+                    ? t('margin', {
+                        percent: Math.round(
+                          (Number(profit.grossProfit) / Number(profit.sales)) * 100,
+                        ),
+                      })
+                    : undefined
+                }
+              />
+              <KpiCard
+                label={t('expenses')}
+                value={money(profit.totalExpenses)}
+                change={change(profit.totalExpenses, profitBefore.totalExpenses)}
+                against={against}
+                newLabel={t('newFigure')}
+                inverse
+              />
+              <KpiCard
+                label={t('netProfit')}
+                value={money(profit.netProfit)}
+                change={change(profit.netProfit, profitBefore.netProfit)}
+                against={against}
+                newLabel={t('newFigure')}
+                note={t('netNote')}
+              />
             </div>
           </section>
 
@@ -191,9 +287,11 @@ export async function DashboardScreen({
                 currentLabel={t('thisPeriod')}
                 previousLabel={t('previousPeriod')}
                 summary={t('chartSummary', {
-                  now: money(now.sales.grossTotal),
-                  before: money(before.sales.grossTotal),
-                  days: range,
+                  now: money(sum(trend.days.map((row) => Number(row.grossTotal))).toFixed(2)),
+                  before: money(
+                    sum(trendBefore.days.map((row) => Number(row.grossTotal))).toFixed(2),
+                  ),
+                  days: trend.days.length,
                 })}
                 empty={t('noSales')}
               />
@@ -254,6 +352,11 @@ export async function DashboardScreen({
                 );
               })}
             </div>
+          </section>
+
+          <section className="grid gap-4 lg:grid-cols-3">
+            <TopItems items={top} />
+            <PaymentMethods methods={now.collections.byMethod} />
           </section>
 
           <section className="grid gap-4 lg:grid-cols-2">

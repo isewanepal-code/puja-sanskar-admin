@@ -595,7 +595,14 @@
       "stockOut": "स्टक गयो",
       "stockOutNote": "बिक्री भएको, बिग्रेको वा पठाएको",
       "bills": "{count, plural, other {# बिल}}",
-      "units": "{count, plural, other {# एकाइ}}"
+      "units": "{count, plural, other {# एकाइ}}",
+      "cost": "बिकेको सामानको लागत",
+      "costNote": "आजका बिलका सामान किन्दा लागेको",
+      "expenses": "खर्च",
+      "expensesNote": "आज चढाएको, VAT बाहेक",
+      "profit": "आजको नाफा",
+      "loss": "आजको घाटा",
+      "profitNote": "बिक्री − लागत − खर्च − टुटफुट"
     },
     "flow": {
       "money": "पैसाको आउने-जाने",
@@ -722,7 +729,61 @@
     },
     "manualTitle": "नयाँ हुनुहुन्छ? म्यानुअल पढ्नुहोस्।",
     "manualNote": "सेटअप → सामान → खरिद → स्टक → पूजा → किट → बिक्री, हरेक बाकस र स्तम्भ बुझाइएको",
-    "manualOpen": "म्यानुअल खोल्नुहोस् →"
+    "manualOpen": "म्यानुअल खोल्नुहोस् →",
+    "standing": {
+      "title": "अहिलेको अवस्था",
+      "customers": "ग्राहकबाट उठाउन बाँकी",
+      "customersNote": "फिर्ता दिन बाँकी {refunds}",
+      "suppliers": "सप्लायरलाई तिर्न बाँकी",
+      "suppliersNote": "{count, plural, =0 {तिर्न बाँकी छैन} other {# सप्लायर}}",
+      "cash": "नगद र बैंक",
+      "cashNote": "{count} खाता",
+      "stock": "स्टकको लागत मूल्य",
+      "stockNote": "पसलमा रहेको सामान",
+      "stockToday": "आज: {into} भित्र, {out} बाहिर"
+    },
+    "attention": {
+      "title": "ध्यान दिनुपर्ने",
+      "none": "केही बाँकी छैन।",
+      "orders": "अर्डर पक्का गर्न बाँकी",
+      "returns": "फिर्ता अनुरोध",
+      "lists": "सूचीका फोटो",
+      "questions": "जवाफ नदिएका प्रश्न",
+      "out": "साइज स्टकमा छैन",
+      "low": "स्टक सकिन लागेको",
+      "expiring": "म्याद सकिन लागेका ब्याच"
+    },
+    "top": {
+      "title": "धेरै बिक्ने सामान",
+      "all": "सबै सामान",
+      "none": "यी दिनमा केही बिकेको छैन।",
+      "item": "सामान",
+      "sold": "बिक्यो",
+      "value": "बिक्री रकम",
+      "left": "बाँकी स्टक"
+    },
+    "methods": {
+      "title": "ग्राहकले कसरी तिरे",
+      "none": "यी दिनमा भुक्तानी आएको छैन।",
+      "names": {
+        "CASH": "नगद",
+        "QR": "QR",
+        "ESEWA": "eSewa",
+        "KHALTI": "Khalti",
+        "BANK_TRANSFER": "बैंक ट्रान्सफर",
+        "CARD": "कार्ड",
+        "OTHER": "अन्य"
+      }
+    },
+    "againstYesterday": "हिजोको तुलनामा",
+    "ordersNote": "{count} अर्डर",
+    "averageBill": "औसत बिल",
+    "costOfSales": "बिकेको सामानको लागत",
+    "grossProfit": "कुल नाफा",
+    "margin": "{percent}% मार्जिन",
+    "expenses": "खर्च",
+    "netProfit": "खुद नाफा",
+    "netNote": "खर्च र टुटफुट घटाएर, VAT बाहेक"
   },
   "counterSale": {
     "pack": "सामान वा किट",

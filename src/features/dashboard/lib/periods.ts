@@ -1,5 +1,5 @@
 // The ranges the dashboard offers, and the equal stretch before each, for "vs previous".
-export const RANGES = [7, 30, 90] as const;
+export const RANGES = [1, 7, 30, 90] as const;
 export type Range = (typeof RANGES)[number];
 export const DEFAULT_RANGE: Range = 30;
 

@@ -11,6 +11,8 @@ type KpiCardProps = {
   note?: string;
   // Daily values for a small line under the figure.
   spark?: number[];
+  // For costs, where going up is the bad direction.
+  inverse?: boolean;
 };
 
 function Spark({ values }: { values: number[] }) {
@@ -38,7 +40,16 @@ function Spark({ values }: { values: number[] }) {
 }
 
 // One figure with how it moved: green up, red down, and a line of its days.
-export function KpiCard({ label, value, change, against, newLabel, note, spark }: KpiCardProps) {
+export function KpiCard({
+  label,
+  value,
+  change,
+  against,
+  newLabel,
+  note,
+  spark,
+  inverse,
+}: KpiCardProps) {
   const up = change !== null && change > 0;
   const down = change !== null && change < 0;
   return (
@@ -49,8 +60,8 @@ export function KpiCard({ label, value, change, against, newLabel, note, spark }
         <span
           className={cn(
             'inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 font-semibold tabular-nums',
-            up && 'bg-success/12 text-success',
-            down && 'bg-destructive/10 text-destructive',
+            (inverse ? down : up) && 'bg-success/12 text-success',
+            (inverse ? up : down) && 'bg-destructive/10 text-destructive',
             !up && !down && 'bg-muted text-muted-foreground',
           )}
         >

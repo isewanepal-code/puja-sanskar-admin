@@ -427,7 +427,14 @@
       "stockInNote": "Bought, returned or sent in",
       "stockOut": "Stock went out",
       "stockOutNote": "Sold, damaged or sent away",
-      "units": "{count, plural, one {# unit} other {# units}}"
+      "units": "{count, plural, one {# unit} other {# units}}",
+      "cost": "Cost of goods sold",
+      "costNote": "What the goods on today’s bills cost",
+      "expenses": "Expenses",
+      "expensesNote": "Booked today, without VAT",
+      "profit": "Profit today",
+      "loss": "Loss today",
+      "profitNote": "Sales − cost − expenses − damage"
     },
     "flow": {
       "money": "Money in and out",
@@ -556,7 +563,61 @@
     },
     "manualTitle": "New here? Read the manual.",
     "manualNote": "Setup → Items → Buy → Stock → Pujas → Kits → Sell, every box and column explained",
-    "manualOpen": "Open the manual →"
+    "manualOpen": "Open the manual →",
+    "standing": {
+      "title": "Right now",
+      "customers": "Customers owe you",
+      "customersNote": "Refunds you owe {refunds}",
+      "suppliers": "You owe suppliers",
+      "suppliersNote": "{count, plural, =0 {Nothing to pay} one {# supplier} other {# suppliers}}",
+      "cash": "Cash and bank",
+      "cashNote": "{count, plural, one {# account} other {# accounts}}",
+      "stock": "Stock value at cost",
+      "stockNote": "Goods on the shelves",
+      "stockToday": "Today: {into} units in, {out} out"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "none": "Nothing is waiting.",
+      "orders": "orders to confirm",
+      "returns": "return requests",
+      "lists": "list photos",
+      "questions": "unanswered questions",
+      "out": "sizes out of stock",
+      "low": "running low",
+      "expiring": "batches expiring"
+    },
+    "top": {
+      "title": "Best selling items",
+      "all": "All items",
+      "none": "Nothing sold in these days yet.",
+      "item": "Item",
+      "sold": "Sold",
+      "value": "Sales",
+      "left": "In stock"
+    },
+    "methods": {
+      "title": "How customers paid",
+      "none": "No payments in these days.",
+      "names": {
+        "CASH": "Cash",
+        "QR": "QR",
+        "ESEWA": "eSewa",
+        "KHALTI": "Khalti",
+        "BANK_TRANSFER": "Bank transfer",
+        "CARD": "Card",
+        "OTHER": "Other"
+      }
+    },
+    "againstYesterday": "vs yesterday",
+    "ordersNote": "{count, plural, one {# order} other {# orders}} placed",
+    "averageBill": "Average bill",
+    "costOfSales": "Cost of goods sold",
+    "grossProfit": "Gross profit",
+    "margin": "{percent}% margin",
+    "expenses": "Expenses",
+    "netProfit": "Net profit",
+    "netNote": "After expenses and damage, without VAT"
   },
   "orders": {
     "title": "Orders",
