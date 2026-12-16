@@ -552,7 +552,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Password length and the return window */
+    /** The figures the website tells customers */
     get: operations['PublicRulesController_get'];
     put?: never;
     post?: never;
@@ -7865,6 +7865,10 @@ export interface components {
     };
     SystemRulesDto: {
       returnWindowDays: number;
+      listReplyMinutes: number;
+      courierDaysMin: number;
+      courierDaysMax: number;
+      expressHours: number;
       guestCartDays: number;
       shareLinkDays: number;
       notificationKeepDays: number;
@@ -7879,6 +7883,10 @@ export interface components {
     PublicRulesResponse: {
       passwordMinLength: number;
       returnWindowDays: number;
+      listReplyMinutes: number;
+      courierDaysMin: number;
+      courierDaysMax: number;
+      expressHours: number;
     };
     RouteAccessResponse: {
       /** @example PATCH */

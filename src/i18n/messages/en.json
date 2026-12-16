@@ -5980,7 +5980,7 @@
   },
   "rulesScreen": {
     "title": "Rules",
-    "note": "Sign-in safety and the shop’s time limits. They apply at once.",
+    "note": "Sign-in safety and the shop’s time limits. They apply at once. Website texts write these as [returnDays], [replyMinutes], [courierDays] and [expressHours], and show the figures set here.",
     "between": "{min} to {max}",
     "saveTitle": "Save these rules?",
     "saveNote": "They apply to everyone at once.",
@@ -6001,7 +6001,11 @@
       "shareLinkDays": "Shared cart link works (days)",
       "notificationKeepDays": "Keep notifications (days)",
       "activityKeepDays": "Keep the activity log (days)",
-      "staffMayChangePassword": "Staff may change their own password"
+      "staffMayChangePassword": "Staff may change their own password",
+      "listReplyMinutes": "Photo list: cart sent within (minutes)",
+      "courierDaysMin": "Courier delivery takes from (days)",
+      "courierDaysMax": "Courier delivery takes up to (days)",
+      "expressHours": "Express delivery within (hours)"
     }
   },
   "print": {

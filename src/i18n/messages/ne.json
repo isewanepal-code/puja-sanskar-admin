@@ -5812,7 +5812,7 @@
   },
   "rulesScreen": {
     "title": "नियमहरू",
-    "note": "साइन इनको सुरक्षा र पसलका समयसीमा। सेभ गर्नेबित्तिकै लागू हुन्छ।",
+    "note": "साइन इनको सुरक्षा र पसलका समयसीमा। सेभ गर्नेबित्तिकै लागू हुन्छ। वेबसाइटका लेखमा [returnDays], [replyMinutes], [courierDays], [expressHours] लेख्दा यहाँ राखेको अंक देखिन्छ।",
     "between": "{min} देखि {max}",
     "saveTitle": "यी नियम सेभ गर्ने?",
     "saveNote": "सबैमा तुरुन्तै लागू हुन्छ।",
@@ -5833,7 +5833,11 @@
       "shareLinkDays": "साझा कार्ट link चल्ने (दिन)",
       "notificationKeepDays": "सूचना राख्ने (दिन)",
       "activityKeepDays": "गतिविधि लग राख्ने (दिन)",
-      "staffMayChangePassword": "कर्मचारीले आफ्नै पासवर्ड बदल्न पाउने"
+      "staffMayChangePassword": "कर्मचारीले आफ्नै पासवर्ड बदल्न पाउने",
+      "listReplyMinutes": "फोटो सूचीको कार्ट पठाउने समय (मिनेट)",
+      "courierDaysMin": "कुरियरमा कम्तीमा (दिन)",
+      "courierDaysMax": "कुरियरमा बढीमा (दिन)",
+      "expressHours": "छिटो डेलिभरी (घण्टाभित्र)"
     }
   },
   "print": {
