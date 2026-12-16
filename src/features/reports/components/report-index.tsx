@@ -47,7 +47,7 @@ export async function ReportIndex({ permissions }: { permissions: readonly strin
                   href={section.href}
                   className="panel flex items-start gap-3 transition-colors hover:border-primary"
                 >
-                  <Icon name={section.icon} size={20} className="mt-0.5 text-primary" />
+                  <Icon name={section.icon} size={20} className="mt-0.5 shrink-0 text-primary" />
                   <span className="grid gap-0.5">
                     <span className="font-medium">{panel(`sections.${section.key}`)}</span>
                     <span className="text-xs text-muted-foreground">

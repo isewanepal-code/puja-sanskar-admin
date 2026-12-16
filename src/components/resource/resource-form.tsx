@@ -237,8 +237,9 @@ export function ResourceForm<T>({
     (field.name === 'code' || field.auto !== undefined);
   const fields = inMode.filter((field) => !isAuto(field));
   const autoFields = inMode.filter(isAuto);
+  // An example typed under one field's name must not show on a list to choose from.
   const placeholderOf = (field: Field) =>
-    t.has(`placeholders.${field.name}`)
+    field.kind !== 'select' && t.has(`placeholders.${field.name}`)
       ? t(`placeholders.${field.name}`)
       : guide.has(`placeholder.${field.name}`)
         ? guide(`placeholder.${field.name}`)
