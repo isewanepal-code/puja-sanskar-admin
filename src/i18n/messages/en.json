@@ -242,7 +242,8 @@
       "returnRequests": "Return requests",
       "stockAlerts": "Stock alerts",
       "siteDisplay": "Site display",
-      "rules": "Rules"
+      "rules": "Rules",
+      "allReports": "All reports"
     },
     "changePassword": "Change password",
     "groups": {
@@ -352,7 +353,8 @@
       "returnRequests": "Buyers asking to send a delivered order back. Approve or decline.",
       "stockAlerts": "People waiting for a sold-out pack to come back.",
       "siteDisplay": "Choose, order and hide the kits and pujas shown in the hero, on the home page and on the other pages.",
-      "rules": "Sign-in safety, required two-step and time limits."
+      "rules": "Sign-in safety, required two-step and time limits.",
+      "allReports": "Every report and list in one place, to print or save as PDF."
     },
     "sectionHint": {
       "dashboard": "Today's summary",
@@ -411,7 +413,8 @@
       "note": "The shop requires it for your role before you can go on.",
       "setUp": "Set up now",
       "signOut": "Sign out"
-    }
+    },
+    "printPage": "Print this page"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -3658,6 +3661,14 @@
       "foundNothing": "Found nothing",
       "lastFound": "Last found",
       "lastAt": "Last searched"
+    },
+    "index": {
+      "how": "Open one, choose the days or search, then press Print / PDF (choose “Save as PDF” in the print window) or the Excel button.",
+      "sales": "Sales and customers",
+      "money": "Money, profit and tax",
+      "buying": "Buying and suppliers",
+      "stock": "Stock, items, pujas and kits",
+      "website": "From the website"
     }
   },
   "system": {
@@ -3771,7 +3782,8 @@
       "found": "Pays {payee} · {city}",
       "label": "Name shown under the QR (optional)",
       "remove": "Remove QR"
-    }
+    },
+    "bookTitle": "Cash and bank book"
   },
   "purchases": {
     "title": "Purchases",
@@ -5991,5 +6003,12 @@
       "activityKeepDays": "Keep the activity log (days)",
       "staffMayChangePassword": "Staff may change their own password"
     }
+  },
+  "print": {
+    "button": "Print / PDF",
+    "preparing": "Preparing…",
+    "printed": "Printed {date}",
+    "rows": "{count, plural, one {# row} other {# rows}}",
+    "cut": "first 5,000 rows only"
   }
 }

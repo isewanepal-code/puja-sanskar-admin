@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useDeferredValue, useEffect, useState, type ReactNode } from 'react';
 
+import { allPages, PrintButton } from '@/components/print';
 import { Button, IconButton } from '@/components/ui/button';
 import { DataTable } from '@/components/ui/data-table';
 import { InfoTip } from '@/components/ui/info-tip';
@@ -21,6 +22,8 @@ import { ReorderModal } from './reorder-modal';
 import { resourceColumns } from './resource-columns';
 import { ResourceFormModal } from './resource-form-modal';
 import { useUndoableDelete } from './use-undoable-delete';
+import { usePathname } from '@/i18n/navigation';
+import { navigation } from '@/config/navigation';
 import { useResourceText, type Translate } from './translate';
 import type { Resource } from './types';
 
@@ -174,9 +177,43 @@ export function ResourceScreen<T>({
 
   const columns = resourceColumns(resource, t, canEdit, queryClient);
 
+  // The sheet is named as the menu names this page.
+  const pathname = usePathname();
+  const panel = useTranslations('panel') as unknown as Translate;
+  const section = navigation
+    .flatMap((group) => group.sections)
+    .find((s) => s.href.split('?')[0] === pathname);
+  const sheetTitle = section ? panel(`sections.${section.key}`) : t('add');
+  const grouped = resource.groupBy && {
+    ...resource.groupBy,
+    label: (key: string) => {
+      const name = `groups.${key}`;
+      return guide.has(name) ? guide(name) : resource.groupBy!.label(key);
+    },
+  };
+  const sheet = async () => {
+    const fixed = { columns, rowKey: resource.rowId, groupBy: grouped };
+    if (resource.list === 'all') return { ...fixed, rows };
+    const searching = resource.searchable !== false && query.trim() !== '';
+    const { sort: _usualOrder, ...unsorted } = resource.listQuery ?? {};
+    const all = await allPages(
+      (at, limit) =>
+        request<Page<T>>('GET', resource.listPath ?? resource.path, {
+          query: {
+            ...(searching ? unsorted : resource.listQuery),
+            ...(resource.searchable !== false && { q: query }),
+            page: at,
+            limit,
+          },
+        }),
+      (data) => data.items,
+    );
+    return { ...fixed, rows: all.rows, cut: all.cut };
+  };
+
   return (
     <div className="grid grid-cols-1 gap-4">
-      <div className="flex flex-wrap items-center gap-3">
+      <div data-print="hide" className="flex flex-wrap items-center gap-3">
         {resource.searchable !== false ? (
           <Input
             type="search"
@@ -206,6 +243,9 @@ export function ResourceScreen<T>({
               query={{ ...resource.listQuery, ...(resource.searchable !== false && { q: query }) }}
             />
           ) : null}
+          {resource.singleton ? null : (
+            <PrintButton title={sheetTitle} subtitle={query || undefined} load={sheet} />
+          )}
           {(resource.reorder || resource.arrange) && !resource.singleton && canEdit ? (
             <Button variant="secondary" icon="list" onClick={() => setArranging(true)}>
               {tf('arrange')}
@@ -241,15 +281,7 @@ export function ResourceScreen<T>({
         expandAll={query !== ''}
         initialSort={resource.initialSort}
         empty={t('empty')}
-        groupBy={
-          resource.groupBy && {
-            ...resource.groupBy,
-            label: (key) => {
-              const name = `groups.${key}`;
-              return guide.has(name) ? guide(name) : resource.groupBy!.label(key);
-            },
-          }
-        }
+        groupBy={grouped}
         onRowClick={
           canEdit && editOnRowClick
             ? (row) => (pages ? router.push(pages.edit(row)) : setEditing(row))

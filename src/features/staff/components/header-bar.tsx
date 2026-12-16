@@ -96,7 +96,7 @@ export function HeaderBar({
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-card px-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_4px_12px_-4px_rgb(0_0_0/0.08)] md:px-6">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-card px-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_4px_12px_-4px_rgb(0_0_0/0.08)] md:px-6 print:hidden">
         <button
           type="button"
           onClick={panel.toggle}
@@ -117,6 +117,15 @@ export function HeaderBar({
           {canEditWebsite ? <EditWebsiteButton /> : null}
           {staff.permissions.includes('notifications:use') ? <NotificationBell /> : null}
           <NotesButton />
+          <button
+            type="button"
+            onClick={() => window.print()}
+            aria-label={t('printPage')}
+            title={t('printPage')}
+            className="hidden size-9 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground md:grid"
+          >
+            <Icon name="printer" size={18} />
+          </button>
           <div className="hidden md:block">
             <BranchSwitcher current={branch} />
           </div>

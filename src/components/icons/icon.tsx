@@ -283,6 +283,12 @@ const PATHS = {
       <path d="M4 16v4h16v-4" />
     </>
   ),
+  printer: (
+    <>
+      <path d="M7 9V3h10v6M7 18H4v-7h16v7h-3" />
+      <path d="M7 14h10v7H7Z" />
+    </>
+  ),
   download: (
     <>
       <path d="M12 4v12M7 11l5 5 5-5" />

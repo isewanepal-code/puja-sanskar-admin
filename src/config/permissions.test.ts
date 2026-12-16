@@ -14,6 +14,7 @@ describe('can', () => {
     const groups = navigationFor(['reports:read']);
     expect(groups.map((group) => group.key)).toEqual(['overview', 'reports']);
     expect(groups[1]!.sections.map((section) => section.key)).toEqual([
+      'allReports',
       'reports',
       'salesBook',
       'vat',

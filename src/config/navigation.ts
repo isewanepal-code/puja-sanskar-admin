@@ -86,7 +86,8 @@ export type NavSection = {
     | 'dataTools'
     | 'roles'
     | 'rules'
-    | 'activity';
+    | 'activity'
+    | 'allReports';
   href: string;
   icon: IconName;
   // Shown only to staff who hold it; the API refuses the rest anyway.
@@ -316,6 +317,7 @@ export const navigation: NavGroup[] = [
   {
     key: 'reports',
     sections: [
+      { key: 'allReports', href: routes.allReports(), icon: 'grid', permission: 'reports:read' },
       { key: 'reports', href: routes.itemSales(), icon: 'calendar', permission: 'reports:read' },
       { key: 'salesBook', href: routes.salesBook(), icon: 'calendar', permission: 'reports:read' },
       { key: 'vat', href: routes.vat(), icon: 'percent', permission: 'reports:read' },

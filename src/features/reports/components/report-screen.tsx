@@ -6,12 +6,18 @@ import { useState, type ReactNode } from 'react';
 
 import { SearchSelect } from '@/components/controls';
 import { useToast } from '@/components/overlays';
+import { allPages, PrintButton } from '@/components/print';
 import { Button } from '@/components/ui/button';
 import { BsDatePicker } from '@/components/ui/bs-date-picker';
 import { DataTable, type Column } from '@/components/ui/data-table';
 import { Input } from '@/components/ui/input';
 import { Pagination } from '@/components/ui/pagination';
+import { navigation } from '@/config/navigation';
+import { usePathname } from '@/i18n/navigation';
 import { download, isApiError, request } from '@/lib/api';
+import { formatDate } from '@/lib/format';
+
+import { sortRows } from '@/components/ui/data-table-rows';
 
 export type Filter = 'range' | 'fiscalYear' | 'kind' | 'search';
 type Query = Record<string, string | undefined>;
@@ -73,9 +79,46 @@ export function ReportScreen<D, R>({
     onError: (error) => toast.error(isApiError(error) ? error.message : tf('failed')),
   });
 
+  const pathname = usePathname();
+  const panel = useTranslations('panel') as unknown as (key: string) => string;
+  const section = navigation
+    .flatMap((group) => group.sections)
+    .find((s) => s.href.split('?')[0] === pathname);
+  const period = [
+    asked.fiscalYear,
+    asked.from ? `${t('from')} ${formatDate(asked.from, 'en')}` : '',
+    asked.to ? `${t('to')} ${formatDate(asked.to, 'en')}` : '',
+    asked.q,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const sheet = async () => {
+    const all = paged
+      ? await allPages(
+          (at, limit) =>
+            request<D & { meta?: PageMeta }>('GET', path, {
+              query: { ...asked, page: at, limit },
+            }),
+          (data) => rows(data),
+        )
+      : await request<D>('GET', path, { query: asked }).then((data) => ({
+          first: data,
+          rows: rows(data),
+          cut: false,
+        }));
+    return {
+      rows: sortRows(all.rows, columns, initialSort),
+      columns,
+      rowKey,
+      summary: summary?.(all.first),
+      cut: all.cut,
+    };
+  };
+
   return (
     <div className="grid grid-cols-1 gap-5">
       <form
+        data-print="hide"
         className="flex flex-wrap items-end gap-3"
         onSubmit={(event) => {
           event.preventDefault();
@@ -146,9 +189,15 @@ export function ReportScreen<D, R>({
         <Button type="submit" variant="secondary">
           {t('show')}
         </Button>
+        <div className="ml-auto flex gap-2">
+          <PrintButton
+            title={section ? panel(`sections.${section.key}`) : ''}
+            subtitle={period || undefined}
+            load={sheet}
+          />
+        </div>
         {noExport ? null : (
           <Button
-            className="ml-auto"
             icon="download"
             disabled={exportFile.isPending}
             onClick={() => exportFile.mutate()}

@@ -4,8 +4,9 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { allPages, PrintButton } from '@/components/print';
 import { BsDatePicker } from '@/components/ui/bs-date-picker';
-import { DataTable } from '@/components/ui/data-table';
+import { DataTable, type Column } from '@/components/ui/data-table';
 import { Pagination } from '@/components/ui/pagination';
 import { Figure } from '@/features/reports';
 import { isApiError, request, type Schema } from '@/lib/api';
@@ -32,6 +33,57 @@ export function AccountBook({ accountId }: { accountId: string }) {
       }),
   });
   const data = book.data;
+  const columns: Column<Entry>[] = [
+    {
+      key: 'day',
+      header: t('date'),
+      cell: (row) => formatDate(row.day, 'en'),
+      sortValue: (row) => row.day,
+    },
+    {
+      key: 'kind',
+      header: t('what'),
+      cell: (row) => (
+        <>
+          <div className={row.voided ? 'line-through' : undefined}>{t(`kinds.${row.kind}`)}</div>
+          <div className="text-xs text-muted-foreground">
+            {[row.order, row.reference, row.note].filter(Boolean).join(' · ')}
+            {row.voided ? ` · ${t('voided')}` : ''}
+          </div>
+        </>
+      ),
+      filterValue: (row) =>
+        `${t(`kinds.${row.kind}`)} ${row.order ?? ''} ${row.reference ?? ''} ${row.note ?? ''}`,
+    },
+    {
+      key: 'in',
+      header: t('in'),
+      cell: (row) => (row.amount.startsWith('-') ? '' : money(row.amount)),
+      align: 'right',
+    },
+    {
+      key: 'out',
+      header: t('out'),
+      cell: (row) => (row.amount.startsWith('-') ? money(signed(row.amount)) : ''),
+      align: 'right',
+    },
+    {
+      key: 'balance',
+      header: t('balance'),
+      cell: (row) => <span className="font-semibold">{money(row.balance)}</span>,
+      align: 'right',
+    },
+  ];
+  const sheet = async () => {
+    const all = await allPages(
+      (at, limit) =>
+        request<Book>('GET', `/admin/money-accounts/${accountId}/book`, {
+          query: { ...(from && to && { from, to }), page: at, limit },
+        }).then((found) => ({ meta: found.entries.meta, items: found.entries.items })),
+      (found) => found.items,
+    );
+    return { rows: all.rows, columns, rowKey: (row: Entry) => row.id, cut: all.cut };
+  };
 
   return (
     <div className="grid grid-cols-1 gap-4">
@@ -61,6 +113,15 @@ export function AccountBook({ accountId }: { accountId: string }) {
           </div>
         </label>
         <p className="pb-2 text-xs text-muted-foreground">{t('periodNote')}</p>
+        <div className="ml-auto" data-print="hide">
+          <PrintButton
+            title={t('bookTitle')}
+            subtitle={
+              from && to ? `${formatDate(from, 'en')} – ${formatDate(to, 'en')}` : undefined
+            }
+            load={sheet}
+          />
+        </div>
       </div>
       {book.isError ? (
         <p role="alert" className="text-sm text-destructive">
@@ -83,49 +144,7 @@ export function AccountBook({ accountId }: { accountId: string }) {
         rows={data?.entries.items ?? []}
         loading={book.isPending}
         rowKey={(row) => row.id}
-        columns={[
-          {
-            key: 'day',
-            header: t('date'),
-            cell: (row) => formatDate(row.day, 'en'),
-            sortValue: (row) => row.day,
-          },
-          {
-            key: 'kind',
-            header: t('what'),
-            cell: (row) => (
-              <>
-                <div className={row.voided ? 'line-through' : undefined}>
-                  {t(`kinds.${row.kind}`)}
-                </div>
-                <div className="text-xs text-muted-foreground">
-                  {[row.order, row.reference, row.note].filter(Boolean).join(' · ')}
-                  {row.voided ? ` · ${t('voided')}` : ''}
-                </div>
-              </>
-            ),
-            filterValue: (row) =>
-              `${t(`kinds.${row.kind}`)} ${row.order ?? ''} ${row.reference ?? ''} ${row.note ?? ''}`,
-          },
-          {
-            key: 'in',
-            header: t('in'),
-            cell: (row) => (row.amount.startsWith('-') ? '' : money(row.amount)),
-            align: 'right',
-          },
-          {
-            key: 'out',
-            header: t('out'),
-            cell: (row) => (row.amount.startsWith('-') ? money(signed(row.amount)) : ''),
-            align: 'right',
-          },
-          {
-            key: 'balance',
-            header: t('balance'),
-            cell: (row) => <span className="font-semibold">{money(row.balance)}</span>,
-            align: 'right',
-          },
-        ]}
+        columns={columns}
         empty={t('noEntries')}
       />
       {data && data.entries.meta.total > 0 ? (

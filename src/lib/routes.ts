@@ -115,6 +115,7 @@ export const routes = {
   activity: () => '/staff/activity',
   dataTools: () => '/settings/data',
 
+  allReports: () => '/reports/all',
   salesBook: () => '/reports',
   vat: () => '/reports/vat',
   dayBook: () => '/reports/day-book',

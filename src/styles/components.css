@@ -6322,3 +6322,64 @@
     background: #f6f0ea;
   }
 }
+
+/* Printing and "Save as PDF": a list's own sheet when there is one, otherwise the page without the panel. */
+.print-sheet {
+  display: none;
+}
+@media print {
+  body:has(> .print-sheet) > *:not(.print-sheet) {
+    display: none !important;
+  }
+  .print-sheet {
+    display: block;
+    color: #000;
+    font-size: 11px;
+  }
+  .print-sheet h1 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .print-sheet h2 {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .print-sheet table {
+    width: 100%;
+    margin-top: 8px;
+    border-collapse: collapse;
+  }
+  .print-sheet th,
+  .print-sheet td {
+    border: 1px solid #999;
+    padding: 3px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .print-sheet [data-align='right'] {
+    text-align: right;
+  }
+  .print-sheet img {
+    max-width: 32px;
+    max-height: 32px;
+  }
+  .print-sheet input {
+    width: 6em;
+    border: 0;
+    background: none;
+  }
+  .print-sheet tr {
+    break-inside: avoid;
+  }
+  main [data-print='hide'] {
+    display: none !important;
+  }
+  main .overflow-auto,
+  main .overflow-x-auto {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  main .sticky {
+    position: static !important;
+  }
+}

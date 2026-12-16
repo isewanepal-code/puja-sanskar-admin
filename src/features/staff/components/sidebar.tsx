@@ -129,7 +129,7 @@ export function Sidebar({
       ) : null}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-card shadow-xl transition-transform duration-200',
+          'fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-card shadow-xl transition-transform duration-200 print:hidden',
           'md:sticky md:top-0 md:z-auto md:h-dvh md:shrink-0 md:translate-x-0 md:shadow-none md:transition-[width]',
           open ? 'translate-x-0' : '-translate-x-full',
           collapsed ? 'md:w-16' : 'md:w-64',
