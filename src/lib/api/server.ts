@@ -1,7 +1,7 @@
 import 'server-only';
 
 import createClient from 'openapi-fetch';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 
 import { serverEnv } from '@/lib/env/server';
 import { BRANCH_COOKIE, SESSION_COOKIES, TEST_MODE_COOKIE } from '@/lib/session/cookies';
@@ -21,6 +21,8 @@ export const cachedFor = (seconds: number) => ({
 // Calls as the signed-in customer (or their guest cart); never cached.
 export async function sessionApi() {
   const jar = await cookies();
+  // The visitor's own address, so the API counts its rate limit per person, not per web server.
+  const ip = (await headers()).get('x-forwarded-for')?.split(',').at(-1)?.trim();
   const access = jar.get(SESSION_COOKIES.access)?.value;
   const cart = jar.get(SESSION_COOKIES.guestCart)?.value;
   const branch = jar.get(BRANCH_COOKIE)?.value;
@@ -31,6 +33,7 @@ export async function sessionApi() {
     cache: 'no-store',
     headers: {
       ...(access && { Authorization: `Bearer ${access}` }),
+      ...(ip && { 'X-Forwarded-For': ip }),
       ...(cart && { 'X-Cart-Token': cart }),
       ...(branch && { 'X-Branch': branch }),
       ...(testMode && { 'X-Test-Mode': 'on' }),
