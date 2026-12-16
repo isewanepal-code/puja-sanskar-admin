@@ -5004,6 +5004,63 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/admin/reports/totals': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** All orders, sales, customers and staff since the shop began */
+    get: operations['AdminReportController_totals'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/reports/breakdown': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Sales by item, category, kit, customer, staff or branch, and expenses by kind
+     * @description fiscalYear (2083/84) or from/to (AD days); the current fiscal year if neither.
+     */
+    get: operations['AdminReportController_breakdown'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/reports/breakdown/export': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * The same report as Excel
+     * @description fiscalYear (2083/84) or from/to (AD days); the current fiscal year if neither.
+     */
+    get: operations['AdminReportController_exportBreakdown'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/admin/reports/item-sales': {
     parameters: {
       query?: never;
@@ -15572,6 +15629,63 @@ export interface components {
       totals: components['schemas']['SalesTotalsResponse'];
       items: components['schemas']['SalesBookRowResponse'][];
       meta: components['schemas']['PageMetaResponse'];
+    };
+    OrderTotalsResponse: {
+      total: number;
+      online: number;
+      counter: number;
+      completed: number;
+      open: number;
+      cancelled: number;
+      value: string;
+    };
+    BillTotalsResponse: {
+      total: number;
+      value: string;
+    };
+    CustomerTotalsResponse: {
+      total: number;
+      recent: number;
+      turnedOff: number;
+      ordered: number;
+      repeat: number;
+    };
+    RoleCountResponse: {
+      role: string;
+      count: number;
+    };
+    StaffTotalsResponse: {
+      total: number;
+      turnedOff: number;
+      byRole: components['schemas']['RoleCountResponse'][];
+    };
+    ShopTotalsResponse: {
+      orders: components['schemas']['OrderTotalsResponse'];
+      bills: components['schemas']['BillTotalsResponse'];
+      customers: components['schemas']['CustomerTotalsResponse'];
+      staff: components['schemas']['StaffTotalsResponse'];
+    };
+    BreakdownPeriodResponse: {
+      from: string;
+      to: string;
+    };
+    BreakdownRowResponse: {
+      key: string;
+      name: string;
+      detail: string | null;
+      count: number;
+      quantity: number | null;
+      amount: string;
+      cost: string | null;
+      profit: string | null;
+      received: string | null;
+      due: string | null;
+    };
+    BreakdownResponse: {
+      period: components['schemas']['BreakdownPeriodResponse'];
+      /** @enum {string} */
+      by: 'item' | 'category' | 'kit' | 'customer' | 'staff' | 'branch' | 'expense';
+      rows: components['schemas']['BreakdownRowResponse'][];
     };
     ItemSalesFiguresResponse: {
       /**
@@ -41586,6 +41700,178 @@ export interface operations {
         fiscalYear?: string;
         from?: string | null;
         to?: string | null;
+      };
+      header?: {
+        /** @description Branch code to narrow to; left out, every branch the user may see */
+        'X-Branch'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminReportController_totals: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description Branch code to narrow to; left out, every branch the user may see */
+        'X-Branch'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['ShopTotalsResponse'];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminReportController_breakdown: {
+    parameters: {
+      query: {
+        /** @description Defaults to the current fiscal year */
+        fiscalYear?: string;
+        from?: string | null;
+        to?: string | null;
+        by: 'item' | 'category' | 'kit' | 'customer' | 'staff' | 'branch' | 'expense';
+      };
+      header?: {
+        /** @description Branch code to narrow to; left out, every branch the user may see */
+        'X-Branch'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['BreakdownResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminReportController_exportBreakdown: {
+    parameters: {
+      query: {
+        /** @description Defaults to the current fiscal year */
+        fiscalYear?: string;
+        from?: string | null;
+        to?: string | null;
+        by: 'item' | 'category' | 'kit' | 'customer' | 'staff' | 'branch' | 'expense';
       };
       header?: {
         /** @description Branch code to narrow to; left out, every branch the user may see */

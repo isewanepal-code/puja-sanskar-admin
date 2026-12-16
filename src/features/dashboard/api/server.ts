@@ -212,3 +212,8 @@ export async function getAllKits() {
   );
   return [first, ...rest].flatMap((page) => page.items);
 }
+
+// All orders, sales, customers and staff since the shop began.
+export async function getTotals() {
+  return unwrap((await sessionApi()).GET('/api/v1/admin/reports/totals'));
+}

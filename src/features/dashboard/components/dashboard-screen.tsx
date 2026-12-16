@@ -24,6 +24,7 @@ import {
   getSummary,
   getSupplierDues,
   getTopItems,
+  getTotals,
 } from '../api/server';
 import { KpiCard } from './kpi-card';
 import { RangeTabs } from './range-tabs';
@@ -31,6 +32,7 @@ import { PaymentMethods, TopItems } from './sales-panels';
 import { ShopCounts } from './shop-counts';
 import { Standing } from './standing';
 import { TodayStrip } from './today-strip';
+import { AllTime } from './totals';
 import { TrendChart } from './trend-chart';
 import { listOrders } from '@/features/orders';
 import { OrdersPreview, OrderStatusBadge } from '@/features/sales';
@@ -106,6 +108,7 @@ export async function DashboardScreen({
     top,
     supplierDues,
     attention,
+    totals,
   ] = await Promise.all([
     showReports ? getSummary(current) : null,
     showReports ? getSummary(previous) : null,
@@ -128,6 +131,7 @@ export async function DashboardScreen({
       lists: can(me.permissions, 'requests:handle'),
       batches: showStock,
     }),
+    showReports ? getTotals() : null,
   ]);
   const money = (amount: string) => formatMoney(amount, 'en');
   const against = range === 1 ? t('againstYesterday') : t('against', { days: range });
@@ -169,6 +173,8 @@ export async function DashboardScreen({
           sold={{ bills: soldToday.sales.bills, total: soldToday.sales.grossTotal }}
         />
       ) : null}
+
+      {totals ? <AllTime totals={totals} /> : null}
 
       <Standing
         customers={

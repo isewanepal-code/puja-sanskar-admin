@@ -15,6 +15,7 @@ describe('can', () => {
     expect(groups.map((group) => group.key)).toEqual(['overview', 'reports']);
     expect(groups[1]!.sections.map((section) => section.key)).toEqual([
       'allReports',
+      'analysis',
       'reports',
       'salesBook',
       'vat',

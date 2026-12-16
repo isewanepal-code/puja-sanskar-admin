@@ -74,6 +74,14 @@
       "intro": "The first page. Each box opens the screen its figure comes from. You see only what your role may see. Pick Today, 7, 30 or 90 days at the top.",
       "terms": [
         [
+          "Two tabs",
+          "“Sales and money” for the day’s figures; “Items, kits and pujas” for every count: items by category, items missing a price or photo, every kit with price and stock, every puja with its kits."
+        ],
+        [
+          "All time",
+          "Total orders (online and counter; completed, open, cancelled), billed sales, registered customers, how many ordered and came back, and staff by role."
+        ],
+        [
           "Today",
           "Sold, money received, money paid out, cost of the goods sold, expenses and the profit or loss of today."
         ],
@@ -846,6 +854,10 @@
         "The printer icon at the top prints the page you are on (dashboard, one order, one kit) without the menu."
       ],
       "terms": [
+        [
+          "Sales analysis",
+          "Pick “View by”: item, category, kit, customer, staff, branch or expense kind. See orders, quantity, sales, cost, sales less cost, received and due for any dates."
+        ],
         ["Sales book", "Every bill with its VAT split."],
         [
           "Item sales",
@@ -934,7 +946,8 @@
         "Buttons a person may not use are not shown to them, and the server refuses them too.",
         "Deleting a whole record needs the “Deleting records” tick in addition to Add / change.",
         "Rules (super admin): password length, wrong tries before captcha and lock, required two-step by role, return window, how long carts, links, notifications and the log are kept.",
-        "Activity log: who did what, and when."
+        "Activity log: who did what, and when.",
+        "Website promises (return days, reply minutes, courier days, express hours) are set in Rules. Website texts write them as [returnDays], [replyMinutes], [courierDays], [expressHours]; keep those words when editing a text."
       ],
       "tips": [
         "Give two owners the Super admin role, so one can help if the other cannot sign in.",

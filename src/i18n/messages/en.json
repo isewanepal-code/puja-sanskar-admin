@@ -243,7 +243,8 @@
       "stockAlerts": "Stock alerts",
       "siteDisplay": "Site display",
       "rules": "Rules",
-      "allReports": "All reports"
+      "allReports": "All reports",
+      "analysis": "Sales analysis"
     },
     "changePassword": "Change password",
     "groups": {
@@ -354,7 +355,8 @@
       "stockAlerts": "People waiting for a sold-out pack to come back.",
       "siteDisplay": "Choose, order and hide the kits and pujas shown in the hero, on the home page and on the other pages.",
       "rules": "Sign-in safety, required two-step and time limits.",
-      "allReports": "Every report and list in one place, to print or save as PDF."
+      "allReports": "Every report and list in one place, to print or save as PDF.",
+      "analysis": "Sales, cost and profit by item, category, kit, customer, staff or branch, and expenses by kind."
     },
     "sectionHint": {
       "dashboard": "Today's summary",
@@ -660,6 +662,31 @@
       "group": "Group",
       "haveKit": "Have a kit",
       "noGroup": "In no group"
+    },
+    "totals": {
+      "title": "All time",
+      "orders": "Total orders",
+      "ordersNote": "{online} online · {counter} at the counter",
+      "orderValue": "Total order value",
+      "statusNote": "{completed} completed · {open} open · {cancelled} cancelled",
+      "billed": "Total billed sales",
+      "billsNote": "{count} bills",
+      "customers": "Registered customers",
+      "customersNote": "{recent} new in 30 days · {off} turned off",
+      "buyers": "Customers who ordered",
+      "buyersNote": "{repeat} ordered more than once",
+      "staff": "Staff accounts",
+      "off": "{count} turned off",
+      "customRole": "Other role",
+      "roles": {
+        "SUPER_ADMIN": "Super admin",
+        "ADMIN": "Admin",
+        "CONTENT_MANAGER": "Content manager",
+        "INVENTORY_MANAGER": "Inventory manager",
+        "ORDER_MANAGER": "Order manager",
+        "ACCOUNTANT": "Accountant",
+        "STORE_STAFF": "Store staff"
+      }
     }
   },
   "orders": {
@@ -3709,6 +3736,27 @@
       "buying": "Buying and suppliers",
       "stock": "Stock, items, pujas and kits",
       "website": "From the website"
+    },
+    "viewBy": "View by",
+    "by": {
+      "item": "Item",
+      "category": "Category",
+      "kit": "Kit",
+      "customer": "Customer",
+      "staff": "Staff",
+      "branch": "Branch",
+      "expense": "Expense kind"
+    },
+    "analysis": {
+      "name": "Name",
+      "count": "Orders / times",
+      "quantity": "Quantity",
+      "amount": "Amount",
+      "cost": "Cost",
+      "profit": "Sales less cost",
+      "received": "Received",
+      "due": "Due",
+      "note": "Cancelled orders are left out. Sales include VAT; cost is what the goods sold were bought for, less returns."
     }
   },
   "system": {

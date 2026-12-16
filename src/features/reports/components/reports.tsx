@@ -490,3 +490,78 @@ export function ItemSalesReport() {
     />
   );
 }
+
+type BreakdownData = Schema<'BreakdownResponse'>;
+type BreakdownLine = BreakdownData['rows'][number];
+
+// Which figures mean something for each way of looking.
+const SHOWN = {
+  item: ['count', 'quantity', 'amount', 'cost', 'profit'],
+  category: ['quantity', 'amount', 'cost', 'profit'],
+  kit: ['count', 'amount'],
+  customer: ['count', 'amount', 'received', 'due'],
+  staff: ['count', 'amount', 'received', 'due'],
+  branch: ['count', 'amount', 'received', 'due'],
+  expense: ['count', 'amount'],
+} as const;
+
+// Sales, cost, money and expenses by item, category, kit, customer, staff, branch or kind.
+export function AnalysisReport() {
+  const t = useTranslations('reports.analysis');
+  const figure = (key: 'amount' | 'cost' | 'profit' | 'received' | 'due') => ({
+    key,
+    header: t(key),
+    cell: (row: BreakdownLine) => money(row[key] ?? '0'),
+    sortValue: (row: BreakdownLine) => Number(row[key] ?? 0),
+    align: 'right' as const,
+  });
+  const all = [
+    count<BreakdownLine>('count', t('count')),
+    count<BreakdownLine>('quantity', t('quantity')),
+    figure('amount'),
+    figure('cost'),
+    figure('profit'),
+    figure('received'),
+    figure('due'),
+  ];
+  const total = (rows: BreakdownLine[], key: 'amount' | 'cost' | 'profit' | 'received' | 'due') =>
+    money(rows.reduce((sum, row) => sum + Number(row[key] ?? 0), 0).toFixed(2));
+  return (
+    <>
+      <ReportScreen<BreakdownData, BreakdownLine>
+        path="/admin/reports/breakdown"
+        filters={['by', 'range', 'fiscalYear']}
+        rows={(data) => data.rows}
+        rowKey={(row) => row.key}
+        summary={(data) => (
+          <div className="grid gap-3 sm:grid-cols-4">
+            {SHOWN[data.by]
+              .filter((key) => key !== 'count' && key !== 'quantity')
+              .map((key) => (
+                <Figure key={key} label={t(key)} value={total(data.rows, key)} />
+              ))}
+          </div>
+        )}
+        columns={(data) => [
+          {
+            key: 'name',
+            header: t('name'),
+            cell: (row) => (
+              <>
+                {row.name}
+                {row.detail ? (
+                  <span className="ml-2 text-xs text-muted-foreground">{row.detail}</span>
+                ) : null}
+              </>
+            ),
+            sortValue: (row) => row.name,
+          },
+          ...all.filter((column) =>
+            (SHOWN[data?.by ?? 'item'] as readonly string[]).includes(column.key),
+          ),
+        ]}
+      />
+      <p className="text-xs text-muted-foreground">{t('note')}</p>
+    </>
+  );
+}

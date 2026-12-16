@@ -19,7 +19,17 @@ import { formatDate } from '@/lib/format';
 
 import { sortRows } from '@/components/ui/data-table-rows';
 
-export type Filter = 'range' | 'fiscalYear' | 'kind' | 'search';
+export type Filter = 'range' | 'fiscalYear' | 'kind' | 'search' | 'by';
+
+export const BREAKDOWNS = [
+  'item',
+  'category',
+  'kit',
+  'customer',
+  'staff',
+  'branch',
+  'expense',
+] as const;
 type Query = Record<string, string | undefined>;
 type PageMeta = { page: number; totalPages: number; total: number };
 
@@ -31,7 +41,8 @@ type ReportScreenProps<D, R> = {
   // Rows of the report and their key.
   rows: (data: D) => R[];
   rowKey: (row: R) => string;
-  columns: Column<R>[];
+  // A function when the columns follow what came back.
+  columns: Column<R>[] | ((data: D | undefined) => Column<R>[]);
   // Totals or anything else above the table.
   summary?: (data: D) => ReactNode;
   initialSort?: { key: string; direction: 'asc' | 'desc' };
@@ -54,8 +65,8 @@ export function ReportScreen<D, R>({
   const t = useTranslations('reports');
   const tf = useTranslations('forms');
   const toast = useToast();
-  const [draft, setDraft] = useState<Query>({ kind: 'DUE' });
-  const [query, setQuery] = useState<Query>({ kind: 'DUE' });
+  const [draft, setDraft] = useState<Query>({ kind: 'DUE', by: 'item' });
+  const [query, setQuery] = useState<Query>({ kind: 'DUE', by: 'item' });
   const asked: Query = Object.fromEntries(
     Object.entries(query).filter(
       ([key]) =>
@@ -89,9 +100,12 @@ export function ReportScreen<D, R>({
     asked.from ? `${t('from')} ${formatDate(asked.from, 'en')}` : '',
     asked.to ? `${t('to')} ${formatDate(asked.to, 'en')}` : '',
     asked.q,
+    asked.by ? t(`by.${asked.by as (typeof BREAKDOWNS)[number]}`) : '',
   ]
     .filter(Boolean)
     .join(' · ');
+  const columnsFor = (data: D | undefined) =>
+    typeof columns === 'function' ? columns(data) : columns;
   const sheet = async () => {
     const all = paged
       ? await allPages(
@@ -107,8 +121,8 @@ export function ReportScreen<D, R>({
           cut: false,
         }));
     return {
-      rows: sortRows(all.rows, columns, initialSort),
-      columns,
+      rows: sortRows(all.rows, columnsFor(all.first), initialSort),
+      columns: columnsFor(all.first),
       rowKey,
       summary: summary?.(all.first),
       cut: all.cut,
@@ -174,6 +188,23 @@ export function ReportScreen<D, R>({
             />
           </label>
         ) : null}
+        {filters.includes('by') ? (
+          <label className="grid gap-1 text-sm">
+            {t('viewBy')}
+            <SearchSelect
+              value={draft.by ?? 'item'}
+              required
+              options={BREAKDOWNS.map((by) => ({ value: by, label: t(`by.${by}`) }))}
+              className="w-56"
+              onChange={(value) => {
+                // A new way of looking shows at once.
+                setDraft({ ...draft, by: String(value) });
+                setQuery({ ...draft, by: String(value) });
+                setPage(1);
+              }}
+            />
+          </label>
+        ) : null}
         {filters.includes('search') ? (
           <label className="grid gap-1 text-sm">
             {t('search')}
@@ -215,7 +246,7 @@ export function ReportScreen<D, R>({
       {report.data && summary ? summary(report.data) : null}
       <DataTable
         rows={report.data ? rows(report.data) : []}
-        columns={columns}
+        columns={columnsFor(report.data)}
         rowKey={rowKey}
         loading={report.isPending}
         initialSort={initialSort}

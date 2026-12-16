@@ -8,7 +8,7 @@ import { Link } from '@/i18n/navigation';
 // Which menu pages give a report, by what the report is about. Names, links and who may
 // open each come from the menu itself.
 const GROUPS = {
-  sales: ['salesBook', 'reports', 'orders', 'bills', 'customerReturns', 'customers'],
+  sales: ['analysis', 'salesBook', 'reports', 'orders', 'bills', 'customerReturns', 'customers'],
   money: ['profitAndLoss', 'dayBook', 'receivables', 'vat', 'expenses', 'money'],
   buying: [
     'purchaseBook',

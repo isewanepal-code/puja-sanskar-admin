@@ -112,7 +112,8 @@
       "stockAlerts": "स्टक अलर्ट",
       "siteDisplay": "साइटमा देखाउने",
       "rules": "नियमहरू",
-      "allReports": "सबै रिपोर्ट"
+      "allReports": "सबै रिपोर्ट",
+      "analysis": "बिक्री विश्लेषण"
     },
     "menu": "एडमिन खण्डहरू",
     "signOut": "साइन आउट",
@@ -225,7 +226,8 @@
       "stockAlerts": "स्टक सकिएको सामान फर्किने पर्खाइमा बसेका मानिस।",
       "siteDisplay": "हिरो, होम पेज र अरू पेजमा देखाउने किट र पूजा छान्ने, क्रम मिलाउने र लुकाउने।",
       "rules": "साइन इन सुरक्षा, अनिवार्य 2-step र समयसीमा।",
-      "allReports": "सबै रिपोर्ट र सूची एकै ठाउँमा, प्रिन्ट वा PDF गर्न।"
+      "allReports": "सबै रिपोर्ट र सूची एकै ठाउँमा, प्रिन्ट वा PDF गर्न।",
+      "analysis": "सामान, category, किट, ग्राहक, कर्मचारी वा शाखा अनुसार बिक्री, लागत र नाफा; प्रकार अनुसार खर्च।"
     },
     "sectionHint": {
       "dashboard": "आजको सारांश",
@@ -826,6 +828,31 @@
       "group": "समूह",
       "haveKit": "किट भएका",
       "noGroup": "समूहमा नराखिएका"
+    },
+    "totals": {
+      "title": "सुरुदेखिको जम्मा",
+      "orders": "जम्मा अर्डर",
+      "ordersNote": "{online} online · {counter} काउन्टर",
+      "orderValue": "अर्डरको जम्मा रकम",
+      "statusNote": "{completed} पूरा · {open} बाँकी · {cancelled} रद्द",
+      "billed": "जम्मा बिल भएको बिक्री",
+      "billsNote": "{count} बिल",
+      "customers": "दर्ता भएका ग्राहक",
+      "customersNote": "३० दिनमा {recent} नयाँ · {off} बन्द",
+      "buyers": "अर्डर गरेका ग्राहक",
+      "buyersNote": "{repeat} जनाले एकभन्दा बढी पटक",
+      "staff": "कर्मचारी खाता",
+      "off": "{count} बन्द",
+      "customRole": "अन्य भूमिका",
+      "roles": {
+        "SUPER_ADMIN": "Super admin",
+        "ADMIN": "Admin",
+        "CONTENT_MANAGER": "Content manager",
+        "INVENTORY_MANAGER": "Inventory manager",
+        "ORDER_MANAGER": "Order manager",
+        "ACCOUNTANT": "Accountant",
+        "STORE_STAFF": "पसल कर्मचारी"
+      }
     }
   },
   "counterSale": {
@@ -4246,6 +4273,27 @@
       "buying": "खरिद र सप्लायर",
       "stock": "स्टक, सामान, पूजा र किट",
       "website": "वेबसाइटबाट आएको"
+    },
+    "viewBy": "केअनुसार",
+    "by": {
+      "item": "सामान",
+      "category": "Category",
+      "kit": "किट",
+      "customer": "ग्राहक",
+      "staff": "कर्मचारी",
+      "branch": "शाखा",
+      "expense": "खर्चको प्रकार"
+    },
+    "analysis": {
+      "name": "नाम",
+      "count": "अर्डर / पटक",
+      "quantity": "संख्या",
+      "amount": "रकम",
+      "cost": "लागत",
+      "profit": "बिक्री − लागत",
+      "received": "आएको",
+      "due": "बाँकी",
+      "note": "रद्द अर्डर गनिएको छैन। बिक्रीमा VAT समावेश छ; लागत भनेको बिकेको सामान किन्दा लागेको रकम (फिर्ता घटाएर)।"
     }
   },
   "system": {
