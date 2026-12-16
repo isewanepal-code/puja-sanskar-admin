@@ -3027,7 +3027,7 @@
       "fields": {
         "reason": "What happened",
         "quantity": "How many of this pack",
-        "note": "Note (optional)"
+        "note": "Note"
       }
     },
     "stockCount": {
@@ -3612,7 +3612,7 @@
     "written": "Written",
     "pack": "Our pack",
     "quantity": "Qty",
-    "note": "Note (optional)",
+    "note": "Note",
     "notSold": "Not sold here",
     "remove": "Remove",
     "addRow": "Add a line",
@@ -3913,7 +3913,7 @@
     "vatNone": "None",
     "removeLine": "Remove the line",
     "addLine": "Add a line",
-    "note": "Note (optional)",
+    "note": "Note",
     "post": "Post into stock",
     "posted": "Bill saved and the stock added",
     "view": "View",

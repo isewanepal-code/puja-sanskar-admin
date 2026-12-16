@@ -9,7 +9,7 @@ import type { ReactNode } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { request, type Schema } from '@/lib/api';
-import { branchChoices } from '@/features/branches';
+import { otherBranchChoices } from '@/features/branches';
 import { choices } from '@/lib/choices';
 import { formatMoney } from '@/lib/format';
 import { searchKey } from '@/lib/nepali-fold';
@@ -234,7 +234,12 @@ export function kitTransferResource(kit: Kit): Resource<never> {
     rowLabel: () => kit.code,
     columns: [],
     fields: [
-      { name: 'toBranchId', kind: 'select', required: true, optionsFrom: branchChoices },
+      {
+        name: 'toBranchId',
+        kind: 'select',
+        required: true,
+        optionsFrom: otherBranchChoices(undefined),
+      },
       { name: 'kits', kind: 'number', required: true, defaultValue: '1' },
       { name: 'note', kind: 'text', max: 500, wide: true },
     ],

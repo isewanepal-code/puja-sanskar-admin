@@ -1,3 +1,4 @@
+import { BRANCH_COOKIE } from '@/lib/session/cookies';
 import type { Option, Resource } from '@/components/resource';
 import { Badge } from '@/components/ui/badge';
 import { request, type Schema } from '@/lib/api';
@@ -18,6 +19,19 @@ export const branchChoices = {
       .filter((b) => b.isActive)
       .map((b) => ({ value: b.id, label: `${b.code} · ${b.name}` })),
 };
+
+// The branch chosen at the top of the screen, as the browser holds it.
+const chosenBranch = () =>
+  globalThis.document?.cookie.match(new RegExp(`(?:^|; )${BRANCH_COOKIE}=([^;]*)`))?.[1];
+
+// Where stock can be sent: every open branch but the one it leaves.
+export const otherBranchChoices = (from: string | undefined) => ({
+  key: `branches-but-${from ?? ''}`,
+  load: async (): Promise<Option[]> =>
+    (await request<Branch[]>('GET', '/admin/branches'))
+      .filter((b) => b.isActive && b.code !== (from ?? chosenBranch()))
+      .map((b) => ({ value: b.id, label: `${b.code} · ${b.name}` })),
+});
 
 // Physical stores: their own counter, stock, staff, bill series and books.
 export function branchesResource(name: Name): Resource<Branch> {

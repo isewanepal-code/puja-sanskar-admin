@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { branchChoices } from '@/features/branches';
+import { otherBranchChoices } from '@/features/branches';
 import type { Resource } from '@/components/resource';
 import { request } from '@/lib/api';
 import type { Schema } from '@/lib/api';
@@ -213,7 +213,12 @@ export const transferStockResource = (level: Level): Resource<never> => ({
   rowLabel: () => level.variant.sku,
   columns: [],
   fields: [
-    { name: 'toBranchId', kind: 'select', required: true, optionsFrom: branchChoices },
+    {
+      name: 'toBranchId',
+      kind: 'select',
+      required: true,
+      optionsFrom: otherBranchChoices(level.branch.code),
+    },
     {
       name: 'quantity',
       kind: 'number',
