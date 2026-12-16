@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
+import { BranchNotice } from '@/components/navigation/branch-notice';
 import { CounterSale } from '@/features/sales';
 import { resolveLocale } from '@/i18n/server';
 
@@ -14,5 +15,10 @@ export async function generateMetadata({
 
 export default async function CounterPage({ params }: PageProps<'/[locale]/counter'>) {
   await resolveLocale(params);
-  return <CounterSale />;
+  return (
+    <div className="grid gap-4">
+      <BranchNotice />
+      <CounterSale />
+    </div>
+  );
 }

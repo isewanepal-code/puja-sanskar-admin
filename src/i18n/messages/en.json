@@ -416,7 +416,8 @@
       "setUp": "Set up now",
       "signOut": "Sign out"
     },
-    "printPage": "Print this page"
+    "printPage": "Print this page",
+    "chooseBranch": "Choose a branch at the top of the screen first: what is saved here goes into that one branch."
   },
   "dashboard": {
     "title": "Dashboard",

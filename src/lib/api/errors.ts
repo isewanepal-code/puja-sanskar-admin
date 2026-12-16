@@ -34,6 +34,11 @@ export class ApiError extends Error {
 export const isApiError = (error: unknown, ...codes: string[]): error is ApiError =>
   error instanceof ApiError && (codes.length === 0 || codes.includes(error.code));
 
+const chooseBranch = () =>
+  globalThis.document?.documentElement.lang === 'ne'
+    ? 'पहिले स्क्रिनको माथि शाखा छान्नुहोस्।'
+    : 'Choose a branch at the top of the screen first.';
+
 export function toApiError(status: number, body: unknown): ApiError {
   const parsed = errorEnvelopeSchema.safeParse(body);
   if (!parsed.success) {
@@ -44,8 +49,7 @@ export function toApiError(status: number, body: unknown): ApiError {
   }
   const { message, error, requestId } = parsed.data;
   // The API speaks of a header; staff choose the branch at the top of the screen.
-  const shown =
-    error.code === 'BRANCH_REQUIRED' ? 'Choose a branch at the top of the screen first.' : message;
+  const shown = error.code === 'BRANCH_REQUIRED' ? chooseBranch() : message;
   return new ApiError(shown, { status, code: error.code, details: error.details, requestId });
 }
 

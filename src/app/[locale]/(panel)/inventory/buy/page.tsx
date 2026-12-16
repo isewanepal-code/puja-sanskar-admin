@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
 import { PageHeader } from '@/components/navigation';
+import { BranchNotice } from '@/components/navigation/branch-notice';
 import { SimpleBuyPage } from '@/features/inventory';
 import { resolveLocale } from '@/i18n/server';
 
@@ -23,6 +24,7 @@ export default async function Buy({ params, searchParams }: PageProps<'/[locale]
   return (
     <>
       <PageHeader title={t('title')} intro={t('intro')} />
+      <BranchNotice />
       <SimpleBuyPage itemId={item} back={back} />
     </>
   );
