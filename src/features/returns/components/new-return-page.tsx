@@ -40,7 +40,6 @@ const orders = pagedSource<Order>('orders-return', {
       value: order.id,
       label: `${order.number}${order.contactName ? ` · ${order.contactName}` : ''}`,
       detail: formatMoney(order.total, 'en'),
-      sub: order.status,
     },
   ],
   find: (id) => `/admin/orders/${id}`,
@@ -53,6 +52,7 @@ export function NewReturnPage() {
   const tr = useTranslations('resources.salesReturns');
   const tm = useTranslations('resources.refund.methods');
   const tf = useTranslations('forms');
+  const ts = useTranslations('resources.orderStatus.statuses');
   const router = useRouter();
   const toast = useToast();
   const queryClient = useQueryClient();
@@ -217,7 +217,7 @@ export function NewReturnPage() {
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-muted-foreground">{t('status')}</dt>
-              <dd>{order.data.status}</dd>
+              <dd>{ts(order.data.status)}</dd>
             </div>
           </dl>
         ) : null}
