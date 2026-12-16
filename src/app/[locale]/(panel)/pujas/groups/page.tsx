@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
 import { CatalogueSheetBar } from '@/features/catalogue-sheet';
-import Link from 'next/link';
+import Link from '@/components/ui/link';
 
 import { GroupTree } from '@/features/pujas';
 import { resolveLocale } from '@/i18n/server';

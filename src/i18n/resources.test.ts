@@ -100,7 +100,7 @@ import messages from './messages/en.json';
 
 const ORDER = { id: 'o', nextStatuses: ['CONFIRMED'], deliveryQuoteNeeded: true } as never;
 const ANY = { id: 'x' } as never;
-const LEVEL = { variant: { id: 'v', sku: 'S' } } as never;
+const LEVEL = { variant: { id: 'v', sku: 'S' }, branch: { code: 'MAIN' } } as never;
 const PRODUCT = { id: 'p', grades: [], nameNe: 'p' } as unknown as Product;
 
 // Every admin resource, so a label it shows can never be missing from the messages.
