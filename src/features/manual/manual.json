@@ -829,6 +829,13 @@
           "Answer a question to put it on the item page. Publish or hide reviews."
         ],
         ["Stock alerts", "People waiting for a sold-out size to come back."]
+      ],
+      "steps": [
+        "Web order: open Sell → Orders, open the new one (status Pending) and check the items, address and delivery fee.",
+        "When money arrives, press Receive payment (or show the customer Payment QR). The bill is issued once the order is fully paid.",
+        "Press Move order on at each stage: Confirmed, Packed, Out for delivery, Completed. Note: the panel also lets an unpaid order be completed, so check what is due first.",
+        "Photo list: Sell → Chat and photo lists → Fill the list, match each line to our item and size, Save, then Mark ready and share and send the link to the customer.",
+        "Return request: Returns → Return requests → open the row, choose Approved or Declined, write a note (the buyer sees it) and Save. When the goods come back, record them under Customer returns."
       ]
     },
     {
@@ -838,8 +845,11 @@
       "where": "Sidebar → 9 Money",
       "steps": [
         "Cash and bank: every account and what it holds. Open one for its book: each line in or out with the balance after it. Transfer money between accounts here.",
-        "Expenses: rent, salary, transport and the like, with the account they were paid from. Expense categories are the kinds.",
-        "Pay a supplier: Buy → Supplier payments, or from the supplier statement."
+        "Pay a supplier: Buy → Supplier payments, or from the supplier statement.",
+        "Record an expense: Money → Expenses → Record an expense, with the amount and the account it was paid from.",
+        "Move money (bank deposit, cash to another branch): Money → Cash and bank → Move money.",
+        "Every evening: on the cash account press Close the day, count the cash and enter it. A difference is recorded.",
+        "Check the balance before paying: the panel lets a cash account go below zero."
       ]
     },
     {
@@ -906,6 +916,12 @@
         ],
         ["FAQs / Articles / Stories", "Questions with answers, guides and pages, stories."],
         ["Images", "Every uploaded picture."]
+      ],
+      "steps": [
+        "Change wording: Website → Edit website, press the text on the page, change it in both languages and save.",
+        "Home page: set the big photos under Banners, the sections and their order under Home rows, and which kits and pujas show under Site display.",
+        "Links at the top and bottom: Menus. Questions, guides and stories: FAQs, Articles and Stories.",
+        "After a change, open the website and check it, in Nepali and in English."
       ]
     },
     {
@@ -933,6 +949,13 @@
           "Data tools / Clear data",
           "Master Excel import and search index. Clear data is for development only."
         ]
+      ],
+      "steps": [
+        "First time, in this order: Business profile (name, address, PAN, VAT), then Tax classes, then Branches.",
+        "Cash and bank: open each account, set Payment methods, and add the merchant QR photo to the account that receives it.",
+        "Delivery areas (fee, free-above amount), then delivery times.",
+        "Shop rules: rounding, discount limits and cash on delivery. Cash on delivery is off until you switch it on; the website mentions it only while it is on.",
+        "Last: Staff and roles, one account for each person."
       ]
     },
     {
