@@ -1,6 +1,6 @@
 'use client';
 
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -14,7 +14,7 @@ import { Button, buttonVariants, IconButton } from '@/components/ui/button';
 import { Icon } from '@/components/icons';
 import { Link } from '@/i18n/navigation';
 import { Modal } from '@/components/ui/modal';
-import { request, type Schema } from '@/lib/api';
+import { isApiError, request, type Schema } from '@/lib/api';
 import { formatDateTime, formatMoney } from '@/lib/format';
 import { routes } from '@/lib/routes';
 
@@ -28,10 +28,13 @@ import {
   type Order,
   type Payment,
 } from '../resources';
+import { printHtml } from './print-html';
 
 type Account = Schema<'OrderAccountResponse'>;
 type Message = Schema<'OrderMessageResponse'>;
 type Qr = Schema<'PaymentQrResponse'>;
+type Print = Schema<'BillPrintResponse'>;
+type Bill = Schema<'InvoiceResponse'>;
 
 type Open =
   | { what: 'status' | 'fee' | 'receive' | 'refund' | 'bill' | 'message' | 'qr' }
@@ -73,6 +76,19 @@ export function OrderActions({ order }: { order: Order }) {
     enabled: open?.what === 'qr',
   });
   const settlement = account.data?.settlement;
+  // Keyed under 'orders', so issuing or paying reads it again.
+  const bills = useQuery({
+    queryKey: ['orders', 'bills', order.id],
+    queryFn: () =>
+      request<{ items: Bill[] }>('GET', '/admin/invoices', { query: { orderId: order.id } }),
+  });
+  const bill = bills.data?.items.find((one) => one.status === 'ISSUED');
+  const print = useMutation({
+    mutationFn: (id: string) => request<Print>('POST', `/admin/invoices/${id}/print`),
+    onSuccess: (result) =>
+      printHtml(result.html) ? toast.info(result.copyLabel) : toast.error(t('popup')),
+    onError: (error) => toast.error(isApiError(error) ? error.message : t('printFailed')),
+  });
 
   return (
     <section className="grid gap-4">
@@ -86,7 +102,7 @@ export function OrderActions({ order }: { order: Order }) {
             ) : null}
           </>
         ) : null}
-        {may(receivePaymentResource(order, tp)) ? (
+        {settlement && Number(settlement.due) > 0 && may(receivePaymentResource(order, tp)) ? (
           <Button variant="secondary" icon="coin" onClick={() => setOpen({ what: 'receive' })}>
             {t('receive')}
           </Button>
@@ -102,7 +118,7 @@ export function OrderActions({ order }: { order: Order }) {
             {t('fee')}
           </Button>
         ) : null}
-        {may(issueBillResource(order)) ? (
+        {bills.data && !bill && may(issueBillResource(order)) ? (
           <Button variant="ghost" icon="book" onClick={() => setOpen({ what: 'bill' })}>
             {t('bill')}
           </Button>
@@ -128,6 +144,25 @@ export function OrderActions({ order }: { order: Order }) {
           </>
         ) : null}
       </div>
+
+      {bill ? (
+        <div className="flex flex-wrap items-center gap-3 rounded-lg bg-card p-4 text-sm ring-1 ring-border">
+          <Icon name="book" size={16} />
+          <span className="font-semibold">{t('billNo', { number: bill.number })}</span>
+          {allowed('POST', '/admin/invoices/_/print') ? (
+            <Button
+              variant="secondary"
+              disabled={print.isPending}
+              onClick={() => print.mutate(bill.id)}
+            >
+              {t('printBill')}
+            </Button>
+          ) : null}
+          <Link href={routes.bills()} className={buttonVariants({ variant: 'ghost' })}>
+            {t('allBills')}
+          </Link>
+        </div>
+      ) : null}
 
       <div className="grid gap-3 rounded-lg bg-card p-4 ring-1 ring-border">
         <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm">

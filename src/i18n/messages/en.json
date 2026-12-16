@@ -3488,7 +3488,12 @@
     "voidTitle": "Void this payment",
     "voidNote": "It stays on record, struck through, with the reason.",
     "voided": "Payment voided",
-    "returnGoods": "Return goods"
+    "returnGoods": "Return goods",
+    "billNo": "Bill {number}",
+    "printBill": "Print bill",
+    "allBills": "All bills",
+    "popup": "Allow pop-ups for this site to print.",
+    "printFailed": "The bill could not be printed."
   },
   "bills": {
     "print": "Print",

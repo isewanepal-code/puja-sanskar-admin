@@ -12,21 +12,11 @@ import { Modal } from '@/components/ui/modal';
 import { isApiError, request, type Schema } from '@/lib/api';
 
 import { billsResource, voidBillResource, type Invoice } from '../resources';
+import { printHtml } from './print-html';
 import { LoadingState } from '@/components/feedback';
 
 type Print = Schema<'BillPrintResponse'>;
 type Share = Schema<'BillShareResponse'>;
-
-// The API's printable bill opened on its own and handed to the printer.
-function printHtml(html: string) {
-  const sheet = window.open('', '_blank', 'noopener=no,width=820,height=1000');
-  if (!sheet) return false;
-  sheet.document.write(html);
-  sheet.document.close();
-  sheet.focus();
-  sheet.print();
-  return true;
-}
 
 export function BillsScreen() {
   const allowed = useAllowed();
