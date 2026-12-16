@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { SearchSelect } from '@/components/controls';
 import { ConfirmDialog, useToast } from '@/components/overlays';
 import { ResourceScreen, useResourceText } from '@/components/resource';
@@ -22,6 +23,7 @@ import type { KitSetRow } from '../lib/kit-set';
 // The kits, one row for each kit with a value for each of its packages. Adding and changing a kit
 // happens on the page that makes one; here a whole kit can be deleted.
 export function KitsScreen() {
+  const allowed = useAllowed();
   const t = useTranslations('actions');
   const tg = useTranslations('itemGroups');
   const tf = useTranslations('forms');
@@ -84,18 +86,22 @@ export function KitsScreen() {
         rowActions={(row) => (
           <>
             <IconButton icon="eye" label={tv('view')} onClick={() => setViewing(row)} />
-            <IconButton
-              icon="copy"
-              label={t('clone')}
-              disabled={clone.isPending}
-              onClick={() => clone.mutate(row)}
-            />
-            <IconButton
-              icon="trash"
-              variant="danger"
-              label={tf('delete')}
-              onClick={() => setRemoving(row)}
-            />
+            {allowed('POST', '/admin/kits/packages') ? (
+              <IconButton
+                icon="copy"
+                label={t('clone')}
+                disabled={clone.isPending}
+                onClick={() => clone.mutate(row)}
+              />
+            ) : null}
+            {allowed('DELETE', '/admin/kits/_') ? (
+              <IconButton
+                icon="trash"
+                variant="danger"
+                label={tf('delete')}
+                onClick={() => setRemoving(row)}
+              />
+            ) : null}
           </>
         )}
       />

@@ -1,5 +1,6 @@
 'use client';
 
+import { useAllowed } from '@/lib/access';
 import { SearchSelect } from '@/components/controls';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
@@ -20,6 +21,8 @@ const MAX_PHOTOS = 12;
 // All of an item's photos in one place. A photo can be for one colour (or size): shoppers see it
 // when they choose that value.
 export function PhotosPanel({ product }: { product: Product }) {
+  const allowed = useAllowed();
+  const mayEdit = allowed('PATCH', '/admin/products/_');
   const t = useTranslations('itemPhotos');
   const tf = useTranslations('forms');
   const toast = useToast();
@@ -78,13 +81,15 @@ export function PhotosPanel({ product }: { product: Product }) {
         }}
       />
       <div>
-        <Button
-          icon="camera"
-          disabled={upload.isPending || photos.length >= MAX_PHOTOS}
-          onClick={() => files.current?.click()}
-        >
-          {upload.isPending ? t('uploading') : t('add')}
-        </Button>
+        {mayEdit ? (
+          <Button
+            icon="camera"
+            disabled={upload.isPending || photos.length >= MAX_PHOTOS}
+            onClick={() => files.current?.click()}
+          >
+            {upload.isPending ? t('uploading') : t('add')}
+          </Button>
+        ) : null}
         <span className="ml-3 text-xs text-muted-foreground">
           {t('count', { count: photos.length, max: MAX_PHOTOS })}
         </span>
@@ -106,7 +111,7 @@ export function PhotosPanel({ product }: { product: Product }) {
               <AltText
                 key={`${photo.url}-${photo.altText ?? ''}`}
                 value={photo.altText ?? ''}
-                disabled={save.isPending}
+                disabled={save.isPending || !mayEdit}
                 onSave={(altText) => change(index, { altText })}
               />
               <div className="grid gap-1 text-xs">

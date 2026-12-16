@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { SearchSelect } from '@/components/controls';
 import { VariantSizeSelect } from '@/components/forms/variant-size-select';
 import { DraftFound, DraftSave } from '@/components/forms';
@@ -57,6 +58,7 @@ const packsOf = (existing?: ReminderList): Record<Tier, Pack> =>
 // A list of things to remind the shopper of beside a kit: its name, the kit it was made for, and a package
 // of items each for Basic, Standard and Premium. A kit picks the list and shows the part for its own package.
 export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
+  const allowed = useAllowed();
   const t = useTranslations('reminderLists');
   const tf = useTranslations('forms');
   const router = useRouter();
@@ -455,9 +457,11 @@ export function ReminderListEditor({ existing }: { existing?: ReminderList }) {
         <Link href={routes.reminderLists()} className={buttonVariants({ variant: 'secondary' })}>
           {tf('cancel')}
         </Link>
-        <Button disabled={!ready || save.isPending} onClick={() => save.mutate()}>
-          {save.isPending ? tf('saving') : tf('save')}
-        </Button>
+        {allowed('POST', '/admin/reminder-lists') ? (
+          <Button disabled={!ready || save.isPending} onClick={() => save.mutate()}>
+            {save.isPending ? tf('saving') : tf('save')}
+          </Button>
+        ) : null}
       </div>
     </div>
   );

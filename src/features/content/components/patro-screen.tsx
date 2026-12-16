@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { useToast } from '@/components/overlays';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
@@ -26,6 +27,7 @@ const bsMonthNow = (now = new Date()) =>
   ((now.getMonth() + (now.getDate() >= 16 ? 9 : 8)) % 12) + 1;
 
 export function PatroScreen() {
+  const allowed = useAllowed();
   const t = useTranslations('patro');
   const toast = useToast();
   const queries = useQueryClient();
@@ -118,9 +120,11 @@ export function PatroScreen() {
             }}
           />
         </label>
-        <Button onClick={() => matchFestivals.mutate()} disabled={matchFestivals.isPending}>
-          {t('match')}
-        </Button>
+        {allowed('POST', '/admin/calendar/match-festivals') ? (
+          <Button onClick={() => matchFestivals.mutate()} disabled={matchFestivals.isPending}>
+            {t('match')}
+          </Button>
+        ) : null}
       </div>
       {match ? (
         <div className="rounded-md border border-border p-3 text-sm">
@@ -162,9 +166,11 @@ export function PatroScreen() {
                   <td className="px-3 py-2">{day.tithi}</td>
                   <td className="px-3 py-2">{day.events.join(', ')}</td>
                   <td className="px-3 py-2 text-right">
-                    <Button variant="secondary" size="sm" onClick={() => setEditing(day)}>
-                      {t('edit')}
-                    </Button>
+                    {allowed('PATCH', '/admin/calendar/_') ? (
+                      <Button variant="secondary" size="sm" onClick={() => setEditing(day)}>
+                        {t('edit')}
+                      </Button>
+                    ) : null}
                   </td>
                 </tr>
               ))}

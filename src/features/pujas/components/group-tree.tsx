@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useId, useMemo, useState, type ReactNode } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { RecordCell } from '@/components/display';
 import { Icon } from '@/components/icons';
 import { useToast } from '@/components/overlays';
@@ -136,6 +137,12 @@ function LevelPath({ path, onOpen }: { path: GroupNode[]; onOpen: (group: GroupN
 
 // The puja tree as the mapping sheet lays it out: a column per level, then the opened group's pujas.
 export function GroupTree() {
+  const allowed = useAllowed();
+  const mayAdd = allowed('POST', '/admin/puja-groups');
+  const mayEdit = allowed('PATCH', '/admin/puja-groups/_');
+  const mayDelete = allowed('DELETE', '/admin/puja-groups/_');
+  const mayAddPuja = allowed('POST', '/admin/pujas');
+  const mayDeletePuja = allowed('DELETE', '/admin/pujas/_');
   const t = useTranslations('pujas.tree');
   const tf = useTranslations('forms');
   const tp = useResourceText('pujas');
@@ -215,16 +222,20 @@ export function GroupTree() {
 
   const columnActions = (parent: GroupNode | null) => (
     <>
-      <IconButton
-        icon="list"
-        label={t('addMany')}
-        onClick={() => setBulk({ what: 'groups', parent })}
-      />
-      <IconButton
-        icon="plus"
-        label={t('add')}
-        onClick={() => setEditing({ what: 'group', parent })}
-      />
+      {mayAdd ? (
+        <IconButton
+          icon="list"
+          label={t('addMany')}
+          onClick={() => setBulk({ what: 'groups', parent })}
+        />
+      ) : null}
+      {mayAdd ? (
+        <IconButton
+          icon="plus"
+          label={t('add')}
+          onClick={() => setEditing({ what: 'group', parent })}
+        />
+      ) : null}
     </>
   );
 
@@ -264,16 +275,20 @@ export function GroupTree() {
         <div className="grid justify-items-start gap-3 py-10">
           <p className="text-sm text-muted-foreground">{t('empty')}</p>
           <div className="flex gap-2">
-            <Button icon="plus" onClick={() => setEditing({ what: 'group', parent: null })}>
-              {t('addTop')}
-            </Button>
-            <Button
-              variant="secondary"
-              icon="list"
-              onClick={() => setBulk({ what: 'groups', parent: null })}
-            >
-              {t('addMany')}
-            </Button>
+            {mayAdd ? (
+              <Button icon="plus" onClick={() => setEditing({ what: 'group', parent: null })}>
+                {t('addTop')}
+              </Button>
+            ) : null}
+            {mayAdd ? (
+              <Button
+                variant="secondary"
+                icon="list"
+                onClick={() => setBulk({ what: 'groups', parent: null })}
+              >
+                {t('addMany')}
+              </Button>
+            ) : null}
           </div>
         </div>
       ) : (
@@ -298,17 +313,21 @@ export function GroupTree() {
                       onOpen={() => open(group)}
                       actions={
                         <>
-                          <IconButton
-                            icon="edit"
-                            label={tf('edit')}
-                            onClick={() => setEditing({ what: 'group', row: group, parent })}
-                          />
-                          <IconButton
-                            icon="trash"
-                            variant="danger"
-                            label={tf('delete')}
-                            onClick={() => setRemoving({ what: 'group', row: group })}
-                          />
+                          {mayEdit ? (
+                            <IconButton
+                              icon="edit"
+                              label={tf('edit')}
+                              onClick={() => setEditing({ what: 'group', row: group, parent })}
+                            />
+                          ) : null}
+                          {mayDelete ? (
+                            <IconButton
+                              icon="trash"
+                              variant="danger"
+                              label={tf('delete')}
+                              onClick={() => setRemoving({ what: 'group', row: group })}
+                            />
+                          ) : null}
                         </>
                       }
                     >
@@ -342,24 +361,28 @@ export function GroupTree() {
                 subtitle={opened.nameNe}
                 actions={
                   <>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      icon="list"
-                      title={t('addManyPujas')}
-                      onClick={() => setBulk({ what: 'pujas', group: opened })}
-                    >
-                      {t('many')}
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      icon="plus"
-                      title={t('addPuja')}
-                      onClick={() => setEditing({ what: 'puja', group: opened })}
-                    >
-                      {t('one')}
-                    </Button>
+                    {mayAddPuja ? (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        icon="list"
+                        title={t('addManyPujas')}
+                        onClick={() => setBulk({ what: 'pujas', group: opened })}
+                      >
+                        {t('many')}
+                      </Button>
+                    ) : null}
+                    {mayAddPuja ? (
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        icon="plus"
+                        title={t('addPuja')}
+                        onClick={() => setEditing({ what: 'puja', group: opened })}
+                      >
+                        {t('one')}
+                      </Button>
+                    ) : null}
                   </>
                 }
               >
@@ -369,12 +392,14 @@ export function GroupTree() {
                     muted={!puja.isActive}
                     onOpen={() => setEditing({ what: 'puja', row: puja, group: opened })}
                     actions={
-                      <IconButton
-                        icon="trash"
-                        variant="danger"
-                        label={tf('delete')}
-                        onClick={() => setRemoving({ what: 'puja', row: puja })}
-                      />
+                      mayDeletePuja ? (
+                        <IconButton
+                          icon="trash"
+                          variant="danger"
+                          label={tf('delete')}
+                          onClick={() => setRemoving({ what: 'puja', row: puja })}
+                        />
+                      ) : null
                     }
                   >
                     <RecordCell title={puja.nameNe} also={puja.nameEn} code={puja.code} />

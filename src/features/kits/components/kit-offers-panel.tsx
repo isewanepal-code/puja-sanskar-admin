@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
+import { useAllowed } from '@/lib/access';
 import { Badge } from '@/components/ui/badge';
 import { offerPreview } from '@/features/marketing';
 import { request, type Schema } from '@/lib/api';
@@ -20,6 +21,7 @@ const money = (amount: number | string) => formatMoney(String(amount), 'en');
 // The offers on a kit: what each package costs by how many are bought, what its items cost alone and
 // with the kit, and which offers reach it (tick one to put the kit on it).
 export function KitOffersPanel({ kits, kit }: { kits: Kit[]; kit: Kit }) {
+  const allowed = useAllowed();
   const t = useTranslations('kitOffers');
   const queryClient = useQueryClient();
   const entries = useQuery({
@@ -152,7 +154,7 @@ export function KitOffersPanel({ kits, kit }: { kits: Kit[]; kit: Kit }) {
                   <input
                     type="checkbox"
                     checked={direct}
-                    disabled={toggle.isPending}
+                    disabled={toggle.isPending || !allowed('PUT', '/admin/price-offers/_/kits/_')}
                     onChange={(event) =>
                       toggle.mutate({ offerId: offer.id, on: event.target.checked })
                     }

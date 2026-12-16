@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { useAllowed } from '@/lib/access';
 import { Field } from '@/components/forms';
 import { useToast } from '@/components/overlays';
 import { Button, IconButton } from '@/components/ui/button';
@@ -32,6 +33,7 @@ type Values = z.infer<typeof schema>;
 
 // The heading of each depth, in order: the first row is level 0.
 export function LevelsForm() {
+  const allowed = useAllowed();
   const t = useTranslations('pujas.levels');
   const tf = useTranslations('forms');
   const toast = useToast();
@@ -118,9 +120,11 @@ export function LevelsForm() {
             {t('add')}
           </Button>
         ) : null}
-        <Button type="submit" disabled={save.isPending || levels.isPending}>
-          {save.isPending ? tf('saving') : tf('save')}
-        </Button>
+        {allowed('PUT', '/admin/puja-group-levels') ? (
+          <Button type="submit" disabled={save.isPending || levels.isPending}>
+            {save.isPending ? tf('saving') : tf('save')}
+          </Button>
+        ) : null}
       </div>
     </form>
   );

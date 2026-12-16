@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { ActionModal, ResourceScreen, useResourceText } from '@/components/resource';
 import { IconButton } from '@/components/ui/button';
 import { request } from '@/lib/api';
@@ -21,6 +22,7 @@ export function ExpenseCategoriesScreen() {
 }
 
 export function ExpensesScreen() {
+  const allowed = useAllowed();
   const t = useResourceText('expenses');
   const te = useTranslations('expensesSection');
   const categories = useQuery({
@@ -39,12 +41,16 @@ export function ExpensesScreen() {
         resource={resource}
         rowActions={(row) =>
           row.status === 'RECORDED' ? (
-            <IconButton
-              icon="x"
-              variant="danger"
-              label={te('void')}
-              onClick={() => setVoiding(row)}
-            />
+            <>
+              {allowed('POST', voidExpenseResource(row).path) ? (
+                <IconButton
+                  icon="x"
+                  variant="danger"
+                  label={te('void')}
+                  onClick={() => setVoiding(row)}
+                />
+              ) : null}
+            </>
           ) : null
         }
       />

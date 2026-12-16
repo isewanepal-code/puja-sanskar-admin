@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { ActionModal, ResourceScreen, useResourceText } from '@/components/resource';
 import { IconButton } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
@@ -84,6 +85,7 @@ export function FestivalsScreen() {
 }
 
 export function ArticlesScreen() {
+  const allowed = useAllowed();
   const t = useTranslations('actions');
   const ta = useResourceText('articles');
   const resource = useMemo(() => articlesResource(ta), [ta]);
@@ -96,17 +98,23 @@ export function ArticlesScreen() {
         resource={resource}
         rowActions={(row) => (
           <>
-            <IconButton
-              icon="eye"
-              label={t('publish')}
-              onClick={() => setOpen({ what: 'status', article: row })}
-            />
-            {row.type === 'GUIDE' ? (
+            {allowed('POST', articleStatusResource(row, ta).path) ? (
               <IconButton
-                icon="shield"
-                label={t('verify')}
-                onClick={() => setOpen({ what: 'check', article: row })}
+                icon="eye"
+                label={t('publish')}
+                onClick={() => setOpen({ what: 'status', article: row })}
               />
+            ) : null}
+            {row.type === 'GUIDE' ? (
+              <>
+                {allowed('POST', articleCheckResource(row, ta).path) ? (
+                  <IconButton
+                    icon="shield"
+                    label={t('verify')}
+                    onClick={() => setOpen({ what: 'check', article: row })}
+                  />
+                ) : null}
+              </>
             ) : null}
           </>
         )}

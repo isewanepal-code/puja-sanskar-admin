@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { SearchSelect } from '@/components/controls';
 import { useToast } from '@/components/overlays';
 import { ResourceScreen, useResourceText } from '@/components/resource';
@@ -153,6 +154,7 @@ export function CartsScreen() {
 }
 
 export function ListRequestsScreen() {
+  const allowed = useAllowed();
   const t = useResourceText('listRequests');
   const ta = useTranslations('listPhotos');
   const tf = useTranslations('forms');
@@ -178,14 +180,20 @@ export function ListRequestsScreen() {
       <ResourceScreen
         resource={resource}
         toolbar={
-          <Button icon="plus" onClick={() => setRegistering(true)}>
-            {ta('register')}
-          </Button>
+          allowed('POST', '/admin/list-requests') ? (
+            <Button icon="plus" onClick={() => setRegistering(true)}>
+              {ta('register')}
+            </Button>
+          ) : null
         }
         rowActions={(row) => (
           <>
-            <IconButton icon="list" label={ta('fill')} onClick={() => setFilling(row)} />
-            <IconButton icon="check" label={ta('ready')} onClick={() => markReady.mutate(row)} />
+            {allowed('PUT', '/admin/list-requests/_/items') ? (
+              <IconButton icon="list" label={ta('fill')} onClick={() => setFilling(row)} />
+            ) : null}
+            {allowed('POST', '/admin/list-requests/_/ready') ? (
+              <IconButton icon="check" label={ta('ready')} onClick={() => markReady.mutate(row)} />
+            ) : null}
           </>
         )}
       />

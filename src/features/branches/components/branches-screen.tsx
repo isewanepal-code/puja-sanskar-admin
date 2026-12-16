@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { useToast } from '@/components/overlays';
 import { ResourceScreen, useResourceText } from '@/components/resource';
 import { IconButton } from '@/components/ui/button';
@@ -12,6 +13,7 @@ import { isApiError, request } from '@/lib/api';
 import { branchesResource, type Branch } from '../resources';
 
 export function BranchesScreen() {
+  const allowed = useAllowed();
   const t = useResourceText('branches');
   const tf = useTranslations('forms');
   const toast = useToast();
@@ -32,7 +34,11 @@ export function BranchesScreen() {
       resource={resource}
       rowActions={(row) =>
         row.servesOnline || !row.isActive ? null : (
-          <IconButton icon="share" label={t('makeOnline')} onClick={() => online.mutate(row)} />
+          <>
+            {allowed('PUT', '/admin/branches/_/online') ? (
+              <IconButton icon="share" label={t('makeOnline')} onClick={() => online.mutate(row)} />
+            ) : null}
+          </>
         )
       }
     />

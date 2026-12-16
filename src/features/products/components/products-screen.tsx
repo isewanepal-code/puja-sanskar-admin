@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { SearchSelect } from '@/components/controls';
 import { categoryChoices } from '@/features/catalogue';
 import { priceGroups } from '@/features/marketing';
@@ -23,6 +24,7 @@ import { ItemSizes } from './item-sizes';
 import type { Product } from './use-product';
 
 export function ProductsScreen() {
+  const allowed = useAllowed();
   const t = useTranslations('actions');
   const router = useRouter();
   const [archiving, setArchiving] = useState<ArchiveTarget | null>(null);
@@ -125,18 +127,24 @@ export function ProductsScreen() {
             >
               <Icon name="tag" size={16} aria-hidden="true" />
             </Link>
-            <IconButton icon="edit" label={t('editItem')} onClick={() => setEditing(row.id)} />
-            <IconButton
-              icon="copy"
-              label={t('replicateItem')}
-              disabled={replicate.isPending}
-              onClick={() => replicate.mutate(row.id)}
-            />
-            <IconButton
-              icon="archive"
-              label={t('archive')}
-              onClick={() => setArchiving({ kind: 'item', id: row.id, name: row.nameNe })}
-            />
+            {allowed('PATCH', '/admin/products/_') ? (
+              <IconButton icon="edit" label={t('editItem')} onClick={() => setEditing(row.id)} />
+            ) : null}
+            {allowed('POST', '/admin/items/_/replica') ? (
+              <IconButton
+                icon="copy"
+                label={t('replicateItem')}
+                disabled={replicate.isPending}
+                onClick={() => replicate.mutate(row.id)}
+              />
+            ) : null}
+            {allowed('POST', '/admin/archive/items/_/archive') ? (
+              <IconButton
+                icon="archive"
+                label={t('archive')}
+                onClick={() => setArchiving({ kind: 'item', id: row.id, name: row.nameNe })}
+              />
+            ) : null}
           </>
         )}
       />

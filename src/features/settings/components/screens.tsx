@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { ActionModal, ResourceScreen, useResourceText } from '@/components/resource';
 import { IconButton } from '@/components/ui/button';
 import type { Schema } from '@/lib/api';
@@ -17,6 +18,7 @@ import {
 type TaxClass = Schema<'TaxClassResponse'>;
 
 export function TaxClassesScreen() {
+  const allowed = useAllowed();
   const t = useResourceText('taxClasses');
   const ta = useTranslations('actions');
   const resource = useMemo(() => taxClassesResource(t), [t]);
@@ -27,7 +29,11 @@ export function TaxClassesScreen() {
       <ResourceScreen
         resource={resource}
         rowActions={(row) => (
-          <IconButton icon="calendar" label={ta('newRate')} onClick={() => setRating(row)} />
+          <>
+            {allowed('POST', taxRateResource(row).path) ? (
+              <IconButton icon="calendar" label={ta('newRate')} onClick={() => setRating(row)} />
+            ) : null}
+          </>
         )}
       />
       <ActionModal

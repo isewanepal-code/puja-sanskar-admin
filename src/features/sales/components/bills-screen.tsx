@@ -4,6 +4,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { useToast } from '@/components/overlays';
 import { ActionModal, ResourceScreen, useResourceText } from '@/components/resource';
 import { Button, IconButton } from '@/components/ui/button';
@@ -28,6 +29,8 @@ function printHtml(html: string) {
 }
 
 export function BillsScreen() {
+  const allowed = useAllowed();
+  const mayBill = allowed('POST', '/admin/invoices/_/print');
   const t = useTranslations('bills');
   const tf = useTranslations('forms');
   const tb = useResourceText('bills');
@@ -59,20 +62,28 @@ export function BillsScreen() {
         resource={resource}
         rowActions={(row) => (
           <>
-            <IconButton icon="book" label={t('print')} onClick={() => print.mutate(row)} />
+            {mayBill ? (
+              <IconButton icon="book" label={t('print')} onClick={() => print.mutate(row)} />
+            ) : null}
             <IconButton
               icon="share"
               label={t('share')}
               onClick={() => setOpen({ what: 'share', bill: row })}
             />
-            <IconButton icon="mail" label={t('email')} onClick={() => email.mutate(row)} />
+            {mayBill ? (
+              <IconButton icon="mail" label={t('email')} onClick={() => email.mutate(row)} />
+            ) : null}
             {row.status === 'ISSUED' ? (
-              <IconButton
-                icon="x"
-                variant="danger"
-                label={t('void')}
-                onClick={() => setOpen({ what: 'void', bill: row })}
-              />
+              <>
+                {allowed('POST', voidBillResource(row).path) ? (
+                  <IconButton
+                    icon="x"
+                    variant="danger"
+                    label={t('void')}
+                    onClick={() => setOpen({ what: 'void', bill: row })}
+                  />
+                ) : null}
+              </>
             ) : null}
           </>
         )}

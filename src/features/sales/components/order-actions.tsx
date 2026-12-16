@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { LoadingState } from '@/components/feedback';
 import { ActionModal, useResourceText } from '@/components/resource';
 import { useToast } from '@/components/overlays';
@@ -41,6 +42,9 @@ const money = (amount: string) => formatMoney(amount, 'en');
 
 // Everything staff do to an order from its page: move it on, take money, bill it, tell the customer.
 export function OrderActions({ order }: { order: Order }) {
+  const allowed = useAllowed();
+  const may = (form: { path: string; submitMethod?: string }) =>
+    allowed(form.submitMethod ?? 'POST', form.path);
   const t = useTranslations('orderActions');
   const tp = useResourceText('receivePayment');
   const ts = useResourceText('orderStatus');
@@ -74,26 +78,38 @@ export function OrderActions({ order }: { order: Order }) {
     <section className="grid gap-4">
       <div className="flex flex-wrap gap-2">
         {order.nextStatuses.length > 0 ? (
-          <Button icon="truck" onClick={() => setOpen({ what: 'status' })}>
-            {t('status')}
+          <>
+            {may(statusResource(order, ts)) ? (
+              <Button icon="truck" onClick={() => setOpen({ what: 'status' })}>
+                {t('status')}
+              </Button>
+            ) : null}
+          </>
+        ) : null}
+        {may(receivePaymentResource(order, tp)) ? (
+          <Button variant="secondary" icon="coin" onClick={() => setOpen({ what: 'receive' })}>
+            {t('receive')}
           </Button>
         ) : null}
-        <Button variant="secondary" icon="coin" onClick={() => setOpen({ what: 'receive' })}>
-          {t('receive')}
-        </Button>
         <Button variant="secondary" icon="qr" onClick={() => setOpen({ what: 'qr' })}>
           {t('qr')}
         </Button>
         <Button variant="secondary" icon="chat" onClick={() => setOpen({ what: 'message' })}>
           {t('message')}
         </Button>
-        <Button variant="ghost" icon="truck" onClick={() => setOpen({ what: 'fee' })}>
-          {t('fee')}
-        </Button>
-        <Button variant="ghost" icon="book" onClick={() => setOpen({ what: 'bill' })}>
-          {t('bill')}
-        </Button>
-        {order.status !== 'PENDING' && order.status !== 'CANCELLED' ? (
+        {may(deliveryFeeResource(order)) ? (
+          <Button variant="ghost" icon="truck" onClick={() => setOpen({ what: 'fee' })}>
+            {t('fee')}
+          </Button>
+        ) : null}
+        {may(issueBillResource(order)) ? (
+          <Button variant="ghost" icon="book" onClick={() => setOpen({ what: 'bill' })}>
+            {t('bill')}
+          </Button>
+        ) : null}
+        {order.status !== 'PENDING' &&
+        order.status !== 'CANCELLED' &&
+        allowed('POST', '/admin/sales-returns') ? (
           <Link
             href={routes.newCustomerReturn(order.id)}
             className={buttonVariants({ variant: 'ghost' })}
@@ -103,9 +119,13 @@ export function OrderActions({ order }: { order: Order }) {
           </Link>
         ) : null}
         {settlement && Number(settlement.refundDue) > 0 ? (
-          <Button variant="ghost" icon="refresh" onClick={() => setOpen({ what: 'refund' })}>
-            {t('refund')}
-          </Button>
+          <>
+            {may(refundResource(order, tp)) ? (
+              <Button variant="ghost" icon="refresh" onClick={() => setOpen({ what: 'refund' })}>
+                {t('refund')}
+              </Button>
+            ) : null}
+          </>
         ) : null}
       </div>
 
@@ -149,13 +169,17 @@ export function OrderActions({ order }: { order: Order }) {
                   {formatDateTime(payment.paidAt, 'en')}
                 </span>
                 {payment.status === 'RECORDED' ? (
-                  <IconButton
-                    icon="x"
-                    variant="danger"
-                    label={t('void')}
-                    className="ml-auto"
-                    onClick={() => setOpen({ what: 'void', payment })}
-                  />
+                  <>
+                    {may(voidPaymentResource(payment)) ? (
+                      <IconButton
+                        icon="x"
+                        variant="danger"
+                        label={t('void')}
+                        className="ml-auto"
+                        onClick={() => setOpen({ what: 'void', payment })}
+                      />
+                    ) : null}
+                  </>
                 ) : (
                   <span className="ml-auto text-xs text-muted-foreground">
                     {payment.voidReason}

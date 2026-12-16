@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useMemo, useRef, useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { useToast } from '@/components/overlays';
 import {
   ActionModal,
@@ -40,6 +41,7 @@ export function SuppliersScreen() {
 }
 
 export function PurchaseBillsScreen() {
+  const allowed = useAllowed();
   const t = useResourceText('purchaseBills');
   const tp = useTranslations('purchases');
   const tb = useTranslations('inventory.buy');
@@ -150,25 +152,35 @@ export function PurchaseBillsScreen() {
         rowActions={(row) =>
           row.status === 'DRAFT' ? (
             <>
-              <IconButton icon="check" label={tp('post')} onClick={() => post.mutate(row)} />
-              <IconButton icon="edit" label={tf('edit')} onClick={() => setEditing(row)} />
-              <IconButton
-                icon="trash"
-                variant="danger"
-                label={tf('delete')}
-                onClick={() => setRemoving(row)}
-              />
+              {allowed('POST', '/admin/purchase-bills/_/post') ? (
+                <IconButton icon="check" label={tp('post')} onClick={() => post.mutate(row)} />
+              ) : null}
+              {allowed('PUT', '/admin/purchase-bills/_') ? (
+                <IconButton icon="edit" label={tf('edit')} onClick={() => setEditing(row)} />
+              ) : null}
+              {allowed('DELETE', '/admin/purchase-bills/_') ? (
+                <IconButton
+                  icon="trash"
+                  variant="danger"
+                  label={tf('delete')}
+                  onClick={() => setRemoving(row)}
+                />
+              ) : null}
             </>
           ) : (
             <>
               <IconButton icon="eye" label={tp('view')} onClick={() => setViewing(row)} />
               {testMode ? (
-                <IconButton
-                  icon="trash"
-                  variant="danger"
-                  label={tp('deletePosted')}
-                  onClick={() => setRemoving(row)}
-                />
+                <>
+                  {allowed('DELETE', '/admin/purchase-bills/_') ? (
+                    <IconButton
+                      icon="trash"
+                      variant="danger"
+                      label={tp('deletePosted')}
+                      onClick={() => setRemoving(row)}
+                    />
+                  ) : null}
+                </>
               ) : null}
             </>
           )
@@ -189,6 +201,7 @@ export function PurchaseBillsScreen() {
 }
 
 export function SupplierPaymentsScreen() {
+  const allowed = useAllowed();
   const t = useResourceText('supplierPayments');
   const tp = useTranslations('purchases');
   const resource = useMemo(() => supplierPaymentsResource(t), [t]);
@@ -199,12 +212,16 @@ export function SupplierPaymentsScreen() {
         resource={resource}
         rowActions={(row) =>
           row.status === 'RECORDED' ? (
-            <IconButton
-              icon="x"
-              variant="danger"
-              label={tp('void')}
-              onClick={() => setVoiding(row)}
-            />
+            <>
+              {allowed('POST', voidSupplierPaymentResource(row).path) ? (
+                <IconButton
+                  icon="x"
+                  variant="danger"
+                  label={tp('void')}
+                  onClick={() => setVoiding(row)}
+                />
+              ) : null}
+            </>
           ) : null
         }
       />
@@ -221,6 +238,7 @@ export function SupplierPaymentsScreen() {
 }
 
 export function PurchaseReturnsScreen() {
+  const allowed = useAllowed();
   const tp = useTranslations('purchases');
   const resource = useMemo(() => purchaseReturnsResource(), []);
   const [returning, setReturning] = useState(false);
@@ -229,9 +247,11 @@ export function PurchaseReturnsScreen() {
       <ResourceScreen
         resource={resource}
         toolbar={
-          <Button icon="plus" onClick={() => setReturning(true)}>
-            {tp('newReturn')}
-          </Button>
+          allowed('POST', '/admin/purchase-returns') ? (
+            <Button icon="plus" onClick={() => setReturning(true)}>
+              {tp('newReturn')}
+            </Button>
+          ) : null
         }
       />
       {returning ? <PurchaseReturnForm open onClose={() => setReturning(false)} /> : null}

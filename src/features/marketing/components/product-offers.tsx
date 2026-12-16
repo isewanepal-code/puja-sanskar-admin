@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 
+import { useAllowed } from '@/lib/access';
 import { Badge } from '@/components/ui/badge';
 import { request, type Schema } from '@/lib/api';
 import { formatMoney } from '@/lib/format';
@@ -19,6 +20,7 @@ type Props = {
 // An item's offers: tick the ones that apply to it, see how others reach it, and what each pack
 // costs now.
 export function ProductOffersPanel({ product }: Props) {
+  const allowed = useAllowed();
   const t = useTranslations('productOffers');
   const queryClient = useQueryClient();
   const entries = useQuery({
@@ -73,7 +75,7 @@ export function ProductOffersPanel({ product }: Props) {
                 <input
                   type="checkbox"
                   checked={direct}
-                  disabled={toggle.isPending}
+                  disabled={toggle.isPending || !allowed('PUT', '/admin/price-offers/_/products/_')}
                   onChange={(event) =>
                     toggle.mutate({ offerId: offer.id, on: event.target.checked })
                   }

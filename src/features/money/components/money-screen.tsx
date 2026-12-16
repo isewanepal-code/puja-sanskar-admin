@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { SearchSelect } from '@/components/controls';
 import { useToast } from '@/components/overlays';
 import { ActionModal, ResourceScreen, useResourceText } from '@/components/resource';
@@ -78,6 +79,7 @@ function MethodAccounts({ accounts }: { accounts: MoneyAccount[] }) {
 }
 
 export function MoneyScreen() {
+  const allowed = useAllowed();
   const t = useResourceText('moneyAccounts');
   const tm = useTranslations('money');
   const queryClient = useQueryClient();
@@ -99,12 +101,20 @@ export function MoneyScreen() {
         resource={resource}
         toolbar={
           <>
-            <Button variant="secondary" icon="list" onClick={() => setOpen({ what: 'methods' })}>
-              {tm('methodsTitle')}
-            </Button>
-            <Button variant="secondary" icon="share" onClick={() => setOpen({ what: 'transfer' })}>
-              {tm('transfer')}
-            </Button>
+            {allowed('PUT', '/admin/money-accounts/methods') ? (
+              <Button variant="secondary" icon="list" onClick={() => setOpen({ what: 'methods' })}>
+                {tm('methodsTitle')}
+              </Button>
+            ) : null}
+            {allowed('POST', transferResource().path) ? (
+              <Button
+                variant="secondary"
+                icon="share"
+                onClick={() => setOpen({ what: 'transfer' })}
+              >
+                {tm('transfer')}
+              </Button>
+            ) : null}
           </>
         }
         rowActions={(row) => (
@@ -114,22 +124,30 @@ export function MoneyScreen() {
               label={tm('book')}
               onClick={() => setOpen({ what: 'book', account: row })}
             />
-            <IconButton
-              icon="check"
-              label={tm('closeDay')}
-              onClick={() => setOpen({ what: 'close', account: row })}
-            />
-            <IconButton
-              icon="coin"
-              label={tm('adjust')}
-              onClick={() => setOpen({ what: 'adjust', account: row })}
-            />
-            {row.kind !== 'CASH' ? (
+            {allowed('POST', closeDayResource(row).path) ? (
               <IconButton
-                icon="qr"
-                label={tm('qr.button')}
-                onClick={() => setOpen({ what: 'qr', account: row })}
+                icon="check"
+                label={tm('closeDay')}
+                onClick={() => setOpen({ what: 'close', account: row })}
               />
+            ) : null}
+            {allowed('POST', adjustResource(row).path) ? (
+              <IconButton
+                icon="coin"
+                label={tm('adjust')}
+                onClick={() => setOpen({ what: 'adjust', account: row })}
+              />
+            ) : null}
+            {row.kind !== 'CASH' ? (
+              <>
+                {allowed('PATCH', '/admin/money-accounts/_') ? (
+                  <IconButton
+                    icon="qr"
+                    label={tm('qr.button')}
+                    onClick={() => setOpen({ what: 'qr', account: row })}
+                  />
+                ) : null}
+              </>
             ) : null}
           </>
         )}

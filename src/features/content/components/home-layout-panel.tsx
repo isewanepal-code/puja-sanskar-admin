@@ -20,6 +20,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 
+import { useAllowed } from '@/lib/access';
 import { Icon } from '@/components/icons';
 import { useToast } from '@/components/overlays';
 import { isApiError, request, type Schema } from '@/lib/api';
@@ -95,6 +96,7 @@ function BlockRow({
 
 // Which blocks the home page shows and in what order; the website follows it at once.
 export function HomeLayoutPanel() {
+  const allowed = useAllowed();
   const t = useTranslations('homeLayout');
   const tf = useTranslations('forms');
   const toast = useToast();
@@ -129,6 +131,7 @@ export function HomeLayoutPanel() {
   const keys = blocks.map((block) => block.key);
 
   const onDragEnd = ({ active, over }: DragEndEvent) => {
+    if (!allowed('PUT', '/admin/home-layout')) return;
     if (!over || active.id === over.id) return;
     save.mutate(
       arrayMove(

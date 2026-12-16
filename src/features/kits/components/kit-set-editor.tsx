@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { ChipInput, SearchSelect } from '@/components/controls';
 import { DraftFound, DraftSave, Field } from '@/components/forms';
 import { ConfirmDialog, useToast } from '@/components/overlays';
@@ -46,6 +47,7 @@ import { PriceLine } from './kit-price-line';
 // A kit in one page: its name once, then the Basic, Standard and Premium packages, each with its own
 // photos, discount and items. One Save makes them all; given a saved set, it changes that set instead.
 export function KitSetEditor({ existing }: { existing?: Kit[] }) {
+  const allowed = useAllowed();
   const t = useTranslations('kitPage');
   const tf = useTranslations('forms');
   const router = useRouter();
@@ -652,9 +654,11 @@ export function KitSetEditor({ existing }: { existing?: Kit[] }) {
           >
             {tf('cancel')}
           </Link>
-          <Button disabled={!ready || save.isPending} onClick={() => save.mutate()}>
-            {save.isPending ? tf('saving') : t('save')}
-          </Button>
+          {allowed('POST', '/admin/kits/packages') ? (
+            <Button disabled={!ready || save.isPending} onClick={() => save.mutate()}>
+              {save.isPending ? tf('saving') : t('save')}
+            </Button>
+          ) : null}
         </div>
       </div>
     </div>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import {
   ActionModal,
   ResourceScreen,
@@ -46,6 +47,8 @@ type Open = {
 } | null;
 
 export function StockScreen({ initialShow = 'in' }: { initialShow?: StockShow }) {
+  const allowed = useAllowed();
+  const mayRepack = allowed('POST', '/admin/stock-repacks');
   const t = useTranslations('actions');
   const tm = useResourceText('movements');
   const [show, setShow] = useState<StockShow>(initialShow);
@@ -118,42 +121,48 @@ export function StockScreen({ initialShow = 'in' }: { initialShow?: StockShow })
                   <span className="text-xs text-muted-foreground">{row.variant.label}</span>
                 ) : null}
                 {row.available > 0 ? (
+                  <>
+                    {mayRepack ? (
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        title={tk('taskNote.repack')}
+                        onClick={() => work('repack', row)}
+                      >
+                        {tk('rowRepack')}
+                      </Button>
+                    ) : null}
+                  </>
+                ) : null}
+                {mayRepack ? (
                   <Button
-                    variant="primary"
+                    variant="secondary"
                     size="sm"
-                    title={tk('taskNote.repack')}
-                    onClick={() => work('repack', row)}
+                    title={tr('editNote')}
+                    onClick={async () => {
+                      // Straight into the numbers of the last packet-making; nothing made yet says so.
+                      try {
+                        const made = await latestMade(row);
+                        if (!made) {
+                          toast.error(tr('nothingMade'));
+                          return;
+                        }
+                        await editMade(row, made, locale, (source, prefill) =>
+                          work('repack', source, prefill),
+                        );
+                      } catch (error) {
+                        toast.error(isApiError(error) ? error.message : tr('failed'));
+                      }
+                    }}
                   >
-                    {tk('rowRepack')}
+                    {tr('rowEdit')}
                   </Button>
                 ) : null}
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  title={tr('editNote')}
-                  onClick={async () => {
-                    // Straight into the numbers of the last packet-making; nothing made yet says so.
-                    try {
-                      const made = await latestMade(row);
-                      if (!made) {
-                        toast.error(tr('nothingMade'));
-                        return;
-                      }
-                      await editMade(row, made, locale, (source, prefill) =>
-                        work('repack', source, prefill),
-                      );
-                    } catch (error) {
-                      toast.error(isApiError(error) ? error.message : tr('failed'));
-                    }
-                  }}
-                >
-                  {tr('rowEdit')}
-                </Button>
               </span>
             )),
         symbols,
       ),
-    [show, productId, categoryId, groupId, supplierId, brand, openHeads, symbols],
+    [show, productId, categoryId, groupId, supplierId, brand, openHeads, symbols, mayRepack],
   );
   const name = open ? `${open.level.variant.sku} · ${open.level.variant.label}` : '';
 
@@ -265,39 +274,41 @@ export function StockScreen({ initialShow = 'in' }: { initialShow?: StockShow })
         rowActions={(row) => (
           <>
             {/* Making and editing packets are on the item's heading line; the loss button stays on the row. */}
-            <Button
-              variant="secondary"
-              size="sm"
-              title={tk('taskNote.loss')}
-              onClick={() => setOpen({ what: 'loss', level: row })}
-            >
-              {tk('rowLoss')}
-            </Button>
+            {allowed('POST', stockLossResource(row).path) ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                title={tk('taskNote.loss')}
+                onClick={() => setOpen({ what: 'loss', level: row })}
+              >
+                {tk('rowLoss')}
+              </Button>
+            ) : null}
             <RowMenu
               compact
               label={t('moreActions')}
               items={[
                 {
-                  icon: 'clock',
+                  icon: 'clock' as const,
                   label: t('stockHistory'),
                   onSelect: () => setOpen({ what: 'history', level: row }),
                 },
-                {
-                  icon: 'clock',
+                mayRepack && {
+                  icon: 'clock' as const,
                   label: tr('menu'),
                   onSelect: () => work('made', row),
                 },
-                {
-                  icon: 'edit',
+                allowed('POST', stockCountResource(row).path) && {
+                  icon: 'edit' as const,
                   label: tk('menuCount'),
                   onSelect: () => setOpen({ what: 'count', level: row }),
                 },
-                {
-                  icon: 'truck',
+                allowed('POST', transferStockResource(row).path) && {
+                  icon: 'truck' as const,
                   label: t('sendToBranch'),
                   onSelect: () => setOpen({ what: 'transfer', level: row }),
                 },
-                ...(testMode
+                ...(testMode && allowed('DELETE', '/admin/stock-levels/_')
                   ? [
                       {
                         icon: 'trash' as const,
@@ -307,7 +318,7 @@ export function StockScreen({ initialShow = 'in' }: { initialShow?: StockShow })
                       },
                     ]
                   : []),
-              ]}
+              ].filter((item): item is Exclude<typeof item, false> => !!item)}
             />
           </>
         )}

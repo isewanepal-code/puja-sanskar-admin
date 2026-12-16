@@ -6,6 +6,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useId, type ReactNode } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { ResourceForm, ResourceScreen } from '@/components/resource';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -101,6 +102,7 @@ export function StepBar({
 
 // What goes well with this item.
 function PairsForm({ product }: { product: Product }) {
+  const allowed = useAllowed();
   const t = useTranslations('itemPage');
   const tf = useTranslations('forms');
   const formId = useId();
@@ -119,9 +121,11 @@ function PairsForm({ product }: { product: Product }) {
         onDone={() => undefined}
       />
       <div>
-        <Button type="submit" form={formId}>
-          {tf('save')}
-        </Button>
+        {allowed('PUT', pairingsResource(product).path) ? (
+          <Button type="submit" form={formId}>
+            {tf('save')}
+          </Button>
+        ) : null}
       </div>
     </div>
   );

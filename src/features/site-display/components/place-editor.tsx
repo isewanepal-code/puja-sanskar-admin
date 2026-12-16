@@ -21,6 +21,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { SearchSelect } from '@/components/controls';
 import { Icon } from '@/components/icons';
 import { useToast } from '@/components/overlays';
@@ -118,6 +119,7 @@ export function PlaceEditor({
   // A whole page lists the chosen first and then the rest, so a count would only cut it short.
   wholePage?: boolean;
 }) {
+  const allowed = useAllowed();
   const t = useTranslations('siteDisplay');
   const tf = useTranslations('forms');
   const toast = useToast();
@@ -294,9 +296,11 @@ export function PlaceEditor({
         >
           {tf('cancel')}
         </Button>
-        <Button disabled={!dirty || save.isPending} onClick={() => save.mutate(body())}>
-          {save.isPending ? tf('saving') : t('save')}
-        </Button>
+        {allowed('PUT', '/admin/display/_') ? (
+          <Button disabled={!dirty || save.isPending} onClick={() => save.mutate(body())}>
+            {save.isPending ? tf('saving') : t('save')}
+          </Button>
+        ) : null}
       </footer>
     </section>
   );

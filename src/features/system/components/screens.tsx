@@ -4,6 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { useToast } from '@/components/overlays';
 import { ResourceScreen, WorkbookUpload } from '@/components/resource';
 import { Button, IconButton } from '@/components/ui/button';
@@ -61,6 +62,7 @@ export function ActivityScreen() {
 
 // The master dataset upload, checked before it is imported, and the search index rebuilt on demand.
 export function DataToolsScreen() {
+  const allowed = useAllowed();
   const t = useTranslations('system');
   const tf = useTranslations('forms');
   const toast = useToast();
@@ -85,14 +87,16 @@ export function DataToolsScreen() {
           <p className="text-sm text-muted-foreground">{t('searchNote')}</p>
         </div>
         <div>
-          <Button
-            variant="secondary"
-            icon="refresh"
-            disabled={reindex.isPending}
-            onClick={() => reindex.mutate()}
-          >
-            {reindex.isPending ? t('reindexing') : t('reindex')}
-          </Button>
+          {allowed('POST', '/admin/search/reindex') ? (
+            <Button
+              variant="secondary"
+              icon="refresh"
+              disabled={reindex.isPending}
+              onClick={() => reindex.mutate()}
+            >
+              {reindex.isPending ? t('reindexing') : t('reindex')}
+            </Button>
+          ) : null}
         </div>
       </section>
     </div>

@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { useAllowed } from '@/lib/access';
 import { useToast } from '@/components/overlays';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
@@ -35,6 +36,8 @@ export function RepackHistory({
   // After everything of one packet-making is put back: the form to make it again, with its numbers.
   onEdit: (source: Level, prefill: RepackPrefill) => void;
 }) {
+  const allowed = useAllowed();
+  const mayRepack = allowed('POST', '/admin/stock-repacks');
   const t = useTranslations('repackHistory');
   const locale = useLocale() as 'en' | 'ne';
   const toast = useToast();
@@ -87,25 +90,33 @@ export function RepackHistory({
               ) : (
                 <div className="flex gap-2">
                   {made.outputs.length > 1 ? (
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      disabled={undo.isPending}
-                      onClick={() => undo.mutate({ reference: made.reference })}
-                    >
-                      {t('undoAll')}
-                    </Button>
+                    <>
+                      {mayRepack ? (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          disabled={undo.isPending}
+                          onClick={() => undo.mutate({ reference: made.reference })}
+                        >
+                          {t('undoAll')}
+                        </Button>
+                      ) : null}
+                    </>
                   ) : null}
                   {made.source ? (
-                    <Button
-                      size="sm"
-                      variant="primary"
-                      title={t('editNote')}
-                      disabled={undo.isPending}
-                      onClick={() => editMade(level, made, locale, onEdit)}
-                    >
-                      {t('editAll')}
-                    </Button>
+                    <>
+                      {mayRepack ? (
+                        <Button
+                          size="sm"
+                          variant="primary"
+                          title={t('editNote')}
+                          disabled={undo.isPending}
+                          onClick={() => editMade(level, made, locale, onEdit)}
+                        >
+                          {t('editAll')}
+                        </Button>
+                      ) : null}
+                    </>
                   ) : null}
                 </div>
               )}
@@ -128,16 +139,20 @@ export function RepackHistory({
                   {o.undone ? (
                     <span className="text-xs text-muted-foreground">{t('wasUndone')}</span>
                   ) : (
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      disabled={undo.isPending}
-                      onClick={() =>
-                        undo.mutate({ reference: made.reference, variantId: o.variantId })
-                      }
-                    >
-                      {t('undoSize')}
-                    </Button>
+                    <>
+                      {mayRepack ? (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          disabled={undo.isPending}
+                          onClick={() =>
+                            undo.mutate({ reference: made.reference, variantId: o.variantId })
+                          }
+                        >
+                          {t('undoSize')}
+                        </Button>
+                      ) : null}
+                    </>
                   )}
                 </li>
               ))}

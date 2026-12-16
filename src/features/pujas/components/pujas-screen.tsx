@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { ResourceScreen, useResourceText } from '@/components/resource';
 import { useToast } from '@/components/overlays';
 import { buttonVariants, IconButton } from '@/components/ui/button';
@@ -17,6 +18,7 @@ import { pujasResource } from '../resource';
 
 // The pujas as a list; adding one and opening one are pages of their own, as for items.
 export function PujasScreen() {
+  const allowed = useAllowed();
   const t = useResourceText('pujas');
   const tt = useTranslations('pujas.tabs');
   const ta = useTranslations('actions');
@@ -51,12 +53,16 @@ export function PujasScreen() {
       deepLink
       pages={{ create: routes.newPujaPage(), edit: (row) => routes.puja(row.id) }}
       rowActions={(row) => (
-        <IconButton
-          icon="copy"
-          label={ta('clone')}
-          disabled={clone.isPending}
-          onClick={() => clone.mutate(row.id)}
-        />
+        <>
+          {allowed('POST', '/admin/pujas') ? (
+            <IconButton
+              icon="copy"
+              label={ta('clone')}
+              disabled={clone.isPending}
+              onClick={() => clone.mutate(row.id)}
+            />
+          ) : null}
+        </>
       )}
       toolbar={
         <Link href={routes.pujaGroups()} className={buttonVariants({ variant: 'secondary' })}>

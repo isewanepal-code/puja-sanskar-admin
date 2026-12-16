@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { useToast } from '@/components/overlays';
 import { ActionModal } from '@/components/resource';
 import { Badge } from '@/components/ui/badge';
@@ -25,6 +26,7 @@ export function GroupMembers({
   group: PriceGroup | null;
   onClose: () => void;
 }) {
+  const allowed = useAllowed();
   const t = useTranslations('groupMembers');
   const tf = useTranslations('forms');
   const toast = useToast();
@@ -88,9 +90,11 @@ export function GroupMembers({
               total: detail.data?.totalCount ?? members.length,
             })}
           </p>
-          <Button icon="plus" onClick={() => setAdding(true)}>
-            {t('add')}
-          </Button>
+          {allowed('PATCH', '/admin/price-groups/_') ? (
+            <Button icon="plus" onClick={() => setAdding(true)}>
+              {t('add')}
+            </Button>
+          ) : null}
         </div>
 
         {detail.data?.parents.length ? (

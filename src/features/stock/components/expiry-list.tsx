@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { useToast } from '@/components/overlays';
 import { Button } from '@/components/ui/button';
 import { request, type Schema } from '@/lib/api';
@@ -13,6 +14,7 @@ type Batch = Schema<'StockBatchResponse'>;
 
 // Dated stock, soonest first. Anything past its date can be written off in one click.
 export function ExpiryList() {
+  const allowed = useAllowed();
   const t = useTranslations('stockWork.expiry');
   const locale = useLocale() as 'en' | 'ne';
   const toast = useToast();
@@ -81,9 +83,13 @@ export function ExpiryList() {
                   <td className="px-3 py-2 text-right tabular-nums">{b.value}</td>
                   <td className="px-3 py-2 text-right">
                     {b.daysLeft < 0 ? (
-                      <Button size="sm" variant="secondary" onClick={() => void writeOff(b.id)}>
-                        {t('writeOff')}
-                      </Button>
+                      <>
+                        {allowed('POST', '/admin/stock-batches/_/write-off') ? (
+                          <Button size="sm" variant="secondary" onClick={() => void writeOff(b.id)}>
+                            {t('writeOff')}
+                          </Button>
+                        ) : null}
+                      </>
                     ) : null}
                   </td>
                 </tr>

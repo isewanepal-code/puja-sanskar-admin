@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { DraftFound, DraftSave } from '@/components/forms';
 import { useDraft } from '@/lib/use-draft';
 
@@ -80,6 +81,7 @@ export function PujaKits({
   // The draft of what is picked and typed here, for the page's "save draft and leave".
   onDraft?: (draft: { saveNow: () => void; clear: () => void } | null) => void;
 }) {
+  const allowed = useAllowed();
   const t = useTranslations('pujaKits');
   const tf = useTranslations('forms');
   const toast = useToast();
@@ -297,12 +299,14 @@ export function PujaKits({
                     {line.optional ? <Badge>{t('optional')}</Badge> : t('needed')}
                   </td>
                   <td className="px-1 text-center">
-                    <IconButton
-                      icon="trash"
-                      variant="danger"
-                      label={t('remove')}
-                      onClick={() => setRemoving(line.requirementId)}
-                    />
+                    {allowed('DELETE', '/admin/pujas/_/requirements/_') ? (
+                      <IconButton
+                        icon="trash"
+                        variant="danger"
+                        label={t('remove')}
+                        onClick={() => setRemoving(line.requirementId)}
+                      />
+                    ) : null}
                   </td>
                 </tr>
               ))}
@@ -384,7 +388,11 @@ export function PujaKits({
           </div>
           <DraftSave draft={draft} holding={unsaved} />
           <Button
-            disabled={addExtras.isPending || link.isPending}
+            disabled={
+              addExtras.isPending ||
+              link.isPending ||
+              !allowed('POST', '/admin/pujas/_/requirements')
+            }
             onClick={async () => {
               try {
                 if (kitsChanged) await link.mutateAsync(picked!);

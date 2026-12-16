@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { ActionModal, ConfirmDelete, ResourceScreen, useResourceText } from '@/components/resource';
 import { useToast } from '@/components/overlays';
 import { Button, IconButton } from '@/components/ui/button';
@@ -33,6 +34,7 @@ function Swatch({ type, value }: { type: OptionType; value: OptionValue }) {
 
 // The values of one kind of difference: add, change, remove.
 function OptionValues({ typeId, onClose }: { typeId: string | null; onClose: () => void }) {
+  const allowed = useAllowed();
   const t = useTranslations('optionValues');
   const tf = useTranslations('forms');
   const toast = useToast();
@@ -68,9 +70,11 @@ function OptionValues({ typeId, onClose }: { typeId: string | null; onClose: () 
         description={t('note')}
       >
         <div className="mb-4 flex justify-end">
-          <Button icon="plus" onClick={() => setForm({})}>
-            {t('add')}
-          </Button>
+          {allowed('POST', '/admin/option-types/_/values') ? (
+            <Button icon="plus" onClick={() => setForm({})}>
+              {t('add')}
+            </Button>
+          ) : null}
         </div>
         {data && data.values.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t('empty')}</p>
@@ -91,8 +95,12 @@ function OptionValues({ typeId, onClose }: { typeId: string | null; onClose: () 
                     </span>
                   ) : null}
                 </span>
-                <IconButton icon="edit" label={t('edit')} onClick={() => setForm({ value })} />
-                <IconButton icon="trash" label={t('remove')} onClick={() => setRemoving(value)} />
+                {allowed('PATCH', '/admin/option-values/_') ? (
+                  <IconButton icon="edit" label={t('edit')} onClick={() => setForm({ value })} />
+                ) : null}
+                {allowed('DELETE', '/admin/option-values/_') ? (
+                  <IconButton icon="trash" label={t('remove')} onClick={() => setRemoving(value)} />
+                ) : null}
               </li>
             ))}
           </ul>
@@ -118,6 +126,7 @@ function OptionValues({ typeId, onClose }: { typeId: string | null; onClose: () 
 }
 
 export function OptionTypesScreen() {
+  const allowed = useAllowed();
   const t = useResourceText('optionTypes');
   const tv = useTranslations('optionValues');
   const resource = useMemo(() => optionTypesResource(t), [t]);
@@ -138,14 +147,16 @@ export function OptionTypesScreen() {
         resource={resource}
         toolbar={
           <span className="inline-flex items-center gap-1.5">
-            <Button
-              variant="secondary"
-              icon="palette"
-              disabled={defaults.isPending}
-              onClick={() => defaults.mutate()}
-            >
-              {tv('defaults')}
-            </Button>
+            {allowed('POST', '/admin/option-types/defaults') ? (
+              <Button
+                variant="secondary"
+                icon="palette"
+                disabled={defaults.isPending}
+                onClick={() => defaults.mutate()}
+              >
+                {tv('defaults')}
+              </Button>
+            ) : null}
             <InfoTip text={tv('defaultsNote')} align="right" />
           </span>
         }

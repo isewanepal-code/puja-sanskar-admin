@@ -6,6 +6,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useId, useMemo, useRef, useState } from 'react';
 
+import { useAllowed } from '@/lib/access';
 import { ResourceForm, useResourceText } from '@/components/resource';
 import { StepTabs } from '@/components/navigation/step-tabs';
 import { ConfirmDialog } from '@/components/overlays';
@@ -94,6 +95,7 @@ export function NewPujaPage() {
 
 // One puja as a page: its details, and its kits with the extra items.
 export function PujaPage({ id }: { id: string }) {
+  const allowed = useAllowed();
   const t = useTranslations('pujaPage');
   const tf = useTranslations('forms');
   const router = useRouter();
@@ -180,9 +182,11 @@ export function PujaPage({ id }: { id: string }) {
               onDone={() => void puja.refetch()}
             />
             <div className="mt-4 flex justify-end">
-              <Button type="submit" form={formId} disabled={saving}>
-                {saving ? tf('saving') : tf('save')}
-              </Button>
+              {allowed('PATCH', '/admin/pujas/_') ? (
+                <Button type="submit" form={formId} disabled={saving}>
+                  {saving ? tf('saving') : tf('save')}
+                </Button>
+              ) : null}
             </div>
           </>
         ) : (
