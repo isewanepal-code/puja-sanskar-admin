@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { fieldProblem } from './field-messages';
 import type { Field } from './types';
 
 // What the API checks, checked first in the browser so mistakes show beside the field.
@@ -42,32 +43,35 @@ export function readImages(text: string): Image[] {
   }
 }
 
-function fieldSchema(field: Field): z.ZodType {
+function fieldSchema(field: Field, label?: string): z.ZodType {
+  const say = (message: string) => fieldProblem(message, label);
   if (field.kind === 'switch') return z.boolean();
   if (field.kind === 'multiselect') {
     const list = z.array(z.string());
-    return field.required ? list.min(1, 'Pick at least one') : list;
+    return field.required ? list.min(1, say('Pick at least one')) : list;
   }
   let text = z.string().trim();
-  if (field.max) text = text.max(field.max, `At most ${field.max} characters`);
+  if (field.max) text = text.max(field.max, say(`At most ${field.max} characters`));
   const pattern = field.pattern ?? PATTERN[field.kind];
   const ranged = RANGE[field.kind];
-  const withPattern = pattern ? text.regex(pattern.regex, pattern.message) : text;
+  const withPattern = pattern ? text.regex(pattern.regex, say(pattern.message)) : text;
   // The same limits the API holds to: no amount past 10 crore, no percentage past 100.
   const shaped = ranged
     ? withPattern.refine(
         (value) => value === '' || (Number(value) >= ranged.min && Number(value) <= ranged.max),
-        ranged.message,
+        say(ranged.message),
       )
     : withPattern;
   return field.required
-    ? z.string().trim().min(1, 'Required').pipe(shaped)
+    ? z.string().trim().min(1, say('Required')).pipe(shaped)
     : z.union([z.literal(''), shaped]);
 }
 
 // One zod schema per form, made from the fields so the rules are written once.
-export function schemaFor(fields: Field[]) {
-  return z.object(Object.fromEntries(fields.map((field) => [field.name, fieldSchema(field)])));
+export function schemaFor(fields: Field[], labelOf?: (field: Field) => string) {
+  return z.object(
+    Object.fromEntries(fields.map((field) => [field.name, fieldSchema(field, labelOf?.(field))])),
+  );
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');

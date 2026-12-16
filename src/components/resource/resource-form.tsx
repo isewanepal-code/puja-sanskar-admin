@@ -17,6 +17,7 @@ import { fieldErrors, isApiError, request } from '@/lib/api';
 import { useDraft } from '@/lib/use-draft';
 
 import { withAutoCodes } from './auto-fields';
+import { apiFieldProblem, fieldProblem } from './field-messages';
 import { schemaFor, toBody, toFormValues, type FormValues } from './form-values';
 import { ImageInput, ImagesInput } from './image-inputs';
 import { useResourceText, type Translate } from './translate';
@@ -259,7 +260,11 @@ export function ResourceForm<T>({
     fields.filter((field) => !field.showWhen || field.showWhen(values));
   const form = useForm<FormValues>({
     resolver: ((values: FormValues, context: unknown, options: never) =>
-      zodResolver(schemaFor(visibleNow(values)))(values, context, options)) as never,
+      zodResolver(schemaFor(visibleNow(values), (field) => t(`fields.${field.name}`)))(
+        values,
+        context,
+        options,
+      )) as never,
     defaultValues: toFormValues(
       fields,
       row ? (resource.formRow?.(row) ?? (row as Record<string, unknown>)) : defaults,
@@ -360,8 +365,9 @@ export function ResourceForm<T>({
       const onScreen = new Set(visibleNow(form.getValues()).map((field) => field.name));
       const elsewhere: string[] = [];
       for (const [name, message] of Object.entries(byField)) {
-        if (onScreen.has(name)) form.setError(name, { message });
-        else elsewhere.push(message);
+        if (onScreen.has(name)) {
+          form.setError(name, { message: apiFieldProblem(message, t(`fields.${name}`)) });
+        } else elsewhere.push(message);
       }
       // A message for a field this form does not show would otherwise be lost.
       toast.error(
@@ -386,7 +392,7 @@ export function ResourceForm<T>({
         (values) => {
           const issue = resource.check?.(values);
           if (issue) {
-            form.setError(issue.field, { message: issue.message });
+            form.setError(issue.field, { message: fieldProblem(issue.message) });
             toast.error(tf('fixFields', { fields: t(`fields.${issue.field}`) }));
             return;
           }

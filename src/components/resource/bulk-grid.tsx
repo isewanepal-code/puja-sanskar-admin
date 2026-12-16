@@ -14,6 +14,7 @@ import { isApiError, request } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 import { isAutoField, withAutoCodes } from './auto-fields';
+import { fieldProblem } from './field-messages';
 import { schemaFor, toBody } from './form-values';
 import { useResourceText } from './translate';
 import type { Field, Resource } from './types';
@@ -146,7 +147,10 @@ export function BulkGrid<T>({
       next[i] = issue
         ? { state: 'failed', message: `${t(`fields.${String(issue.path[0])}`)}: ${issue.message}` }
         : rule
-          ? { state: 'failed', message: `${t(`fields.${rule.field}`)}: ${rule.message}` }
+          ? {
+              state: 'failed',
+              message: `${t(`fields.${rule.field}`)}: ${fieldProblem(rule.message)}`,
+            }
           : null;
       invalid ||= next[i] !== null;
     }

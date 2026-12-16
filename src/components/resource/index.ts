@@ -4,6 +4,7 @@ export { BulkGrid } from './bulk-grid';
 export { CreateModal } from './create-modal';
 export { CountButton } from './count-button';
 export { ConfirmDelete } from './confirm-delete';
+export { fieldProblem } from './field-messages';
 export { schemaFor, toBody, toFormValues, type FormValues } from './form-values';
 export { ResourceForm } from './resource-form';
 export { RecordScreen } from './record-screen';

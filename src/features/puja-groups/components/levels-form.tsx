@@ -12,6 +12,7 @@ import { Field } from '@/components/forms';
 import { useToast } from '@/components/overlays';
 import { Button, IconButton } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { fieldProblem } from '@/components/resource';
 import { isApiError, request, type Schema } from '@/lib/api';
 
 type Level = Schema<'PujaGroupLevelResponse'>;
@@ -23,8 +24,8 @@ const schema = z.object({
   levels: z
     .array(
       z.object({
-        nameNe: z.string().trim().min(1, 'Required').max(80),
-        nameEn: z.string().trim().min(1, 'Required').max(80),
+        nameNe: z.string().trim().min(1, 'Required').max(80, 'At most 80 characters'),
+        nameEn: z.string().trim().min(1, 'Required').max(80, 'At most 80 characters'),
       }),
     )
     .max(MAX_LEVELS),
@@ -36,6 +37,8 @@ export function LevelsForm() {
   const allowed = useAllowed();
   const t = useTranslations('pujas.levels');
   const tf = useTranslations('forms');
+  const problem = (message: string | undefined, label: string) =>
+    message ? fieldProblem(message, label) : undefined;
   const toast = useToast();
   const queryClient = useQueryClient();
 
@@ -87,14 +90,14 @@ export function LevelsForm() {
             <Field
               label={t('nameNe')}
               htmlFor={`level-ne-${depth}`}
-              error={errors?.[depth]?.nameNe?.message}
+              error={problem(errors?.[depth]?.nameNe?.message, t('nameNe'))}
             >
               <Input id={`level-ne-${depth}`} {...form.register(`levels.${depth}.nameNe`)} />
             </Field>
             <Field
               label={t('nameEn')}
               htmlFor={`level-en-${depth}`}
-              error={errors?.[depth]?.nameEn?.message}
+              error={problem(errors?.[depth]?.nameEn?.message, t('nameEn'))}
             >
               <Input id={`level-en-${depth}`} {...form.register(`levels.${depth}.nameEn`)} />
             </Field>
