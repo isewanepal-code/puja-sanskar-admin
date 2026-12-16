@@ -1,7 +1,7 @@
 'use client';
 
 import { Popover } from '@base-ui/react/popover';
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 
 import { Icon, type IconName } from '@/components/icons';
 import { cn } from '@/lib/utils';

@@ -234,8 +234,8 @@
       "sidebarMenus": "Sidebar menus",
       "companies": "Companies",
       "losses": "Damaged and lost",
-      "newPuja": "+ New puja",
-      "newKit": "+ New kit",
+      "newPuja": "New puja",
+      "newKit": "New kit",
       "reminderLists": "Reminder lists",
       "patro": "Calendar",
       "questions": "Questions",
@@ -3574,7 +3574,8 @@
     "onlyHere": "Only {count} left at this branch.",
     "fixStock": "Lower the quantity or remove what is short to record the sale.",
     "notEnough": "Not enough stock at this branch: {items}",
-    "discountTooBig": "The discount cannot be more than the sale."
+    "discountTooBig": "The discount cannot be more than the sale.",
+    "allShort": "Every kit here has run out of something. Turn on “Show kits that are short here”, or buy the missing items."
   },
   "customersSection": {
     "title": "Customers",

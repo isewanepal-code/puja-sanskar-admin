@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { useAllowed } from '@/lib/access';
 import { useToast } from '@/components/overlays';
 import { Button } from '@/components/ui/button';
-import { request, type Schema } from '@/lib/api';
+import { isApiError, request, type Schema } from '@/lib/api';
 import { formatDate } from '@/lib/format';
 
 type Batch = Schema<'StockBatchResponse'>;
@@ -16,6 +16,7 @@ type Batch = Schema<'StockBatchResponse'>;
 export function ExpiryList() {
   const allowed = useAllowed();
   const t = useTranslations('stockWork.expiry');
+  const tt = useTranslations('table');
   const locale = useLocale() as 'en' | 'ne';
   const toast = useToast();
   const queryClient = useQueryClient();
@@ -48,7 +49,11 @@ export function ExpiryList() {
           />
         </label>
       </div>
-      {rows.length === 0 ? (
+      {list.isError ? (
+        <p role="alert" className="text-sm text-destructive">
+          {isApiError(list.error) ? list.error.message : tt('failed')}
+        </p>
+      ) : rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t('none')}</p>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-border">

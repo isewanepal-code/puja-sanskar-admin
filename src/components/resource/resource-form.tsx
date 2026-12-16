@@ -16,7 +16,7 @@ import { Input, Switch, Textarea } from '@/components/ui/input';
 import { fieldErrors, isApiError, request } from '@/lib/api';
 import { useDraft } from '@/lib/use-draft';
 
-import { isAutoField, withAutoCodes } from './auto-fields';
+import { withAutoCodes } from './auto-fields';
 import { schemaFor, toBody, toFormValues, type FormValues } from './form-values';
 import { ImageInput, ImagesInput } from './image-inputs';
 import { useResourceText, type Translate } from './translate';

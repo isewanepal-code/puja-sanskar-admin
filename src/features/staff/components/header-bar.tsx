@@ -106,7 +106,7 @@ export function HeaderBar({
         >
           <Icon name="sidebar" size={18} />
         </button>
-        <div className="mr-auto ml-3 min-w-0">
+        <div className="mr-auto ml-3 min-w-9 overflow-hidden">
           <GlobalSearch permissions={staff.permissions} />
         </div>
         <div className="flex shrink-0 items-center gap-2 md:gap-3">

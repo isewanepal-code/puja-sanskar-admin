@@ -114,7 +114,8 @@ export function DataTable<T>({
                     column.align === 'right' && 'text-right',
                     pinFirst &&
                       index === 0 &&
-                      'sticky left-0 z-10 shadow-[1px_0_0_var(--color-border)]',
+                      'left-0 z-10 shadow-[1px_0_0_var(--color-border)] sm:sticky',
+                    column.key === 'code' && columns.length > 1 && 'max-sm:hidden',
                     column.className,
                   )}
                 >
@@ -250,11 +251,14 @@ export function DataTable<T>({
                           className={cn(
                             'border-r border-b border-border px-3 py-2.5 align-middle group-last/row:border-b-0',
                             column.align === 'right' && 'text-right',
-                            pinFirst && index === 0 && 'pin sticky left-0 z-[5] whitespace-nowrap',
+                            pinFirst &&
+                              index === 0 &&
+                              'pin left-0 z-[5] sm:sticky sm:whitespace-nowrap',
                             pinFirst &&
                               index === 0 &&
                               under.left &&
                               'shadow-[6px_0_8px_-6px_rgb(0_0_0/0.18)]',
+                            column.key === 'code' && columns.length > 1 && 'max-sm:hidden',
                             column.className,
                           )}
                         >

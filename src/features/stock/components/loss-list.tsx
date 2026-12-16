@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { request } from '@/lib/api';
+import { isApiError, request } from '@/lib/api';
 import { formatDate, formatMoney } from '@/lib/format';
 
 type Loss = {
@@ -24,6 +24,7 @@ type Page = { items: Loss[]; meta: { page: number; totalPages: number; total: nu
 // Everything written off at this branch (damaged, expired, lost, spilled), newest first, with what it cost.
 export function LossList() {
   const t = useTranslations('losses');
+  const tt = useTranslations('table');
   const locale = useLocale() as 'en' | 'ne';
   const [page, setPage] = useState(1);
   const list = useQuery({
@@ -36,7 +37,11 @@ export function LossList() {
 
   return (
     <section className="grid gap-3 rounded-xl border border-border bg-card p-5">
-      {rows.length === 0 ? (
+      {list.isError ? (
+        <p role="alert" className="text-sm text-destructive">
+          {isApiError(list.error) ? list.error.message : tt('failed')}
+        </p>
+      ) : rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">{list.isPending ? '…' : t('none')}</p>
       ) : (
         <>

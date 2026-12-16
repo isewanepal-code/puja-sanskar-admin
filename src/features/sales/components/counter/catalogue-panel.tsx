@@ -203,7 +203,9 @@ export function CataloguePanel({ onAdd, searchRef }: CataloguePanelProps) {
             {isApiError(query.error) ? query.error.message : t('loadFailed')}
           </p>
         ) : empty ? (
-          <p className="py-10 text-center text-sm text-muted-foreground">{t('noResults')}</p>
+          <p className="py-10 text-center text-sm text-muted-foreground">
+            {tab === 'kits' && !showShort && shortKits > 0 ? t('allShort') : t('noResults')}
+          </p>
         ) : tab === 'kits' ? (
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-3">
             {kits.map((kit) => {

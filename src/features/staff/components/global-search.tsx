@@ -256,11 +256,11 @@ export function GlobalSearch({ permissions }: { permissions: readonly string[] }
         type="button"
         onClick={() => setShown(true)}
         aria-label={t('open')}
-        className="flex h-9 items-center gap-2 rounded-md bg-muted px-3 text-sm text-muted-foreground transition-colors hover:text-foreground sm:w-64"
+        className="flex h-9 w-full max-w-64 min-w-9 items-center justify-center gap-2 rounded-md bg-muted px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground sm:w-64 sm:justify-start sm:px-3"
       >
         <Icon name="search" size={16} />
-        <span className="hidden flex-1 text-left sm:block">{t('hint')}</span>
-        <kbd className="hidden rounded bg-card px-1.5 py-0.5 text-[11px] sm:block">Ctrl K</kbd>
+        <span className="hidden min-w-0 flex-1 truncate text-left xl:block">{t('hint')}</span>
+        <kbd className="hidden rounded bg-card px-1.5 py-0.5 text-[11px] 2xl:block">Ctrl K</kbd>
       </button>
 
       <Dialog.Root

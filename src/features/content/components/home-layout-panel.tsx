@@ -149,7 +149,7 @@ export function HomeLayoutPanel() {
     );
 
   return (
-    <section className="mb-6 rounded-xl border border-border bg-card p-4">
+    <section className="mb-6 min-w-0 rounded-xl border border-border bg-card p-4">
       <h2 className="text-base font-semibold">{t('title')}</h2>
       <p className="mb-3 text-sm text-muted-foreground">{t('note')}</p>
       {layout.isPending ? (
@@ -161,7 +161,7 @@ export function HomeLayoutPanel() {
       ) : (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
           <SortableContext items={keys} strategy={verticalListSortingStrategy}>
-            <ol className="grid gap-2">
+            <ol className="grid grid-cols-1 gap-2">
               {blocks.map((block, index) => (
                 <BlockRow
                   key={block.key}

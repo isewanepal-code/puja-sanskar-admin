@@ -19,7 +19,8 @@ export function SectionHeader() {
     .flatMap((group) => group.sections)
     .filter((s) => isUnder(pathname, s.href.split('?')[0]!))
     .sort((a, b) => b.href.length - a.href.length)[0];
-  if (!section) return null;
+  // The new-puja page carries its own heading.
+  if (!section || section.key === 'newPuja') return null;
   return (
     <PageHeader title={t(`sections.${section.key}`)} intro={t(`sectionHelp.${section.key}`)} />
   );
