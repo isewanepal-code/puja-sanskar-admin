@@ -5553,7 +5553,10 @@
     "steps": "Steps",
     "goThere": "Go there: {label} →",
     "youSee": "You see:",
-    "print": "Print / Save as PDF"
+    "print": "Print / Save as PDF",
+    "everyPage": "Every page, one by one",
+    "everyPageNote": "All the pages in the menu, in its order: what each is for, what you can do there, and what every box and column means.",
+    "boxOrColumn": "Box or column"
   },
   "customerReturn": {
     "record": "Record a customer return",

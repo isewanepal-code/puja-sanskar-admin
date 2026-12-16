@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 
 import manualEn from './manual.json';
 import manualNe from './manual.ne.json';
+import { pageReference } from './page-reference';
 import { PrintButton } from './print-button';
 
 type Chapter = {
@@ -64,7 +65,9 @@ function Table({ head, rows }: { head: string[]; rows: string[][] }) {
 // The shop's manual: every page, box and column in plain words, in the order the work is done.
 // Kept in manual.json, the same file the shareable copy is made from.
 export async function ManualPage() {
-  const manual = (await getLocale()) === 'ne' ? manualNe : manualEn;
+  const locale = await getLocale();
+  const manual = locale === 'ne' ? manualNe : manualEn;
+  const groups = pageReference(locale);
   const t = await getTranslations('manual');
   const chapters = manual.chapters as Chapter[];
   return (
@@ -92,6 +95,16 @@ export async function ManualPage() {
             </li>
           ))}
         </ol>
+        <p className="mt-4 mb-2 text-sm font-semibold">{t('everyPage')}</p>
+        <ul className="grid gap-1 text-sm sm:grid-cols-2">
+          {groups.map((group) => (
+            <li key={group.key}>
+              <a href={`#pages-${group.key}`} className="text-primary hover:underline">
+                {group.name}
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
 
       {chapters.map((c) => (
@@ -167,6 +180,44 @@ export async function ManualPage() {
               ))}
             </ul>
           ) : null}
+        </section>
+      ))}
+
+      <div>
+        <h2 className="font-heading text-xl font-semibold">{t('everyPage')}</h2>
+        <p className="text-sm text-muted-foreground">{t('everyPageNote')}</p>
+      </div>
+      {groups.map((group) => (
+        <section key={group.key} id={`pages-${group.key}`} className="grid scroll-mt-6 gap-3">
+          <h2 className="font-heading text-lg font-semibold">{group.name}</h2>
+          {group.pages.map((page) => (
+            <article
+              key={page.key}
+              className="grid gap-2 rounded-xl border border-border bg-card p-5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-heading text-base font-semibold">{page.name}</h3>
+                <Link
+                  href={page.href}
+                  className="text-xs text-primary hover:underline print:hidden"
+                >
+                  {t('goThere', { label: page.name })}
+                </Link>
+              </div>
+              <p className="text-sm">{page.purpose}</p>
+              <ul className="ml-5 list-disc space-y-1 text-sm">
+                {page.does.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+              {page.tables.map((table) => (
+                <div key={table.key} className="grid gap-1">
+                  {table.title ? <h4 className="text-sm font-semibold">{table.title}</h4> : null}
+                  <Table head={[t('boxOrColumn'), t('means')]} rows={table.rows} />
+                </div>
+              ))}
+            </article>
+          ))}
         </section>
       ))}
     </div>

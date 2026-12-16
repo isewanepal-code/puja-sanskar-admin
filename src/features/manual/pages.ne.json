@@ -1,0 +1,618 @@
+{
+  "pages": {
+    "dashboard": {
+      "resources": [],
+      "does": [
+        "\"सारांश\" tab: आजको बिक्री, पैसा आएको/गएको, सामान आएको/गएको, लागत, खर्च र नाफा; त्यसपछि बाँकी रकम, stock को मूल्य, धेरै बिक्ने सामान र ध्यान दिनुपर्ने कुरा।",
+        "\"सामान, किट र पूजा\" tab: कति सामान, kit र पूजा छन्, कति बिक्रीमा छन्, कसको मूल्य वा फोटो छैन, र हरेक kit भित्रका सामान।",
+        "आज, ७, ३० वा ९० दिन रोजेर अवधिको हिसाब फेर्नुहोस्। \"सुरुदेखिको जम्मा\" मा जम्मा order, बिक्री, ग्राहक र staff देखिन्छ।",
+        "आफ्नो role ले दिएको हिसाब मात्र देखिन्छ।"
+      ]
+    },
+    "manual": {
+      "resources": [],
+      "does": [
+        "यहीँ पढ्नुहोस्, वा Print / PDF थिचेर साझा गर्नुहोस्। माथिको सूचीबाट सिधै कुनै भागमा जान सकिन्छ।"
+      ]
+    },
+    "catalogue": {
+      "resources": ["categories"],
+      "does": [
+        "एउटा category थप्नुहोस्, वा \"धेरै थप्नुहोस्\" बाट Excel का धेरै line एकैपटक टाँस्नुहोस्।",
+        "एउटा category अर्को भित्र राख्न सकिन्छ। बदल्न line थिच्नुहोस्; bin ले मेट्छ (साँचो पसलमा प्रयोगमा रहेको मेटिँदैन)।"
+      ]
+    },
+    "priceGroups": {
+      "resources": ["priceGroups", "groupMembers"],
+      "does": [
+        "समूह बनाउनुहोस्, अनि list icon थिचेर सामान, पूरै category, kit वा सामानको code टाँसेर राख्नुहोस्, वा निकाल्नुहोस्।",
+        "त्यसपछि एउटै offer, filter वा website view ले पूरै समूह समेट्छ। Excel बाट पनि भर्न सकिन्छ (माथिको Download / Upload)।"
+      ]
+    },
+    "units": {
+      "resources": ["units"],
+      "does": ["नापका एकाइ (g, kg, ml, pcs …) थप्नुहोस्। \"धेरै थप्नुहोस्\" बाट एकैपटक धेरै।"]
+    },
+    "brands": {
+      "resources": ["brands"],
+      "does": [
+        "हरेक brand एकपटक थप्नुहोस्, अनि सामानमा रोज्नुहोस्। माथि company वा देश अनुसार filter गर्न सकिन्छ।",
+        "Excel: सूची download गर्नुहोस्, भर्नुहोस्, file जाँच्नुहोस्, अनि import। \"धेरै थप्नुहोस्\" बाट यहीँ धेरै line।"
+      ]
+    },
+    "companies": {
+      "resources": ["companies"],
+      "does": [
+        "मूल company एकपटक थप्नुहोस् र त्यसका brand मा रोज्नुहोस्। brand बाँकी रहेको company मेटिँदैन।",
+        "Excel download / upload brand सूचीसँगै चल्छ।"
+      ]
+    },
+    "options": {
+      "resources": ["optionTypes", "optionValues"],
+      "does": [
+        "फरकको किसिम (रङ, साइज, लम्बाइ, तौल) थप्नुहोस्, अनि list icon बाट त्यसका मान (सेतो, 120 cm …) थप्नुहोस्।"
+      ]
+    },
+    "suppliers": {
+      "resources": ["suppliers"],
+      "does": [
+        "पहिलो खरिद अघि जसबाट किन्ने हो थप्नुहोस्। supplier मेटिँदैन; बरु \"चालु\" बन्द गर्नुहोस्।",
+        "\"अहिलेको बाँकी\" भनेको पसलले उनलाई दिन बाँकी रकम हो।"
+      ]
+    },
+    "materials": {
+      "resources": ["materials"],
+      "does": [
+        "कच्चा सामग्री (कपूर, धूप …)। सामान यिनैबाट बन्छन् र पूजाको सूचीमा यिनकै नाम आउँछ। सामान थप्दा सामग्री आफैं बन्छ।"
+      ]
+    },
+    "sources": {
+      "resources": ["sources"],
+      "does": [
+        "सामग्रीको जानकारी कहाँबाट आयो (पुस्तक, website, पण्डित) टिप्नुहोस्। यसले पसलमा केही फेर्दैन।"
+      ]
+    },
+    "mantras": {
+      "resources": ["mantras"],
+      "does": ["मन्त्रको पाठ र audio थप्नुहोस्। audio भएपछि website को संगीत button ले बजाउँछ।"]
+    },
+    "ritualTypes": {
+      "resources": ["ritualTypes"],
+      "does": [
+        "पूजाका किसिम (घरको पूजा, व्रत …)। \"क्रम मिलाउनुहोस्\" ले website मा देखिने क्रम तय गर्छ।"
+      ]
+    },
+    "pujaLevels": {
+      "resources": [],
+      "does": ["पूजा समूहको रूखको हरेक तहको शीर्षक (जस्तै धर्म, चाड, दिन) लेखेर Save थिच्नुहोस्।"]
+    },
+    "patro": {
+      "resources": [],
+      "does": [
+        "\"फाइल import\" ले महिनावारी पात्रो .json file लिन्छ (१२ वटै एकैपटक हुन्छ)। \"चाडका मिति मिलाउनुहोस्\" ले पात्रोबाट चाडका दिन सार्छ।",
+        "साल र महिना रोजेर हरेक दिन हेर्नुहोस्; Edit ले तिथि, कार्यक्रम वा बिदा चिन्ह फेर्छ।",
+        "file मा नभेटिएका नाम सूचीमा आउँछन्: त्यही शब्द चाडको अर्को नाम (alias) मा थप्नुहोस्।"
+      ]
+    },
+    "festivals": {
+      "resources": ["festivals", "festivalDates"],
+      "does": [
+        "चाड थप्नुहोस्। line को calendar icon ले मिति राख्छ; अर्को icon ले त्यसका पूजा रोज्छ।",
+        "website ले नजिकिँदै वा चलिरहेको चाड देखाउँछ; offer पनि यससँग जोड्न सकिन्छ।"
+      ]
+    },
+    "addItem": {
+      "resources": [],
+      "does": [
+        "पहिलो कदम: सामानको नाम, category र कसरी बिक्छ मात्र। रङ, साइज, लागत र परिमाण किन्दा; मूल्य त्यसपछि।",
+        "उस्तै नाम पहिल्यै भए चेतावनी आउँछ, ताकि एउटै सामान दुई पटक नथपियोस्।"
+      ]
+    },
+    "sellPrice": {
+      "resources": [],
+      "does": [
+        "सामान खोज्नुहोस्, हरेक साइजको बिक्री मूल्य राख्नुहोस्, नयाँ परिमाण थप्नुहोस्, र \"बिक्रीमा\" tick गर्नुहोस्।",
+        "हरेक मूल्यसँगै लागत देखिन्छ। Save नथिचेसम्म केही फेरिँदैन। stock वा bill भएको साइज हट्दैन: \"बिक्रीमा\" को tick हटाउनुहोस्।"
+      ]
+    },
+    "items": {
+      "resources": ["products", "variants", "grades"],
+      "does": [
+        "खोज्नुहोस् र category वा समूह अनुसार filter गर्नुहोस्। line का icon: परिमाण र मूल्य फेर्ने, edit, प्रतिलिपि बनाउने, र archive।",
+        "सामानको आफ्नै page मा भाग छन्: आधारभूत, रङ र साइज, मूल्य र लागत, फोटो, offer, stock र खरिद, गुणस्तर र सँगै जाने सामान।",
+        "फोटो: पहिलो नै मुख्य; \"यसका लागि देखिने\" ले फोटो एउटा रङ/साइजमा बाँध्छ।",
+        "धेरै सामान एकैपटक: Excel download गर्नुहोस्, भर्नुहोस्, file जाँच्नुहोस्, अनि import।"
+      ]
+    },
+    "reminderLists": {
+      "resources": ["reminderLists"],
+      "does": [
+        "\"नयाँ सूची बनाउनुहोस्\": नाम दिनुहोस्, कुन kit का लागि रोज्नुहोस्, र Basic, Standard, Premium भर्नुहोस्।",
+        "kit ले सूची रोज्छ र kit मा नभएका फलफूल, फूल जस्ता कुरा ग्राहकलाई सम्झाउँछ।"
+      ]
+    },
+    "buy": {
+      "resources": [],
+      "does": [
+        "supplier, bill नम्बर र मिति रोज्नुहोस्, अनि हरेक line: सामान, pack (वा \"+ नयाँ प्याक (साइज, रङ...)\"), एक pack मा कति, कति वटा, र लागत।",
+        "Save गर्दा bill र stock सँगै चढ्छ। draft राखेर पछि पूरा गर्न पनि सकिन्छ।"
+      ]
+    },
+    "buying": {
+      "resources": ["purchaseBills"],
+      "does": [
+        "सबै खरिद bill। draft लाई stock मा चढाउन, edit वा delete गर्न सकिन्छ; चढिसकेको bill हेर्न मात्र।",
+        "\"किन्नुहोस् (नयाँ खरिद)\" ले नयाँ सुरु गर्छ। testing site मा मात्र चढेको bill मेट्न मिल्छ, जसले stock फिर्ता निकाल्छ।"
+      ]
+    },
+    "supplierPayments": {
+      "resources": ["supplierPayments", "voidSupplierPayment"],
+      "does": [
+        "\"सप्लायरलाई तिर्नुहोस्\": कसलाई, कुन खाताबाट, कति र कुन bill का लागि।",
+        "भुक्तानी edit वा delete हुँदैन: कारण दिएर Void गर्नुहोस्; सूचीमा रहन्छ तर हिसाबबाट हट्छ।"
+      ]
+    },
+    "stock": {
+      "resources": ["stock", "stockLoss", "stockCount", "stockTransfer"],
+      "does": [
+        "माथिका अंक: stock को मूल्य, stock भएका pack, सकिन लागेका र सकिएका। category, समूह, supplier, brand वा सामान अनुसार filter, वा कम/सकिएका मात्र।",
+        "line मा: \"प्याकेट बनाउनुहोस्\" ले ठूलो pack साना बनाउँछ (गलत गन्ती फिर्ता हुन्छ); \"Write off\" ले बिग्रेको, म्याद गएको, हराएको वा पोखिएको टिप्छ।",
+        "⋯ menu: इतिहास, गन्ती सच्याउने, र अर्को शाखामा पठाउने।",
+        "किन्ने button ले Buy page खोल्छ। Excel बाट export र upload हुन्छ।"
+      ]
+    },
+    "flowWork": {
+      "resources": [],
+      "does": [
+        "म्याद सकिन लागेका pack, पहिले सकिने माथि। कति दिन अगाडिसम्म हेर्ने रोज्नुहोस्, र line बाटै write off गर्नुहोस्।",
+        "किन्दा म्याद राखिएका सामान मात्र यहाँ आउँछन्।"
+      ]
+    },
+    "losses": {
+      "resources": [],
+      "does": [
+        "यस शाखामा write off भएका सबै: मिति, सामान, परिमाण, लागत र कारण। write off चाहिँ Stock page बाट गरिन्छ।"
+      ]
+    },
+    "stockAlerts": {
+      "resources": ["stockAlerts"],
+      "does": ["सकिएको सामान कुरिरहेका ग्राहक। आएपछि सम्पर्क गरेर \"खबर गरियो\" चिन्ह लगाउनुहोस्।"]
+    },
+    "archive": {
+      "resources": [],
+      "does": [
+        "archive गरिएका kit र सामानका tab। Restore ले stock, फोटो र मूल्यसहित फर्काउँछ; केही मेटिँदैन।",
+        "Archive ले website, counter र सूचीबाट लुकाउँछ (जस्तै तिहारका मात्र kit)। \"सुझाव\" मा धेरै दिनदेखि नबिकेका आउँछन्।"
+      ]
+    },
+    "newPuja": {
+      "resources": ["pujas"],
+      "does": [
+        "पूजाको नाम, समूह र website विवरण भरेर save गर्नुहोस्। त्यसपछि तीन कदम खुल्छन्: विवरण, सामग्री सूची, kit र थप सामान।"
+      ]
+    },
+    "pujaList": {
+      "resources": ["pujas", "requirements"],
+      "does": [
+        "सबै पूजा। खोल्न line थिच्नुहोस्; copy icon ले त्यसैबाट नयाँ बनाउँछ; \"समूह\" ले रूख देखाउँछ।",
+        "सामग्री सूची: हरेक सामग्री एकपटक, कति चाहिन्छ र अनिवार्य हो कि होइन।",
+        "Kit र थप सामान: यस पूजाका kit रोज्नुहोस् र कुनै kit मा नपरेका सामग्री हेर्नुहोस्।",
+        "पूजा, kit र समूह Excel बाट सँगै भर्न सकिन्छ।"
+      ]
+    },
+    "pujas": {
+      "resources": ["puja-groups"],
+      "does": [
+        "पूजा समूहको रूख: नयाँ मुख्य समूह, समूहभित्र थप्ने, धेरै थप्ने, नाम फेर्ने वा मेट्ने। पूजा समूहभित्र राखिन्छन्।"
+      ]
+    },
+    "newKit": {
+      "resources": ["kits", "kitItems"],
+      "does": [
+        "kit को नाम एकपटक दिनुहोस्, चाहे पूजा रोज्नुहोस् (त्यसका सामग्री आफैं भरिन्छन्), अनि Basic, Standard, Premium का सामान, फोटो र छुट राख्नुहोस्।",
+        "\"अर्को किटबाट सामान ल्याउनुहोस्\" ले तयार kit का सामान सार्छ। मूल्य छुट्टाछुट्टै किन्दासँग तुलना हुन्छ।",
+        "अनिवार्य सामान stock मा नभएसम्म kit बिक्रीमा जाँदैन।"
+      ]
+    },
+    "kits": {
+      "resources": ["kits", "kitItems", "kitPack"],
+      "does": [
+        "सबै kit, package र मूल्यसहित। icon: हेर्ने, edit, copy र delete।",
+        "kit को page: विवरण र फोटो, सामान र मूल्य, र packing। \"पहिल्यै प्याक गरिएको\" भए प्याक गर्दा सामान shelf बाट निकाल्छ, खोल्दा फर्किन्छ।",
+        "offer भागमा कति वटा किन्दा कति पर्छ देखिन्छ।"
+      ]
+    },
+    "counterSale": {
+      "resources": [],
+      "does": [
+        "नाम वा code ले खोज्नुहोस् (वा scan), Kit वा सामान tab रोज्नुहोस्, र थिचेर थप्नुहोस्। + र − ले परिमाण फेर्नुहोस्।",
+        "चाहिए ग्राहकको नाम-फोन, coupon, counter छुट (कारणसहित) र टिप्पणी राखी \"बिक्री दर्ता गर्नुहोस्\" (Ctrl+Enter; / ले खोजीमा)।",
+        "बिक्री order भएर खुल्छ, त्यहीँ पैसा लिने र bill काट्ने। \"छिटो QR\" ले जुनसुकै रकमको QR बनाउँछ।"
+      ]
+    },
+    "orders": {
+      "resources": ["orders", "orderStatus", "receivePayment", "refund", "voidPayment"],
+      "does": [
+        "online र counter का order। status अनुसार filter, खोज, Excel export; खोल्न line थिच्नुहोस्।",
+        "order भित्र: सामान, ग्राहक, ठेगाना, इतिहास; \"अर्डर अघि बढाउनुहोस्\" (मिल्ने कदम मात्र), delivery शुल्क, भुक्तानी लिने, QR, फिर्ता, भुक्तानी void, ग्राहकलाई सन्देश, र bill काट्ने।",
+        "पूरा भुक्तानी भएपछि bill जारी हुन्छ।"
+      ]
+    },
+    "bills": {
+      "resources": ["bills", "voidBill"],
+      "does": [
+        "जारी भएका सबै bill। icon: print, link पठाउने, email, र void (कारणसहित)। void bill पनि रेकर्डमा रहन्छ।"
+      ]
+    },
+    "customers": {
+      "resources": ["customers"],
+      "does": [
+        "हेर्न मात्र: हरेक ग्राहकका order, तिरेको र बाँकी रकम, ठेगाना र cart। Excel export हुन्छ।"
+      ]
+    },
+    "carts": {
+      "resources": ["carts"],
+      "does": ["हेर्न मात्र: अहिले cart मा के छ, र के थपियो-हटाइयो।"]
+    },
+    "listPhotos": {
+      "resources": ["listRequests"],
+      "does": [
+        "ग्राहकले फोटो पठाएका सूची। \"च्याटबाट आएको सूची थप्नुहोस्\" ले WhatsApp, Viber, Messenger का (६ फोटोसम्म) राख्छ।",
+        "फोटो पढेर हरेक line मा हामीले बेच्ने pack मिलाउनुहोस् (नबेच्ने खाली), अनि \"तयार चिन्ह लगाएर सेयर गर्नुहोस्\" र link त्यही chat मा पठाउनुहोस्।"
+      ]
+    },
+    "messages": {
+      "resources": ["contactMessages"],
+      "does": [
+        "website बाट आएका सन्देश। खोल्नुहोस्, फोनबाट जवाफ दिनुहोस्, अनि status र staff टिप्पणी राख्नुहोस्।"
+      ]
+    },
+    "reminders": {
+      "resources": ["reminders"],
+      "does": ["सम्झाइदिन भनेका मानिस, फोन र भाषासहित। सूची Excel मा export हुन्छ।"]
+    },
+    "customerReturns": {
+      "resources": ["salesReturns"],
+      "does": [
+        "\"ग्राहक फिर्ता दर्ता गर्नुहोस्\": order, के र कति फर्कियो, कारण, shelf मा राख्ने कि write off, र फिर्ता दिएको पैसा।",
+        "line को book icon ले पूरा विवरण देखाउँछ। दर्ता भएको फिर्ता edit हुँदैन।"
+      ]
+    },
+    "returnRequests": {
+      "resources": ["returnRequests"],
+      "does": [
+        "फिर्ता अवधिभित्र सामान फर्काउन चाहने ग्राहक। स्वीकार वा अस्वीकार गर्नुहोस्; स्वीकार भएको \"ग्राहक फिर्ता\" मा दर्ता गर्नुहोस्।"
+      ]
+    },
+    "purchaseReturns": {
+      "resources": ["purchaseReturns"],
+      "does": ["\"सामान फिर्ता\": supplier लाई सामान फर्काउने। stock घट्छ र तिर्नुपर्ने रकम पनि।"]
+    },
+    "money": {
+      "resources": ["moneyAccounts", "moneyTransfer", "moneyAdjustment", "dayClosing"],
+      "does": [
+        "हरेक नगद दराज, बैंक र wallet को मौज्दात। \"खाता खोल्नुहोस्\" ले थप्छ; खाता मेटिँदैन।",
+        "\"भुक्तानीका माध्यम\" ले कुन भुक्तानी कुन खातामा जाने तय गर्छ। \"बैंक ट्रान्सफर\" ले खाताबीच पैसा सार्छ।",
+        "line मा: खाता-पाना (चलिरहेको मौज्दातसहित, print हुन्छ), दिन बन्द (पैसा गन्ने; फरक दर्ता हुन्छ), मौज्दात सच्याउने (कारणसहित), र merchant QR को फोटो।"
+      ]
+    },
+    "expenses": {
+      "resources": ["expenses", "voidExpense"],
+      "does": [
+        "\"खर्च दर्ता गर्नुहोस्\": मिति, किसिम, कुन खाताबाट, रकम, VAT, कसलाई र रसिद फोटो।",
+        "खर्च edit/delete हुँदैन: कारण दिएर Void गरी फेरि दर्ता गर्नुहोस्।"
+      ]
+    },
+    "expenseCategories": {
+      "resources": ["expenseCategories"],
+      "does": ["खर्चका किसिम (भाडा, बिजुली …)। मेट्नुको सट्टा बन्द गर्नुहोस्।"]
+    },
+    "allReports": {
+      "resources": [],
+      "does": ["तपाईंले खोल्न पाउने सबै रिपोर्ट र सूचीको एउटै page। थिचेर त्यहीँ जानुहोस्।"]
+    },
+    "analysis": {
+      "resources": [],
+      "does": [
+        "सामान, category, kit, ग्राहक, staff वा शाखा अनुसार बिक्री, लागत र नाफा; खर्च किसिम अनुसार। \"बिक्री − लागत\" मा VAT पर्छ, त्यसैले VAT दर्ता पसलमा नाफा-नोक्सान रिपोर्टसँग फरक हुन्छ।",
+        "मिति वा आर्थिक वर्ष रोजेर \"देखाउनुहोस्\", अनि Excel वा Print / PDF।"
+      ]
+    },
+    "reports": {
+      "resources": [],
+      "does": [
+        "कुन सामान कति र कति रकमको बिक्यो।",
+        "मिति वा आर्थिक वर्ष रोजेर \"देखाउनुहोस्\", अनि Excel वा Print / PDF।"
+      ]
+    },
+    "salesBook": {
+      "resources": [],
+      "does": [
+        "जारी भएका हरेक bill: कर लाग्ने, कर नलाग्ने र VAT रकम; लेखा र करका लागि।",
+        "मिति वा आर्थिक वर्ष रोजेर \"देखाउनुहोस्\", अनि Excel वा Print / PDF।"
+      ]
+    },
+    "vat": {
+      "resources": [],
+      "does": [
+        "बिक्रीमा उठेको र खरिद/खर्चमा तिरेको VAT, महिनाअनुसार, र तिर्नुपर्ने रकम।",
+        "मिति वा आर्थिक वर्ष रोजेर \"देखाउनुहोस्\", अनि Excel वा Print / PDF।"
+      ]
+    },
+    "dayBook": {
+      "resources": [],
+      "does": [
+        "दिनअनुसार र भुक्तानी तरिकाअनुसार आएको र फिर्ता गएको पैसा।",
+        "मिति वा आर्थिक वर्ष रोजेर \"देखाउनुहोस्\", अनि Excel वा Print / PDF।"
+      ]
+    },
+    "receivables": {
+      "resources": [],
+      "does": [
+        "पसलले पाउन बाँकी order र पसलले फिर्ता दिन बाँकी रकम, कति दिन भयो सहित।",
+        "मिति वा आर्थिक वर्ष रोजेर \"देखाउनुहोस्\", अनि Excel वा Print / PDF।"
+      ]
+    },
+    "profitAndLoss": {
+      "resources": [],
+      "does": [
+        "बिक्रीबाट सामानको लागत, खर्च र नोक्सान घटाएर: कति नाफा वा घाटा।",
+        "मिति वा आर्थिक वर्ष रोजेर \"देखाउनुहोस्\", अनि Excel वा Print / PDF।"
+      ]
+    },
+    "purchaseBook": {
+      "resources": [],
+      "does": [
+        "चढाइएका हरेक खरिद bill र त्यसको VAT।",
+        "मिति वा आर्थिक वर्ष रोजेर \"देखाउनुहोस्\", अनि Excel वा Print / PDF।"
+      ]
+    },
+    "supplierStatement": {
+      "resources": [],
+      "does": [
+        "supplier रोजेर कति किनियो, तिरियो, फर्काइयो र कति बाँकी हेर्नुहोस्।",
+        "मिति वा आर्थिक वर्ष रोजेर \"देखाउनुहोस्\", अनि Excel वा Print / PDF।"
+      ]
+    },
+    "searchTerms": {
+      "resources": [],
+      "does": [
+        "ग्राहकले website मा के खोजे। नभेटिएका खोजीले पसलमा के थप्ने देखाउँछ।",
+        "मिति वा आर्थिक वर्ष रोजेर \"देखाउनुहोस्\", अनि Excel वा Print / PDF।"
+      ]
+    },
+    "offers": {
+      "resources": ["offers"],
+      "does": [
+        "\"अफर थप्नुहोस्\" तीन कदम: कहिले, मूल्य, र केमा (सबै, समूह, category, सामान, pack वा kit; केही छोड्न पनि मिल्छ)।"
+      ]
+    },
+    "discounts": {
+      "resources": ["discounts"],
+      "does": [
+        "order मा लाग्ने coupon र स्वतः छुट, सीमा र मितिसहित। सामान/kit को मूल्यका लागि Offer प्रयोग गर्नुहोस्।"
+      ]
+    },
+    "pandits": {
+      "resources": ["pandits"],
+      "does": [
+        "पण्डित र ज्योतिष, referral code सहित। ग्राहकले code राखे commission बन्छ; ल्याएका order र बिक्री गनिन्छ। \"क्रम मिलाउनुहोस्\" ले website क्रम।"
+      ]
+    },
+    "content": {
+      "resources": ["faqs"],
+      "does": ["website को help page मा देखिने प्रश्न-उत्तर।"]
+    },
+    "menus": {
+      "resources": ["menuItems"],
+      "does": [
+        "website का menu link: नाम, ठेगाना, icon, hover पाठ र highlight। \"क्रम मिलाउनुहोस्\" ले क्रम।"
+      ]
+    },
+    "articles": {
+      "resources": ["articles", "articleStatus", "articleCheck"],
+      "does": [
+        "दुवै भाषामा लेख र blog लेख्नुहोस्। line का icon ले publish/unpublish र \"जाँचिएको\" चिन्ह लगाउँछ।"
+      ]
+    },
+    "banners": {
+      "resources": ["banners"],
+      "does": ["गृहपृष्ठका ठूला फोटो: तस्बिर, शीर्षक, link, ठाउँ र देखिने मिति।"]
+    },
+    "homeSections": {
+      "resources": ["homeSections"],
+      "does": ["गृहपृष्ठका लागि रोजिएका सामान/kit का पंक्ति, शीर्षक र मितिसहित।"]
+    },
+    "siteDisplay": {
+      "resources": [],
+      "does": [
+        "hero, गृहपृष्ठ र अन्य page मा कुन kit र पूजा, कुन क्रम र कति देखिने रोज्नुहोस्। खाली ठाउँ आफैं क्रम लिन्छ।",
+        "\"होम पेजका खण्डहरू\": तानेर क्रम फेर्नुहोस्, switch ले लुकाउनुहोस्। website मा तुरुन्त लागू।"
+      ]
+    },
+    "stories": {
+      "resources": ["stories"],
+      "does": ["website का video र लिखित कथा; क्रम मिलाउन सकिन्छ।"]
+    },
+    "reviews": {
+      "resources": ["reviews"],
+      "does": [
+        "ग्राहकका review: राम्रा publish, गलत लुकाउनुहोस्। यहाँ नयाँ बनाउन वा मेट्न मिल्दैन।"
+      ]
+    },
+    "questions": {
+      "resources": ["questions"],
+      "does": ["सामानबारे ग्राहकका प्रश्न। जवाफ लेखे product page मा देखिन्छ।"]
+    },
+    "media": {
+      "resources": [],
+      "does": [
+        "upload भएका सबै फोटो। \"तस्बिर अपलोड गर्नुहोस्\" (JPEG, PNG, WebP, AVIF, १० MB सम्म), फोटोको ठेगाना copy, र alt text (फोटोमा के छ) लेख्नुहोस्।"
+      ]
+    },
+    "settings": {
+      "resources": ["taxClasses"],
+      "does": ["VAT class र दर। \"नयाँ दर\" मिति तोकेर लागू हुन्छ; पुराना bill फेरिँदैनन्।"]
+    },
+    "deliveryZones": {
+      "resources": ["deliveryZones"],
+      "does": ["delivery क्षेत्र: शुल्क, कति माथि निःशुल्क, express शुल्क। क्रम मिलाउन सकिन्छ।"]
+    },
+    "deliverySlots": {
+      "resources": ["deliverySlots"],
+      "does": ["ग्राहकले रोज्न सक्ने delivery समय।"]
+    },
+    "shopSettings": {
+      "resources": ["shopSettings"],
+      "does": [
+        "VAT र rounding, छुट सीमा, भुक्तानी समय, COD, order email, लोकप्रिय खोजी र admin भाषा। फेरेर Save।"
+      ]
+    },
+    "businessProfile": {
+      "resources": ["businessProfile"],
+      "does": ["bill मा छापिने र website मा देखिने नाम, PAN, ठेगाना, chat नम्बर र खुल्ने समय।"]
+    },
+    "branches": {
+      "resources": ["branches", "staffBranches"],
+      "does": [
+        "\"शाखा खोल्नुहोस्\" ले आफ्नै stock, order र bill prefix भएको पसल थप्छ। शाखा मेटिँदैन; एउटा शाखा online को हुन्छ।"
+      ]
+    },
+    "sidebarMenus": {
+      "resources": [],
+      "does": [
+        "हरेक role ले कुन menu देख्ने tick गरी Save। यसले menu मात्र मिलाउँछ; अधिकार Roles मा तय हुन्छ।"
+      ]
+    },
+    "dataTools": {
+      "resources": [],
+      "does": [
+        "मुख्य .xlsx dataset upload (फेरि import गर्न सुरक्षित), र ठूलो import पछि search index फेरि बनाउनुहोस्।"
+      ]
+    },
+    "staff": {
+      "resources": ["users", "staffBranches"],
+      "does": [
+        "\"कर्मचारी खाता थप्नुहोस्\": नाम, email, password र role। line का icon: शाखा, sign-in खोल्ने, password reset। खाता मेटिँदैन, बन्द गरिन्छ।"
+      ]
+    },
+    "roles": {
+      "resources": [],
+      "does": [
+        "role रोज्नुहोस्, के हेर्ने, थप्ने/फेर्ने, मेट्ने र गर्ने tick गरी Save; तुरुन्त लागू। \"नयाँ भूमिका\" पुरानोबाट copy हुन्छ। default फर्काउन वा कसैसँग नभएको role मेट्न सकिन्छ। Super admin फेरिँदैन।"
+      ]
+    },
+    "rules": {
+      "resources": [],
+      "does": [
+        "role अनुसार two-step, password लम्बाइ, captcha र lock सीमा, फिर्ता अवधि, cart/link म्याद, सूचना राख्ने दिन, र website मा देखिने वाचा (जवाफ मिनेट, courier दिन, express घण्टा)।",
+        "हरेक बाकसमा मिल्ने सीमा लेखिएको छ। Save ले सबैलाई तुरुन्त लागू हुन्छ।"
+      ]
+    },
+    "activity": {
+      "resources": ["activity"],
+      "does": ["कसले, कहिले, के गर्‍यो। आँखा icon ले विवरण देखाउँछ। यहाँ केही फेर्न मिल्दैन।"]
+    },
+    "dataReset": {
+      "resources": [],
+      "does": [
+        "testing का लागि मात्र, super admin ले मात्र: सामान, kit, stock, order, bill आदि एकैपटक मेट्छ। फिर्ता हुँदैन। साँचो पसलमा कहिल्यै नचलाउनुहोस्।"
+      ]
+    }
+  },
+  "fields": {
+    "memberCount": "यो समूहमा सिधै राखिएका कति",
+    "children": "यसभित्रका समूह",
+    "parents": "यो कुन समूहभित्र छ",
+    "totalCount": "भित्रका समूहसहित जम्मा",
+    "onSaleCount": "अहिले बिक्रीमा कति",
+    "itemCount": "यसमा कति सामान",
+    "brandCount": "कम्पनीका कति brand",
+    "values": "यस किसिमका मान, जस्तै सेतो, कालो",
+    "owed": "पसलले दिन बाँकी रकम",
+    "romanized": "रोमन अक्षरमा मन्त्र",
+    "variants": "कुन-कुन साइज/परिमाणमा बिक्छ",
+    "fromPrice": "सबभन्दा कम बिक्री मूल्य",
+    "item": "कुन सामानको हो",
+    "purpose": "केका लागि प्रयोग हुन्छ; ग्राहकले पढ्छन्",
+    "shortDescription": "सूचीमा देखिने एक-दुई line",
+    "alternative": "यो नपाए के लिने",
+    "howToUse": "कसरी प्रयोग गर्ने",
+    "inStock": "अहिले stock छ कि छैन",
+    "options": "रङ, साइज आदि",
+    "noteNe": "नेपाली टिप्पणी",
+    "noteEn": "अंग्रेजी टिप्पणी",
+    "kit": "कुन kit का लागि",
+    "packages": "Basic, Standard, Premium सूची",
+    "kitCount": "कति kit ले प्रयोग गर्छन्",
+    "billDay": "bill को मिति",
+    "lines": "कति line सामान",
+    "total": "जम्मा रकम",
+    "status": "अहिलेको अवस्था",
+    "product": "सामान",
+    "onHand": "shelf मा कति",
+    "reserved": "order/cart का लागि छुट्याइएको",
+    "available": "अहिले बेच्न मिल्ने कि",
+    "updatedAt": "अन्तिम फेरबदल",
+    "sellPrice": "बिक्री मूल्य",
+    "quantityValue": "पूजामा कति चाहिन्छ",
+    "offers": "यसमा लाग्ने offer",
+    "items": "भित्रका सामान",
+    "salePrice": "बिक्री हुने मूल्य",
+    "isAvailable": "stock बाट बेच्न मिल्ने कि",
+    "variantId": "ठ्याक्कै साइज/रङ",
+    "lineTotal": "मूल्य × परिमाण",
+    "number": "यसको नम्बर",
+    "customer": "किन्ने व्यक्ति",
+    "createdAt": "कहिले बन्यो",
+    "channel": "कहाँबाट आयो: website, counter वा chat",
+    "paymentPlan": "भुक्तानी कसरी",
+    "method": "भुक्तानी तरिका",
+    "orderNumber": "कुन order को",
+    "issuedOn": "bill जारी मिति",
+    "buyer": "bill मा लेखिएको नाम",
+    "vatTotal": "त्यसभित्रको VAT",
+    "payableTotal": "तिर्नुपर्ने रकम",
+    "orderCount": "कति order",
+    "paidTotal": "तिरेको रकम",
+    "dueTotal": "बाँकी रकम",
+    "lastOrderAt": "पछिल्लो order",
+    "members": "कसको cart",
+    "subtotal": "delivery/छुट अघिको रकम",
+    "isShared": "link बाट साझा भएको कि",
+    "photos": "पठाइएका फोटो",
+    "puja": "कुन पूजाको",
+    "message": "उनले लेखेको",
+    "language": "उनीसँग प्रयोग गर्ने भाषा",
+    "displayNumber": "फिर्ता नम्बर",
+    "creditTotal": "फिर्ताको रकम",
+    "contact": "सम्पर्क",
+    "returnDay": "सामान फर्काएको मिति",
+    "branch": "कुन शाखा",
+    "balance": "खातामा अहिले भएको रकम",
+    "when": "कहिले लागू",
+    "prices": "कति मूल्य",
+    "targets": "केमा लाग्छ",
+    "timesUsed": "कति पटक प्रयोग भयो",
+    "customerDiscountPercent": "code प्रयोग गर्ने ग्राहकलाई छुट",
+    "ordersBrought": "उनको code बाट आएका order",
+    "salesBrought": "ती order को बिक्री",
+    "customerDiscountKind": "छुट प्रतिशत कि रकम",
+    "verificationStatus": "पाठ कसैले जाँचेको कि",
+    "placement": "website मा कहाँ देखिने",
+    "rating": "दिइएका तारा",
+    "authorName": "कसले लेखेको",
+    "answer": "पसलको जवाफ",
+    "rates": "VAT प्रतिशत र लागू मिति",
+    "totalRounding": "ग्राहकले तिर्ने रकम round गर्ने",
+    "discountStacking": "छुट एकैसाथ लाग्ने कि",
+    "unlistedAreaDelivery": "क्षेत्रबाहिरको ठेगानालाई के गर्ने",
+    "staffCount": "त्यहाँका staff",
+    "lastLoginAt": "अन्तिम पटक sign-in",
+    "occurredAt": "कहिले भयो",
+    "actor": "कसले गर्‍यो",
+    "action": "के गरियो",
+    "entityType": "केमा गरियो",
+    "outcome": "सफल भयो कि"
+  }
+}

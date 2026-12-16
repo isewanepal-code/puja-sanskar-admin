@@ -1,0 +1,638 @@
+{
+  "pages": {
+    "dashboard": {
+      "resources": [],
+      "does": [
+        "\"Overview\" tab: today’s sold amount, money in and out, stock in and out, cost, expenses and profit; then dues, stock value, best sellers and what needs attention.",
+        "\"Items, kits and pujas\" tab: how many items, kits and pujas there are, how many are on sale, what has no price or photo, and every kit with its items.",
+        "Choose Today, 7, 30 or 90 days to change the period figures. \"All time\" shows total orders, sales, customers and staff.",
+        "You only see the figures your role is allowed to see."
+      ]
+    },
+    "manual": {
+      "resources": [],
+      "does": [
+        "Read it here, or press Print / Save as PDF to share it. The list at the top jumps to each part."
+      ]
+    },
+    "catalogue": {
+      "resources": ["categories"],
+      "does": [
+        "Add one category, or \"Add many\" to type or paste several rows from Excel.",
+        "A category can sit inside another one. Press a row to change it; the bin deletes it (a used one cannot be deleted on the live shop)."
+      ]
+    },
+    "priceGroups": {
+      "resources": ["priceGroups", "groupMembers"],
+      "does": [
+        "Add a group, then press the list icon to put items, whole categories, kits or pasted item codes in it, or to take some out.",
+        "One offer, filter or website view can then cover the whole group. Groups can also be filled with Excel (Download / Upload at the top)."
+      ]
+    },
+    "units": {
+      "resources": ["units"],
+      "does": [
+        "Add the words sizes are counted in (g, kg, ml, pcs …). Add many at once with \"Add many\"."
+      ]
+    },
+    "brands": {
+      "resources": ["brands"],
+      "does": [
+        "Add each brand once, then pick it on items. Filter by company or country at the top.",
+        "Excel: download the list, fill it, check the file, then import. \"Add many\" types several rows here."
+      ]
+    },
+    "companies": {
+      "resources": ["companies"],
+      "does": [
+        "Add the parent company once and pick it on its brands. A company that still has brands cannot be deleted.",
+        "Excel download and upload work with the brand list."
+      ]
+    },
+    "options": {
+      "resources": ["optionTypes", "optionValues"],
+      "does": [
+        "Add a kind of difference (colour, size, length, weight), then use the list icon to add its values (white, 120 cm …)."
+      ]
+    },
+    "suppliers": {
+      "resources": ["suppliers"],
+      "does": [
+        "Add who you buy from before the first purchase. A supplier cannot be deleted; switch Active off instead.",
+        "\"Owed now\" is what the shop still has to pay them."
+      ]
+    },
+    "materials": {
+      "resources": ["materials"],
+      "does": [
+        "The raw samagri (कपूर, धूप …). Items are made from them and puja lists name them. Adding an item creates its samagri by itself."
+      ]
+    },
+    "sources": {
+      "resources": ["sources"],
+      "does": [
+        "Record where a fact about a samagri came from (book, website, pandit). It changes nothing in the shop."
+      ]
+    },
+    "mantras": {
+      "resources": ["mantras"],
+      "does": [
+        "Add a mantra’s text and audio. Once it has audio, the website’s music button plays it."
+      ]
+    },
+    "ritualTypes": {
+      "resources": ["ritualTypes"],
+      "does": [
+        "Kinds of puja (home puja, vrat …). \"Arrange order\" sets the order the website shows."
+      ]
+    },
+    "pujaLevels": {
+      "resources": [],
+      "does": [
+        "Type the heading of each level of the puja group tree (for example faith, festival, day) and press Save."
+      ]
+    },
+    "patro": {
+      "resources": [],
+      "does": [
+        "\"फाइल import\" takes the monthly patro .json files (all 12 at once is fine). \"Take festival dates\" copies festival days from them.",
+        "Choose year and month to see each day; Edit changes the tithi, events or holiday mark.",
+        "Names not found in the file are listed: add that wording as an alias on the festival."
+      ]
+    },
+    "festivals": {
+      "resources": ["festivals", "festivalDates"],
+      "does": [
+        "Add a festival. The calendar icon on its row sets its dates; the other icon chooses its pujas.",
+        "The website shows the festival that is near or on, and an offer can be tied to it."
+      ]
+    },
+    "addItem": {
+      "resources": [],
+      "does": [
+        "Step 1: only the item’s name, category and how it is sold. Colour, size, cost and quantity come when you buy; the price comes after.",
+        "If a similar name already exists you are warned, so the same thing is not added twice."
+      ]
+    },
+    "sellPrice": {
+      "resources": [],
+      "does": [
+        "Search any item, then set the selling price of each size, add another quantity, and tick On sale.",
+        "The cost is shown beside each price. Press Save; nothing changes before that. A size with stock or bills cannot be removed: untick On sale."
+      ]
+    },
+    "items": {
+      "resources": ["products", "variants", "grades"],
+      "does": [
+        "Search and filter by category or group. A row’s icons: change quantities and prices, edit, make a copy, and archive.",
+        "The item’s own page has parts: basics, colours and sizes, prices and cost, photos, offers, stock and buying, quality and goes-with.",
+        "Photos: the first is the main one; \"Shown for\" ties a photo to one colour or size.",
+        "Many items at once: Download Excel, fill it, Check the file, then Import."
+      ]
+    },
+    "reminderLists": {
+      "resources": ["reminderLists"],
+      "does": [
+        "\"Make a new list\": name it, choose the kit it is for, and fill the Basic, Standard and Premium packages.",
+        "A kit picks a list and reminds the shopper of fruit, flowers and the like that the kit does not hold."
+      ]
+    },
+    "buy": {
+      "resources": [],
+      "does": [
+        "Choose the supplier, bill number and date, then each line: item, pack (or \"A new pack\"), amount in one pack, how many, and cost.",
+        "Saving records the bill and adds the stock together. You can keep it as a draft and finish later."
+      ]
+    },
+    "buying": {
+      "resources": ["purchaseBills"],
+      "does": [
+        "Every purchase bill. A draft can be posted into stock, edited or deleted; a posted one can be viewed.",
+        "\"Buy (new purchase)\" starts a new one. On the testing site only, a posted bill can be deleted, which takes its stock back out."
+      ]
+    },
+    "supplierPayments": {
+      "resources": ["supplierPayments", "voidSupplierPayment"],
+      "does": [
+        "\"Pay a supplier\": who, from which account, how much and against which bill.",
+        "A payment is never edited or deleted: Void it with a reason, and it stays listed but leaves the balance."
+      ]
+    },
+    "stock": {
+      "resources": ["stock", "stockLoss", "stockCount", "stockTransfer"],
+      "does": [
+        "Top tiles: stock value, packs in stock, running low and sold out. Filter by category, group, supplier, brand or item, or show only low / empty.",
+        "On a row: \"Make packets\" opens a big pack into small ones (a wrong count can be undone); \"Write off\" records damage, expiry, loss or spilling.",
+        "The ⋯ menu: History, Correct the count, and Send to another branch.",
+        "The buy button opens the Buy page. Stock can be exported and uploaded with Excel."
+      ]
+    },
+    "flowWork": {
+      "resources": [],
+      "does": [
+        "Packs whose \"Expires on\" date is near, oldest first. Choose how many days ahead to look, and write one off from its row.",
+        "Only goods bought with an expiry date appear here."
+      ]
+    },
+    "losses": {
+      "resources": [],
+      "does": [
+        "Everything written off at this branch with date, item, quantity, cost and reason. You record a write-off from the Stock page."
+      ]
+    },
+    "stockAlerts": {
+      "resources": ["stockAlerts"],
+      "does": [
+        "Customers waiting for a sold-out pack. When it is back, contact them and mark them told."
+      ]
+    },
+    "archive": {
+      "resources": [],
+      "does": [
+        "Tabs for archived kits and items. Restore brings one back with its stock, photos and prices; nothing is deleted.",
+        "Archive hides something from the website, counter and lists (for example Tihar-only kits). \"Suggestions\" lists what has not sold for a while."
+      ]
+    },
+    "newPuja": {
+      "resources": ["pujas"],
+      "does": [
+        "Fill the puja’s name, group and website details and save. Its page then opens with three steps: Details, Samagri list, Kits and extra items."
+      ]
+    },
+    "pujaList": {
+      "resources": ["pujas", "requirements"],
+      "does": [
+        "Every puja. Press a row to open it; the copy icon makes a new one from it; \"Groups\" shows the group tree.",
+        "Samagri list: add each samagri once with how much is needed and whether it is compulsory.",
+        "Kits and extra items: choose the kits made for this puja and see the samagri no kit holds.",
+        "Pujas, kits and groups can be entered together with Excel."
+      ]
+    },
+    "pujas": {
+      "resources": ["puja-groups"],
+      "does": [
+        "The tree of puja groups: new main group, add under a group, add many, rename or delete. Pujas are filed inside the groups."
+      ]
+    },
+    "newKit": {
+      "resources": ["kits", "kitItems"],
+      "does": [
+        "Name the kit once, optionally choose its puja (its samagri fills the items), then give each package (Basic, Standard, Premium) its items, photo and discount.",
+        "\"Pull items from another kit\" copies a finished kit’s items. The price compares with buying the items one by one.",
+        "A kit cannot go on sale while a compulsory item has no stock."
+      ]
+    },
+    "kits": {
+      "resources": ["kits", "kitItems", "kitPack"],
+      "does": [
+        "Every kit with its packages and prices. Icons: view, edit, copy and delete.",
+        "A kit’s page: details and photos, items and price, and packing. With \"Packed ahead of time\", Pack kits takes items off the shelf and Take apart puts them back.",
+        "Its offers show what it costs by how many are bought."
+      ]
+    },
+    "counterSale": {
+      "resources": [],
+      "does": [
+        "Search by name or code (or scan), pick the Kits or Items tab, and tap to add. Change quantities with + and −.",
+        "Add customer name and phone, coupon, counter discount (with a reason) and a note if needed, then \"Record sale\" (Ctrl+Enter; / jumps to search).",
+        "The sale opens as an order where you take the payment and issue the bill. \"Quick QR\" makes a QR for any amount."
+      ]
+    },
+    "orders": {
+      "resources": ["orders", "orderStatus", "receivePayment", "refund", "voidPayment"],
+      "does": [
+        "Online and counter orders. Filter by status, search, export to Excel, and press a row to open one.",
+        "Inside an order: items, customer, address, history; \"Move order on\" (only allowed next steps), delivery fee, receive payment, payment QR, refund, void a payment, message for the customer, and issue the bill.",
+        "The bill is issued when the order is fully paid."
+      ]
+    },
+    "bills": {
+      "resources": ["bills", "voidBill"],
+      "does": [
+        "Every bill issued. Icons: print, share a link, email it, and void (with a reason). A voided bill stays on record."
+      ]
+    },
+    "customers": {
+      "resources": ["customers"],
+      "does": [
+        "View only: each customer’s orders, paid and due amounts, saved addresses and cart. Export to Excel."
+      ]
+    },
+    "carts": {
+      "resources": ["carts"],
+      "does": ["View only: what people have in their carts now and what they added or removed."]
+    },
+    "listPhotos": {
+      "resources": ["listRequests"],
+      "does": [
+        "Lists customers sent as photos. \"Add a chat list\" saves ones from WhatsApp, Viber or Messenger (up to 6 photos).",
+        "Read the photos, match each line to a pack we sell (leave empty if not sold), then \"Mark ready and share\" and send the link back on the same chat."
+      ]
+    },
+    "messages": {
+      "resources": ["contactMessages"],
+      "does": [
+        "Messages sent from the website. Open one, reply by phone, then set its status and a staff note."
+      ]
+    },
+    "reminders": {
+      "resources": ["reminders"],
+      "does": [
+        "People who asked to be reminded, with their phone and language. Export the list to Excel."
+      ]
+    },
+    "customerReturns": {
+      "resources": ["salesReturns"],
+      "does": [
+        "\"Record a customer return\": choose the order, what came back and how many, the reason, back on the shelf or write off, and any money paid back.",
+        "The book icon on a row shows the whole return. A recorded return cannot be edited."
+      ]
+    },
+    "returnRequests": {
+      "resources": ["returnRequests"],
+      "does": [
+        "Buyers asking to send back a delivered order within the return window. Approve or decline, then record the approved one as a customer return."
+      ]
+    },
+    "purchaseReturns": {
+      "resources": ["purchaseReturns"],
+      "does": [
+        "\"Return goods\": send goods back to the supplier. Stock goes down and so does what the shop owes."
+      ]
+    },
+    "money": {
+      "resources": ["moneyAccounts", "moneyTransfer", "moneyAdjustment", "dayClosing"],
+      "does": [
+        "Every cash drawer, bank account and wallet with its balance. \"Open an account\" adds one; an account is never deleted.",
+        "\"Payment methods\" sets which account each way of paying goes into. \"Bank transfer\" moves money between accounts.",
+        "On a row: the book (every line with running balance, printable), Close the day (count the cash; differences are recorded), Correct the balance (say why), and the merchant QR photo."
+      ]
+    },
+    "expenses": {
+      "resources": ["expenses", "voidExpense"],
+      "does": [
+        "\"Record an expense\": date, kind, paid from which account, amount, VAT, payee and receipt photo.",
+        "An expense is not edited or deleted: Void it with a reason and record it again."
+      ]
+    },
+    "expenseCategories": {
+      "resources": ["expenseCategories"],
+      "does": ["Kinds of expense such as rent and electricity. Switch one off instead of deleting."]
+    },
+    "allReports": {
+      "resources": [],
+      "does": [
+        "One page listing every report and printable list you may open. Press one to go to it."
+      ]
+    },
+    "analysis": {
+      "resources": [],
+      "does": [
+        "Sales, cost and profit by item, category, kit, customer, staff or branch, and expenses by kind. \"Sales less cost\" includes VAT, so it differs from Profit and loss when the shop is VAT registered.",
+        "Choose the dates or fiscal year, press Show, then Download Excel or Print / PDF."
+      ]
+    },
+    "reports": {
+      "resources": [],
+      "does": [
+        "What sold, by item: quantity and amount.",
+        "Choose the dates or fiscal year, press Show, then Download Excel or Print / PDF."
+      ]
+    },
+    "salesBook": {
+      "resources": [],
+      "does": [
+        "Every bill issued with taxable, exempt and VAT amounts, for the accounts and tax.",
+        "Choose the dates or fiscal year, press Show, then Download Excel or Print / PDF."
+      ]
+    },
+    "vat": {
+      "resources": [],
+      "does": [
+        "VAT collected on sales and paid on purchases and expenses, month by month, and what is due.",
+        "Choose the dates or fiscal year, press Show, then Download Excel or Print / PDF."
+      ]
+    },
+    "dayBook": {
+      "resources": [],
+      "does": [
+        "Money received and refunded, day by day and by way of paying.",
+        "Choose the dates or fiscal year, press Show, then Download Excel or Print / PDF."
+      ]
+    },
+    "receivables": {
+      "resources": [],
+      "does": [
+        "Orders with money still owed to the shop, and refunds the shop still owes, with how long each has waited.",
+        "Choose the dates or fiscal year, press Show, then Download Excel or Print / PDF."
+      ]
+    },
+    "profitAndLoss": {
+      "resources": [],
+      "does": [
+        "Sales minus cost of goods, expenses and damage: what the shop earned or lost.",
+        "Choose the dates or fiscal year, press Show, then Download Excel or Print / PDF."
+      ]
+    },
+    "purchaseBook": {
+      "resources": [],
+      "does": [
+        "Every posted purchase bill with its VAT.",
+        "Choose the dates or fiscal year, press Show, then Download Excel or Print / PDF."
+      ]
+    },
+    "supplierStatement": {
+      "resources": [],
+      "does": [
+        "Choose a supplier to see what was bought, paid and returned, and what is still owed.",
+        "Choose the dates or fiscal year, press Show, then Download Excel or Print / PDF."
+      ]
+    },
+    "searchTerms": {
+      "resources": [],
+      "does": [
+        "What customers searched for on the website. Searches with no result show what to add to the shop.",
+        "Choose the dates or fiscal year, press Show, then Download Excel or Print / PDF."
+      ]
+    },
+    "offers": {
+      "resources": ["offers"],
+      "does": [
+        "\"Add an offer\" in three steps: when it runs, the price, and what it covers (everything, groups, categories, items, packs or kits, with exceptions)."
+      ]
+    },
+    "discounts": {
+      "resources": ["discounts"],
+      "does": [
+        "Coupon codes and discounts that apply by themselves on an order, with limits and dates. Item and kit prices are set with Offers instead."
+      ]
+    },
+    "pandits": {
+      "resources": ["pandits"],
+      "does": [
+        "Pandits and Jyotish with referral codes. A customer entering a code earns them a commission; orders and sales brought are counted. \"Arrange order\" sets the website order."
+      ]
+    },
+    "content": {
+      "resources": ["faqs"],
+      "does": ["Questions and answers shown on the website help page."]
+    },
+    "menus": {
+      "resources": ["menuItems"],
+      "does": [
+        "The website’s menu links: name, address, icon, hover text and highlight. \"Arrange order\" sets their order."
+      ]
+    },
+    "articles": {
+      "resources": ["articles", "articleStatus", "articleCheck"],
+      "does": [
+        "Write guides and blog posts in both languages. Row icons publish or unpublish and mark a text as checked."
+      ]
+    },
+    "banners": {
+      "resources": ["banners"],
+      "does": ["The big home page photos: image, heading, link, place, and the dates they show."]
+    },
+    "homeSections": {
+      "resources": ["homeSections"],
+      "does": ["Hand-picked rows of items or kits for the home page, with their titles and dates."]
+    },
+    "siteDisplay": {
+      "resources": [],
+      "does": [
+        "Choose which kits and pujas show in the hero, on the home page and on the other pages, in what order and how many. An empty place keeps its automatic order.",
+        "\"Home page blocks\": drag to reorder and use the switch to hide a block. The website follows at once."
+      ]
+    },
+    "stories": {
+      "resources": ["stories"],
+      "does": ["Video and written stories shown on the website; arrange their order."]
+    },
+    "reviews": {
+      "resources": ["reviews"],
+      "does": [
+        "Customer reviews: publish the good ones, hide the wrong ones. They cannot be created or deleted here."
+      ]
+    },
+    "questions": {
+      "resources": ["questions"],
+      "does": ["Shoppers’ questions about items. Write an answer to show it on the product page."]
+    },
+    "media": {
+      "resources": [],
+      "does": [
+        "Every uploaded image. \"Upload images\" (JPEG, PNG, WebP, AVIF, up to 10 MB), copy an image’s address, and write its alt text (what it shows)."
+      ]
+    },
+    "settings": {
+      "resources": ["taxClasses"],
+      "does": [
+        "VAT classes and rates. \"New rate\" sets a rate from a date; earlier bills keep theirs."
+      ]
+    },
+    "deliveryZones": {
+      "resources": ["deliveryZones"],
+      "does": ["Delivery areas with fee, free-above amount and express fee. Arrange their order."]
+    },
+    "deliverySlots": {
+      "resources": ["deliverySlots"],
+      "does": ["The delivery times customers can choose."]
+    },
+    "shopSettings": {
+      "resources": ["shopSettings"],
+      "does": [
+        "VAT and rounding, discount limits, payment time, cash on delivery, order emails, popular searches and the admin language. Change and press Save."
+      ]
+    },
+    "businessProfile": {
+      "resources": ["businessProfile"],
+      "does": [
+        "Name, PAN, address, chat numbers and opening hours printed on bills and shown on the website."
+      ]
+    },
+    "branches": {
+      "resources": ["branches", "staffBranches"],
+      "does": [
+        "\"Open a branch\" adds a shop with its own stock, orders and bill prefix. A branch is never deleted; one branch is the online one."
+      ]
+    },
+    "sidebarMenus": {
+      "resources": [],
+      "does": [
+        "Tick which menu entries each role sees, then Save. It only tidies the menu; permissions are set in Roles."
+      ]
+    },
+    "dataTools": {
+      "resources": [],
+      "does": [
+        "Upload the master .xlsx dataset (safe to import again), and rebuild the search index after a large import."
+      ]
+    },
+    "staff": {
+      "resources": ["users", "staffBranches"],
+      "does": [
+        "\"Add a staff account\" with name, email, password and roles. Row icons: branches, unlock sign-in, reset password. An account is disabled, not deleted."
+      ]
+    },
+    "roles": {
+      "resources": [],
+      "does": [
+        "Pick a role, tick what it may see, add/change, delete and do, then Save; it applies at once. \"New role\" can copy an existing one. Restore default or delete a role nobody holds. Super admin cannot be changed."
+      ]
+    },
+    "rules": {
+      "resources": [],
+      "does": [
+        "Two-step sign-in per role, password length, captcha and lock limits, return window, cart and link lifetimes, notification keeping, and the promises the website shows (reply minutes, courier days, express hours).",
+        "Each box says its allowed range. Saving applies to everyone at once."
+      ]
+    },
+    "activity": {
+      "resources": ["activity"],
+      "does": [
+        "Who did what and when. The eye icon shows the details of one entry. Nothing here can be changed."
+      ]
+    },
+    "dataReset": {
+      "resources": [],
+      "does": [
+        "Testing only, super admin only: deletes items, kits, stock, orders, bills and more in one go. It cannot be undone. Never use it on the real shop."
+      ]
+    }
+  },
+  "fields": {
+    "memberCount": "How many things were put in this group itself",
+    "children": "Groups inside this one",
+    "parents": "The group this one sits in",
+    "totalCount": "Count including the groups inside",
+    "onSaleCount": "How many of them are on sale now",
+    "itemCount": "How many items it has",
+    "brandCount": "How many brands the company has",
+    "values": "The values of this kind, such as white or black",
+    "owed": "What the shop still has to pay them",
+    "romanized": "The mantra written in Latin letters",
+    "variants": "The sizes and quantities it is sold in",
+    "fromPrice": "The lowest selling price",
+    "item": "The item this belongs to",
+    "purpose": "What it is used for; customers read it",
+    "shortDescription": "A line or two shown in lists",
+    "alternative": "What to take if this is not available",
+    "howToUse": "How it is used",
+    "inStock": "Whether there is stock now",
+    "options": "Its colour, size or other difference",
+    "noteNe": "A note in Nepali",
+    "noteEn": "A note in English",
+    "kit": "The kit it was made for",
+    "packages": "Basic, Standard and Premium lists",
+    "kitCount": "How many kits use it",
+    "billDay": "The date of the bill",
+    "lines": "How many item lines it has",
+    "total": "The whole amount",
+    "status": "Where it stands now",
+    "product": "The item",
+    "onHand": "How many are on the shelf",
+    "reserved": "Held for orders or carts",
+    "available": "Whether it can be sold now",
+    "updatedAt": "When it last changed",
+    "sellPrice": "The selling price",
+    "quantityValue": "How much the puja needs",
+    "offers": "Offers that reach it",
+    "items": "The items inside",
+    "salePrice": "The price it sells at",
+    "isAvailable": "Whether it can be sold from stock",
+    "variantId": "The exact size or colour",
+    "lineTotal": "Price times quantity",
+    "number": "Its number",
+    "customer": "Who bought",
+    "createdAt": "When it was made",
+    "channel": "Where it came from: website, counter or chat",
+    "paymentPlan": "How it is to be paid",
+    "method": "The way of paying",
+    "orderNumber": "The order it belongs to",
+    "issuedOn": "The date the bill was issued",
+    "buyer": "The name on the bill",
+    "vatTotal": "VAT in it",
+    "payableTotal": "What had to be paid",
+    "orderCount": "How many orders they made",
+    "paidTotal": "What they have paid",
+    "dueTotal": "What they still owe",
+    "lastOrderAt": "Their latest order",
+    "members": "Whose cart it is",
+    "subtotal": "Value before delivery and discounts",
+    "isShared": "Whether the cart was shared by a link",
+    "photos": "The photos sent",
+    "puja": "The puja it is for",
+    "message": "What they wrote",
+    "language": "The language to use with them",
+    "displayNumber": "The return’s number",
+    "creditTotal": "The amount credited for it",
+    "contact": "How to reach them",
+    "returnDay": "The date goods were sent back",
+    "branch": "Which shop",
+    "balance": "Money in the account now",
+    "when": "The time it runs",
+    "prices": "The price it gives",
+    "targets": "What it covers",
+    "timesUsed": "How often it was used",
+    "customerDiscountPercent": "Discount for the customer who uses the code",
+    "ordersBrought": "Orders that used their code",
+    "salesBrought": "Sales from those orders",
+    "customerDiscountKind": "Whether the discount is a percent or an amount",
+    "verificationStatus": "Whether someone checked the text",
+    "placement": "Where on the website it shows",
+    "rating": "Stars given",
+    "authorName": "Who wrote it",
+    "answer": "The shop’s answer",
+    "rates": "VAT percentages with their start dates",
+    "totalRounding": "Round the amount the buyer pays",
+    "discountStacking": "Whether discounts add up",
+    "unlistedAreaDelivery": "What to do for an address outside the areas",
+    "staffCount": "Staff working there",
+    "lastLoginAt": "The last time they signed in",
+    "occurredAt": "When it happened",
+    "actor": "Who did it",
+    "action": "What was done",
+    "entityType": "What it was done to",
+    "outcome": "Whether it worked"
+  }
+}
