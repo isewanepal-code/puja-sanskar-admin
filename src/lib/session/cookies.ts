@@ -16,6 +16,9 @@ export const BRANCH_COOKIE = `${prefix}_branch`;
 // and the API, if this server allows it, lets in-use things be deleted.
 export const TEST_MODE_COOKIE = `${prefix}_test_mode`;
 
+// Read by the panel layout on the server, so the page opens the way it was left.
+export const SIDEBAR_COOKIE = 'admin-sidebar';
+
 export const cookieOptions = (expires: Date) => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',

@@ -40,6 +40,7 @@ type HeaderBarProps = {
   testModeLocked?: boolean;
   // The language for staff who have not picked one (the shop's setting).
   defaultLanguage?: 'en' | 'ne';
+  languagePicked?: boolean;
 };
 
 const initials = (name: string) =>
@@ -60,6 +61,7 @@ export function HeaderBar({
   testMode = false,
   testModeLocked = false,
   defaultLanguage = 'en',
+  languagePicked = true,
 }: HeaderBarProps) {
   const t = useTranslations('panel');
   const router = useRouter();
@@ -110,7 +112,7 @@ export function HeaderBar({
           <GlobalSearch permissions={staff.permissions} />
         </div>
         <div className="flex shrink-0 items-center gap-0.5 sm:gap-2 md:gap-3">
-          <LanguageSwitch defaultLanguage={defaultLanguage} />
+          <LanguageSwitch defaultLanguage={defaultLanguage} picked={languagePicked} />
           <div className="hidden xl:block">
             <TestModeSwitch initialOn={testMode} locked={testModeLocked} />
           </div>

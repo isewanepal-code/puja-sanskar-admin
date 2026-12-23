@@ -63,6 +63,7 @@ export default async function PanelLayout({ children, params }: LayoutProps<'/[l
           testMode={testMode}
           testModeLocked={serverEnv.TEST_MODE_ALWAYS}
           defaultLanguage={defaultLanguage}
+          languagePicked={jar.has('NEXT_LOCALE')}
         />
         <main className="min-w-0 flex-1 p-4 md:p-8">
           <AccessProvider routes={accessMap} permissions={me.permissions}>

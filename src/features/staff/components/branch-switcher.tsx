@@ -8,18 +8,12 @@ import { useState } from 'react';
 import { SearchSelect } from '@/components/controls';
 import { Icon } from '@/components/icons';
 import { request, type Schema } from '@/lib/api';
-import { BRANCH_COOKIE } from '@/lib/session/cookies';
+import { savePreference } from '@/lib/preferences';
 
 type Branch = Schema<'BranchResponse'>;
 
 // The choice that reads across every branch the user may see.
 const ALL = '*';
-
-const remember = (code: string) => {
-  document.cookie = code
-    ? `${BRANCH_COOKIE}=${code}; path=/; max-age=31536000; samesite=lax`
-    : `${BRANCH_COOKIE}=; path=/; max-age=0; samesite=lax`;
-};
 
 // The branch every screen works in; "every branch" reads across all the user may see.
 export function BranchSwitcher({ current }: { current: string }) {
@@ -34,9 +28,16 @@ export function BranchSwitcher({ current }: { current: string }) {
   });
   const list = branches.data ?? [];
 
-  const choose = (code: string) => {
+  const choose = async (code: string) => {
+    const before = chosen;
     setChosen(code);
-    remember(code);
+    try {
+      // Stored first: every request after this one carries the new branch.
+      await savePreference('branch', code);
+    } catch {
+      setChosen(before);
+      return;
+    }
     // Every list and figure belongs to a branch: read them all again.
     void queryClient.invalidateQueries();
     router.refresh();
@@ -66,7 +67,7 @@ export function BranchSwitcher({ current }: { current: string }) {
             detail: branch.servesOnline ? t('online') : undefined,
           })),
         ]}
-        onChange={(value) => choose(value === ALL ? '' : String(value))}
+        onChange={(value) => void choose(value === ALL ? '' : String(value))}
         aria-label={t('branch')}
         className="h-7 min-w-44 font-medium"
       />

@@ -2,7 +2,7 @@
 
 import { createContext, use, useState, type ReactNode } from 'react';
 
-import { SIDEBAR_COOKIE } from '../sidebar-cookie';
+import { savePreference } from '@/lib/preferences';
 
 type Panel = {
   // Desktop: the sidebar shrinks to its icons.
@@ -35,8 +35,9 @@ export function PanelShell({ initialCollapsed, children }: PanelShellProps) {
       return;
     }
     const next = !collapsed;
-    document.cookie = `${SIDEBAR_COOKIE}=${next ? 'collapsed' : 'open'}; path=/; max-age=31536000; samesite=lax`;
     setCollapsed(next);
+    // Remembered by the server; the sidebar has already moved, so a failure only forgets it.
+    void savePreference('sidebar', next ? 'collapsed' : 'open').catch(() => undefined);
   };
 
   return (

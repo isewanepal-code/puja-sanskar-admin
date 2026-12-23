@@ -7,14 +7,8 @@ import { useState } from 'react';
 
 import { Icon } from '@/components/icons';
 import { useTestMode } from '@/hooks/use-test-mode';
-import { TEST_MODE_COOKIE } from '@/lib/session/cookies';
+import { savePreference } from '@/lib/preferences';
 import { cn } from '@/lib/utils';
-
-const remember = (on: boolean) => {
-  document.cookie = on
-    ? `${TEST_MODE_COOKIE}=on; path=/; max-age=31536000; samesite=lax`
-    : `${TEST_MODE_COOKIE}=; path=/; max-age=0; samesite=lax`;
-};
 
 // Staging or Production, in the header. On a staging server staff may switch to Staging: then
 // anything (items, bills, stock) can be deleted even when it is used. Production works as always,
@@ -33,9 +27,15 @@ export function TestModeSwitch({
   const state = useTestMode();
   const [on, setOn] = useState(initialOn);
 
-  const choose = (next: boolean) => {
+  const choose = async (next: boolean) => {
+    const before = on;
     setOn(next);
-    remember(next);
+    try {
+      await savePreference('testMode', next ? 'on' : '');
+    } catch {
+      setOn(before);
+      return;
+    }
     // Every delete check and list may differ now.
     void queryClient.invalidateQueries();
     router.refresh();
@@ -80,7 +80,7 @@ export function TestModeSwitch({
         type="button"
         role="radio"
         aria-checked={active}
-        onClick={() => choose(true)}
+        onClick={() => void choose(true)}
         className={cn(
           button,
           active ? 'bg-warning text-[#4a2a1c]' : 'text-muted-foreground hover:bg-muted',
@@ -92,7 +92,7 @@ export function TestModeSwitch({
         type="button"
         role="radio"
         aria-checked={!active}
-        onClick={() => choose(false)}
+        onClick={() => void choose(false)}
         className={cn(
           button,
           !active ? 'bg-success text-white' : 'text-muted-foreground hover:bg-muted',
