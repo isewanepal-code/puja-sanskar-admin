@@ -993,6 +993,10 @@
           "Where you deliver, the fee, and the times a customer can pick."
         ],
         ["Branches", "Each shop with its own stock and orders."],
+        [
+          "Integrations (super admin)",
+          "Where email sending (mail server, from address, user, password) and the WhatsApp and Messenger tokens are set, instead of in the server's files. Passwords and tokens are stored encrypted and never shown again; leave a box empty to keep it, or press \"Use the server's value\" to go back to the server's own. \"Send test\" mails the settings in force. Changes apply within half a minute."
+        ],
         ["Sidebar menus", "Hide menu entries for a role. It only tidies the menu."],
         [
           "Data tools / Clear data",

@@ -927,6 +927,63 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/admin/integrations': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Settings for mail and chat
+     * @description Each setting says whether it is set and where it comes from (the panel or the server). A secret is never returned.
+     */
+    get: operations['AdminIntegrationsController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/integrations/{key}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Change the settings of one service
+     * @description Applies within half a minute on every copy of the server. Secrets are stored encrypted.
+     */
+    put: operations['AdminIntegrationsController_save'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/integrations/mail/test': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Send a test email with the mail settings in force */
+    post: operations['AdminIntegrationsController_testMail'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/site-texts': {
     parameters: {
       query?: never;
@@ -8457,6 +8514,49 @@ export interface components {
        *     ]
        */
       hidden: string[];
+    };
+    IntegrationFieldResponse: {
+      /** @example host */
+      key: string;
+      /** @enum {string} */
+      kind: 'text' | 'number' | 'boolean' | 'select';
+      /** @description A secret is shown as set or not, never its value */
+      secret: boolean;
+      options: string[] | null;
+      /** @description Null for a secret */
+      value: string | null;
+      isSet: boolean;
+      /**
+       * @description Where the value in force comes from
+       * @enum {string}
+       */
+      source: 'panel' | 'environment' | 'none';
+    };
+    IntegrationResponse: {
+      /** @enum {string} */
+      key: 'mail' | 'chat';
+      fields: components['schemas']['IntegrationFieldResponse'][];
+    };
+    SaveIntegrationDto: {
+      /**
+       * @description Settings by name. A name left out keeps its value; "" or null clears it so the environment is used again. A secret is never sent back.
+       * @example {
+       *       "host": "smtp.example.com",
+       *       "port": 587,
+       *       "password": "new-secret"
+       *     }
+       */
+      values: {
+        [key: string]: unknown;
+      };
+    };
+    TestMailResponse: {
+      sent: boolean;
+      error: string | null;
+    };
+    TestMailDto: {
+      /** @example owner@example.com */
+      to: string;
     };
     SiteTextsResponse: {
       /** @description Changed texts by message key, English */
@@ -22734,6 +22834,154 @@ export interface operations {
             /** @example Request successful */
             message: string;
             data: components['schemas']['AdminMenusResponse'];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminIntegrationsController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['IntegrationResponse'][];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminIntegrationsController_save: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        key: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SaveIntegrationDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['IntegrationResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminIntegrationsController_testMail: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['TestMailDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['TestMailResponse'];
           };
         };
       };

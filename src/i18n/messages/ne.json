@@ -114,7 +114,8 @@
       "siteDisplay": "साइटमा देखाउने",
       "rules": "नियमहरू",
       "allReports": "सबै रिपोर्ट",
-      "analysis": "बिक्री विश्लेषण"
+      "analysis": "बिक्री विश्लेषण",
+      "integrations": "एकीकरण (Integrations)"
     },
     "menu": "एडमिन खण्डहरू",
     "signOut": "साइन आउट",
@@ -229,7 +230,8 @@
       "siteDisplay": "हिरो, होम पेज र अरू पेजमा देखाउने किट र पूजा छान्ने, क्रम मिलाउने र लुकाउने।",
       "rules": "साइन इन सुरक्षा, अनिवार्य 2-step र समयसीमा।",
       "allReports": "सबै रिपोर्ट र सूची एकै ठाउँमा, प्रिन्ट वा PDF गर्न।",
-      "analysis": "सामान, category, किट, ग्राहक, कर्मचारी वा शाखा अनुसार बिक्री, लागत र नाफा; प्रकार अनुसार खर्च।"
+      "analysis": "सामान, category, किट, ग्राहक, कर्मचारी वा शाखा अनुसार बिक्री, लागत र नाफा; प्रकार अनुसार खर्च।",
+      "integrations": "मेल र च्याट सेटिङ: इमेल पठाउने, WhatsApp र Messenger। गोप्य कुरा encrypt गरेर राखिन्छ।"
     },
     "sectionHint": {
       "dashboard": "आजको सारांश",
@@ -4650,7 +4652,8 @@
       "questions": "प्रश्नोत्तर",
       "returnRequests": "फिर्ताको अनुरोध",
       "stockAlerts": "स्टक अलर्ट",
-      "siteDisplay": "साइटमा देखाउने"
+      "siteDisplay": "साइटमा देखाउने",
+      "integrations": "एकीकरण (Integrations)"
     },
     "open": "खोज",
     "pageGroups": {
@@ -4715,7 +4718,8 @@
       "returnRequests": "फिर्ता",
       "stockAlerts": "स्टक",
       "siteDisplay": "वेबसाइट",
-      "socialSale": "बिक्री"
+      "socialSale": "बिक्री",
+      "integrations": "एकीकरण (Integrations)"
     },
     "placeholder": "पेज, सामान, किट, पूजा, अर्डर खोज्नुहोस्…",
     "hint": "जे पनि खोज्नुहोस्",
@@ -6067,5 +6071,58 @@
     "phone": "फोन",
     "channels": "कहाँबाट किने",
     "lastOrder": "अन्तिम अर्डर"
+  },
+  "integrations": {
+    "title": "एकीकरण (Integrations)",
+    "note": "बाहिरी सेवाका सेटिङ, सर्भरका फाइलमा होइन यहीँ राखिन्छन्। खाली छोडेको कुराले सर्भरकै मान प्रयोग गर्छ। गोप्य कुरा encrypt गरेर राखिन्छ र फेरि देखाइँदैन। परिवर्तन आधा मिनेटभित्र लागू हुन्छ।",
+    "services": {
+      "mail": {
+        "title": "इमेल",
+        "note": "पसलले इमेल कसरी पठाउँछ: साइन-अप लिंक, पासवर्ड रिसेट र अर्डरका इमेल।"
+      },
+      "chat": {
+        "title": "WhatsApp र Messenger",
+        "note": "ग्राहकका च्याट सूची भित्र आउन र पसलले जवाफ दिन। token नभएको च्यानल हातैले चल्छ।"
+      }
+    },
+    "fields": {
+      "mail": {
+        "transport": "पठाउने तरिका",
+        "from": "पठाउने ठेगाना (From)",
+        "host": "मेल सर्भर (host)",
+        "port": "पोर्ट",
+        "secure": "सुरक्षित जडान (SSL/TLS)",
+        "user": "प्रयोगकर्ता नाम",
+        "password": "पासवर्ड"
+      },
+      "chat": {
+        "graphVersion": "Meta API संस्करण",
+        "whatsappPhoneNumberId": "WhatsApp फोन नम्बर ID",
+        "whatsappToken": "WhatsApp access token",
+        "messengerPageToken": "Messenger page token",
+        "appSecret": "Meta app secret",
+        "verifyToken": "Webhook verify token"
+      }
+    },
+    "options": {
+      "transport": {
+        "smtp": "मेल सर्भर (SMTP)",
+        "log": "नपठाउने (log मा लेख्ने)"
+      }
+    },
+    "sources": {
+      "panel": "यहाँ राखिएको",
+      "environment": "सर्भरबाट",
+      "none": "राखिएको छैन"
+    },
+    "useServer": "सर्भरको मान प्रयोग गर्नुहोस्",
+    "secretKept": "सुरक्षित छ। राख्न खाली छोड्नुहोस्",
+    "test": {
+      "to": "परीक्षण इमेल पठाउने ठेगाना",
+      "send": "परीक्षण पठाउनुहोस्",
+      "sent": "परीक्षण इमेल पठाइयो",
+      "failed": "परीक्षण इमेल पठाउन सकिएन",
+      "saveFirst": "परीक्षण पठाउनु अघि परिवर्तन सेभ गर्नुहोस्।"
+    }
   }
 }

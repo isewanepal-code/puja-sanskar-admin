@@ -82,6 +82,7 @@ export type NavSection = {
     | 'deliverySlots'
     | 'shopSettings'
     | 'businessProfile'
+    | 'integrations'
     | 'branches'
     | 'sidebarMenus'
     | 'dataTools'
@@ -408,6 +409,12 @@ export const navigation: NavGroup[] = [
         href: routes.businessProfile(),
         icon: 'book',
         permission: 'settings:manage',
+      },
+      {
+        key: 'integrations',
+        href: routes.integrations(),
+        icon: 'lock',
+        permission: 'roles:manage',
       },
       { key: 'branches', href: routes.branches(), icon: 'store', permission: 'settings:manage' },
       {

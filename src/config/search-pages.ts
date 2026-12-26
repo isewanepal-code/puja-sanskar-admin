@@ -102,6 +102,12 @@ export const searchPages: SearchPage[] = [
     'pan address bill header phone mobile number whatsapp messenger viber qr contact call फोन नम्बर',
     'settings:manage',
   ),
+  page(
+    'integrations',
+    'integrations',
+    'email smtp mail whatsapp messenger meta token secret api settings connect',
+    'roles:manage',
+  ),
   page('branches', 'branches', 'stores', 'settings:manage'),
   page('staff', 'staff', 'users roles team', 'users:read'),
   page('roles', 'roles', 'permissions access role content only', 'users:read'),

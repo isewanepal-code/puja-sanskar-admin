@@ -245,7 +245,8 @@
       "siteDisplay": "Site display",
       "rules": "Rules",
       "allReports": "All reports",
-      "analysis": "Sales analysis"
+      "analysis": "Sales analysis",
+      "integrations": "Integrations"
     },
     "changePassword": "Change password",
     "groups": {
@@ -358,7 +359,8 @@
       "siteDisplay": "Choose, order and hide the kits and pujas shown in the hero, on the home page and on the other pages.",
       "rules": "Sign-in safety, required two-step and time limits.",
       "allReports": "Every report and list in one place, to print or save as PDF.",
-      "analysis": "Sales, cost and profit by item, category, kit, customer, staff or branch, and expenses by kind."
+      "analysis": "Sales, cost and profit by item, category, kit, customer, staff or branch, and expenses by kind.",
+      "integrations": "Mail and chat settings: email sending, WhatsApp and Messenger. Secrets are stored encrypted."
     },
     "sectionHint": {
       "dashboard": "Today's summary",
@@ -4168,7 +4170,8 @@
       "questions": "Questions",
       "returnRequests": "Return requests",
       "stockAlerts": "Stock alerts",
-      "siteDisplay": "Site display"
+      "siteDisplay": "Site display",
+      "integrations": "Integrations"
     },
     "pageGroups": {
       "dashboard": "Overview",
@@ -4232,7 +4235,8 @@
       "returnRequests": "Returns",
       "stockAlerts": "Stock",
       "siteDisplay": "Website",
-      "socialSale": "Sell"
+      "socialSale": "Sell",
+      "integrations": "Integrations"
     }
   },
   "kitPrice": {
@@ -6235,5 +6239,58 @@
     "phone": "Phone",
     "channels": "Bought through",
     "lastOrder": "Last order"
+  },
+  "integrations": {
+    "title": "Integrations",
+    "note": "Settings for outside services, kept here instead of in the server's files. Anything left empty uses the server's own value. Secrets are stored encrypted and are never shown again. Changes apply within half a minute.",
+    "services": {
+      "mail": {
+        "title": "Email",
+        "note": "How the shop sends email: sign-up links, password resets and order emails."
+      },
+      "chat": {
+        "title": "WhatsApp and Messenger",
+        "note": "Lets customers' chat lists come in and the shop reply. A channel with no token stays manual."
+      }
+    },
+    "fields": {
+      "mail": {
+        "transport": "Send with",
+        "from": "From address",
+        "host": "Mail server (host)",
+        "port": "Port",
+        "secure": "Secure connection (SSL/TLS)",
+        "user": "User name",
+        "password": "Password"
+      },
+      "chat": {
+        "graphVersion": "Meta API version",
+        "whatsappPhoneNumberId": "WhatsApp phone number ID",
+        "whatsappToken": "WhatsApp access token",
+        "messengerPageToken": "Messenger page token",
+        "appSecret": "Meta app secret",
+        "verifyToken": "Webhook verify token"
+      }
+    },
+    "options": {
+      "transport": {
+        "smtp": "Mail server (SMTP)",
+        "log": "Do not send (write to the log)"
+      }
+    },
+    "sources": {
+      "panel": "Set here",
+      "environment": "From the server",
+      "none": "Not set"
+    },
+    "useServer": "Use the server's value",
+    "secretKept": "Saved. Leave empty to keep it",
+    "test": {
+      "to": "Send a test email to",
+      "send": "Send test",
+      "sent": "Test email sent",
+      "failed": "The test email could not be sent",
+      "saveFirst": "Save your changes before sending a test."
+    }
   }
 }

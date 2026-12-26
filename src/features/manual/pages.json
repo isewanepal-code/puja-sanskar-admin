@@ -548,6 +548,12 @@
       "does": [
         "Testing only, super admin only: deletes items, kits, stock, orders, bills and more in one go. It cannot be undone. Never use it on the real shop."
       ]
+    },
+    "integrations": {
+      "resources": [],
+      "does": [
+        "Where the super admin sets how the shop sends email (mail server, from address, user, password) and the WhatsApp and Messenger tokens. Secrets are stored encrypted and never shown again; a field left empty uses the server's own value. \"Send test\" mails the settings in force to an address you give."
+      ]
     }
   },
   "fields": {

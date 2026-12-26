@@ -96,6 +96,7 @@ export const routes = {
   deliverySlots: () => '/settings/delivery-slots',
   shopSettings: () => '/settings/shop',
   businessProfile: () => '/settings/business',
+  integrations: () => '/settings/integrations',
   branches: () => '/settings/branches',
   sidebarMenus: () => '/settings/menus',
 
