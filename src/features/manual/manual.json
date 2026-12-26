@@ -963,7 +963,10 @@
           "Site display",
           "Which kits and pujas show in the hero, on the home page and on other pages, in what order, how many and how fast the hero moves. An empty place keeps its own order."
         ],
-        ["FAQs / Articles / Stories", "Questions with answers, guides and pages, stories."],
+        [
+          "FAQs / Articles / Stories",
+          "Questions with answers, guides, blog posts and pages, stories. Published guides appear at /guides and posts at /blog on the website, newest first, and join the sitemap by themselves; with none published the list says so and is kept out of search."
+        ],
         ["Images", "Every uploaded picture."]
       ],
       "steps": [
