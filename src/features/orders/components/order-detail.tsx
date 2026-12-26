@@ -103,6 +103,14 @@ export async function OrderDetail({ params }: Pick<PageProps<'/[locale]/orders/[
             <h2 className="mb-1 font-semibold">{t('detail.customer')}</h2>
             <div>{order.contactName ?? person?.fullName ?? t('detail.guest')}</div>
             {order.contactPhone ? <div>{order.contactPhone}</div> : null}
+            {order.contactPhone ? (
+              <Link
+                href={routes.customerProfile(order.contactPhone)}
+                className="mt-1 inline-block text-sm text-primary hover:underline"
+              >
+                {t('detail.fullProfile')}
+              </Link>
+            ) : null}
             {person?.email ? <div className="text-muted-foreground">{person.email}</div> : null}
           </section>
 

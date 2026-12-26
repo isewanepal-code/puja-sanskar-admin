@@ -1,3 +1,4 @@
+export { CustomerProfileScreen } from './components/customer-profile';
 export {
   CartsScreen,
   CustomersScreen,

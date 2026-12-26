@@ -1736,7 +1736,8 @@
       "note": "टिप्पणी",
       "history": "इतिहास",
       "by": "{name} द्वारा",
-      "cancelReason": "रद्द: {reason}"
+      "cancelReason": "रद्द: {reason}",
+      "fullProfile": "पूरा प्रोफाइल र सबै अर्डर"
     }
   },
   "pujas": {
@@ -5334,7 +5335,8 @@
     "noAddresses": "सेभ गरिएको ठेगाना छैन।",
     "loading": "लोड हुँदैछ",
     "cart": "कार्ट",
-    "cartTitle": "कार्ट · {total}"
+    "cartTitle": "कार्ट · {total}",
+    "fullProfile": "पूरा प्रोफाइल र सबै अर्डर"
   },
   "datePicker": {
     "choose": "मिति छान्नुहोस्",
@@ -6017,6 +6019,53 @@
       "PHONE": "फोन कल",
       "OTHER": "अन्य"
     },
-    "filter": "सबै प्लेटफर्म"
+    "filter": "सबै प्लेटफर्म",
+    "fullProfile": "पूरा प्रोफाइल"
+  },
+  "customerProfile": {
+    "title": "ग्राहकको प्रोफाइल",
+    "notFound": "यो फोनको कुनै ग्राहक छैन",
+    "siteAccount": "साइट खाता",
+    "registered": "{date} मा दर्ता",
+    "orders": "अर्डर",
+    "spent": "जम्मा किनमेल",
+    "paid": "तिरेको",
+    "due": "बाँकी",
+    "average": "औसत अर्डर",
+    "customerSince": "ग्राहक भएको",
+    "last": "अन्तिम अर्डर {date}",
+    "cancelled": "{count} रद्द",
+    "topItems": "सबैभन्दा धेरै किनेका सामान",
+    "topKits": "सबैभन्दा धेरै किनेका किट",
+    "addresses": "दिएका ठेगाना",
+    "times": "{count, plural, one {# पटक} other {# पटक}}",
+    "history": "सबै अर्डर ({count})",
+    "items": "सामान",
+    "kit": "किट",
+    "subtotal": "उप-जम्मा",
+    "discount": "छुट",
+    "deliveryFee": "डेलिभरी शुल्क",
+    "payment": "तिरेको",
+    "refund": "फिर्ता",
+    "address": "ठेगाना",
+    "neededBy": "कहिलेसम्म चाहिने",
+    "note": "टिप्पणी",
+    "cancelReason": "किन रद्द",
+    "returns": "{count, plural, one {# फिर्ता दर्ता} other {# फिर्ता दर्ता}}",
+    "enteredBy": "दर्ता गर्ने",
+    "fulfilments": {
+      "DELIVERY": "डेलिभरी",
+      "PICKUP": "पसलबाट लैजाने"
+    },
+    "views": {
+      "accounts": "साइट खाता",
+      "buyers": "अर्डर गर्ने सबै"
+    },
+    "searchBuyers": "नाम वा फोनले खोज्नुहोस्, अनि Enter थिच्नुहोस्",
+    "noBuyers": "अहिलेसम्म कोही छैन",
+    "name": "नाम",
+    "phone": "फोन",
+    "channels": "कहाँबाट किने",
+    "lastOrder": "अन्तिम अर्डर"
   }
 }

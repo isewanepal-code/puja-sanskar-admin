@@ -12,6 +12,8 @@ import { Button, IconButton } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { isApiError, request, type Schema } from '@/lib/api';
 import { formatMoney } from '@/lib/format';
+import { Link } from '@/i18n/navigation';
+import { routes } from '@/lib/routes';
 
 import {
   cartActivityResource,
@@ -25,6 +27,7 @@ import {
   type ListRequest,
 } from '../resources';
 
+import { BuyersScreen } from './buyers-screen';
 import { ListItemsEditor } from './list-items-editor';
 import { RegisterChatList } from './register-chat-list';
 import { LoadingState } from '@/components/feedback';
@@ -34,7 +37,31 @@ type Ready = Schema<'ReadyListResponse'>;
 
 const SORTS = ['NEWEST', 'NAME', 'TOP_PAYING', 'RECENT_ORDER'] as const;
 
+// Site accounts, or everyone who ever ordered (site, counter and chat) by phone.
 export function CustomersScreen() {
+  const tp = useTranslations('customerProfile');
+  const [view, setView] = useState<'accounts' | 'buyers'>('accounts');
+  return (
+    <div className="grid gap-4">
+      <div className="inline-flex w-fit rounded-lg bg-muted p-0.5" role="group">
+        {(['accounts', 'buyers'] as const).map((kind) => (
+          <button
+            key={kind}
+            type="button"
+            aria-pressed={view === kind}
+            onClick={() => setView(kind)}
+            className={`h-8 rounded-md px-4 text-sm font-semibold ${view === kind ? 'bg-card shadow-sm' : 'text-muted-foreground'}`}
+          >
+            {tp(`views.${kind}`)}
+          </button>
+        ))}
+      </div>
+      {view === 'accounts' ? <SiteCustomers /> : <BuyersScreen />}
+    </div>
+  );
+}
+
+function SiteCustomers() {
   const t = useResourceText('customers');
   const ta = useTranslations('customerActions');
   const [sort, setSort] = useState<(typeof SORTS)[number]>('NEWEST');
@@ -72,6 +99,14 @@ export function CustomersScreen() {
         title={open?.fullName ?? ''}
         description={open?.email}
       >
+        {open?.phone ? (
+          <Link
+            href={routes.customerProfile(open.phone)}
+            className="mb-3 inline-block text-sm text-primary hover:underline"
+          >
+            {ta('fullProfile')}
+          </Link>
+        ) : null}
         {detail.data ? (
           <div className="grid gap-4 text-sm">
             <p>

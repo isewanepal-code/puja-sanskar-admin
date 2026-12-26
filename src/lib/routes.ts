@@ -80,6 +80,7 @@ export const routes = {
   stockAlerts: () => '/stock-alerts',
 
   customers: () => '/customers',
+  customerProfile: (phone: string) => `/customers/profile?phone=${encodeURIComponent(phone)}`,
   carts: () => '/customers/carts',
   listPhotos: () => '/customers/lists',
   messages: () => '/customers/messages',

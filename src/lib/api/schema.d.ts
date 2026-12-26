@@ -5576,6 +5576,46 @@ export interface paths {
     patch: operations['AdminSocialSaleController_update'];
     trace?: never;
   };
+  '/api/v1/admin/buyers': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Everyone who ordered
+     * @description One row per phone, whether they bought on the site, at the counter or over chat.
+     */
+    get: operations['AdminCustomerProfileController_buyers'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/customer-profile': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * One customer's whole history by phone
+     * @description Every order with what was bought (items and kits), payments, addresses, favourites and totals.
+     */
+    get: operations['AdminCustomerProfileController_profile'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/admin/store-sales/items': {
     parameters: {
       query?: never;
@@ -16655,6 +16695,184 @@ export interface components {
       landmark?: string | null;
       /** @example Prefers calls after 5pm */
       note?: string | null;
+    };
+    BuyerResponse: {
+      /** @example +9779801234567 */
+      phone: string;
+      name: string;
+      /**
+       * @description Not counting cancelled ones
+       * @example 4
+       */
+      orders: number;
+      /** @example 5200.00 */
+      spent: string;
+      /** Format: date-time */
+      lastOrderAt: string;
+      channels: ('ONLINE' | 'STORE' | 'SOCIAL')[];
+    };
+    ChannelShareResponse: {
+      /** @enum {string} */
+      channel: 'ONLINE' | 'STORE' | 'SOCIAL';
+      /** @example 2 */
+      orders: number;
+      /** @example 1500.00 */
+      spent: string;
+    };
+    ProfileStatsResponse: {
+      /**
+       * @description Not counting cancelled ones
+       * @example 5
+       */
+      orders: number;
+      /** @example 4 */
+      completed: number;
+      /** @example 1 */
+      cancelled: number;
+      /** @example 6500.00 */
+      spent: string;
+      /** @example 6000.00 */
+      paid: string;
+      /** @example 500.00 */
+      due: string;
+      /** @example 1300.00 */
+      average: string;
+      /** Format: date-time */
+      firstOrderAt: string | null;
+      /** Format: date-time */
+      lastOrderAt: string | null;
+      channels: components['schemas']['ChannelShareResponse'][];
+      platforms: (
+        'WHATSAPP' | 'MESSENGER' | 'INSTAGRAM' | 'VIBER' | 'TIKTOK' | 'PHONE' | 'OTHER'
+      )[];
+    };
+    ProfileFavouriteResponse: {
+      key: string;
+      nameEn: string;
+      nameNe: string;
+      label: string | null;
+      /** @example 6 */
+      quantity: string;
+      /**
+       * @description Orders it was in
+       * @example 3
+       */
+      times: number;
+      /** Format: date-time */
+      lastAt: string;
+    };
+    ProfileItemResponse: {
+      sku: string;
+      nameEn: string;
+      nameNe: string;
+      /** @example 50 g */
+      label: string;
+      /** @example 2 */
+      quantity: string;
+      /** @example 120.00 */
+      unitPrice: string;
+      /** @example 240.00 */
+      lineTotal: string;
+    };
+    ProfileKitResponse: {
+      /** @example 1 */
+      bundleNo: number;
+      code: string | null;
+      nameEn: string | null;
+      nameNe: string | null;
+      items: components['schemas']['ProfileItemResponse'][];
+    };
+    ProfilePaymentResponse: {
+      /** @enum {string} */
+      kind: 'RECEIPT' | 'REFUND';
+      /** @example CASH */
+      method: string;
+      /** @example RECORDED */
+      status: string;
+      /** @example 500.00 */
+      amount: string;
+      reference: string | null;
+      /** Format: date-time */
+      paidAt: string;
+    };
+    ProfileOrderResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @example PS-000123 */
+      number: string;
+      /** @enum {string} */
+      channel: 'ONLINE' | 'STORE' | 'SOCIAL';
+      /** @enum {string|null} */
+      socialPlatform:
+        'WHATSAPP' | 'MESSENGER' | 'INSTAGRAM' | 'VIBER' | 'TIKTOK' | 'PHONE' | 'OTHER' | null;
+      /** @example DELIVERY */
+      fulfilment: string;
+      /** @example COMPLETED */
+      status: string;
+      /** Format: date-time */
+      createdAt: string;
+      branchName: string;
+      /** @description Who entered it */
+      staffName: string | null;
+      contactName: string | null;
+      address: string | null;
+      /** Format: date-time */
+      neededBy: string | null;
+      note: string | null;
+      cancelReason: string | null;
+      /** @example 600.00 */
+      subtotal: string;
+      /** @example 0.00 */
+      discount: string;
+      /** @example 100.00 */
+      deliveryFee: string;
+      /** @example 700.00 */
+      total: string;
+      /**
+       * @description Received less refunded
+       * @example 700.00
+       */
+      paid: string;
+      /** @example 0.00 */
+      due: string;
+      /**
+       * @description Customer returns recorded on it
+       * @example 0
+       */
+      returns: number;
+      /** @description Bought on their own */
+      singles: components['schemas']['ProfileItemResponse'][];
+      /** @description Kits, with what was in each */
+      kits: components['schemas']['ProfileKitResponse'][];
+      payments: components['schemas']['ProfilePaymentResponse'][];
+    };
+    CustomerProfileResponse: {
+      /** @example +9779801234567 */
+      phone: string;
+      name: string;
+      email: string | null;
+      /**
+       * Format: uuid
+       * @description Their site account, if any
+       */
+      userId: string | null;
+      /** Format: date-time */
+      registeredAt: string | null;
+      /**
+       * Format: uuid
+       * @description Their chat and phone record, if any
+       */
+      socialCustomerId: string | null;
+      note: string | null;
+      /** @description Every address they gave */
+      addresses: string[];
+      stats: components['schemas']['ProfileStatsResponse'];
+      /** @description Items bought most */
+      topItems: components['schemas']['ProfileFavouriteResponse'][];
+      /** @description Kits bought most */
+      topKits: components['schemas']['ProfileFavouriteResponse'][];
+      /** @description Newest first */
+      orders: components['schemas']['ProfileOrderResponse'][];
     };
     ShelfPackResponse: {
       /** Format: uuid */
@@ -44102,6 +44320,116 @@ export interface operations {
       };
       /** @description NOT_FOUND */
       404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCustomerProfileController_buyers: {
+    parameters: {
+      query?: {
+        /** @description A name, or any part of the phone */
+        q?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['BuyerResponse'][];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCustomerProfileController_profile: {
+    parameters: {
+      query: {
+        /** @description The phone, typed any way */
+        phone: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['CustomerProfileResponse'];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
         headers: {
           [name: string]: unknown;
         };

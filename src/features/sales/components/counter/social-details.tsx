@@ -155,7 +155,15 @@ export function SocialDetails({ social, sale, errors, onSocial, onSale }: Props)
           {known && history.data ? (
             <div className="grid gap-1.5 rounded-lg bg-muted/50 p-3 text-sm">
               <div className="flex justify-between gap-2">
-                <span className="font-medium">{t('history')}</span>
+                <span className="font-medium">
+                  {t('history')}{' '}
+                  <Link
+                    href={routes.customerProfile(known.phone)}
+                    className="text-xs font-normal text-primary hover:underline"
+                  >
+                    {t('fullProfile')}
+                  </Link>
+                </span>
                 <span className="text-xs text-muted-foreground">
                   {t('orderCount', { count: history.data.orderCount })} ·{' '}
                   {formatMoney(history.data.spent, 'en')}

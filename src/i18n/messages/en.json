@@ -733,7 +733,8 @@
       "note": "Note",
       "history": "History",
       "by": "by {name}",
-      "cancelReason": "Cancelled: {reason}"
+      "cancelReason": "Cancelled: {reason}",
+      "fullProfile": "Full profile and every order"
     }
   },
   "forms": {
@@ -3620,7 +3621,8 @@
     "noAddresses": "No saved addresses.",
     "loading": "Loading",
     "cart": "Cart",
-    "cartTitle": "Cart · {total}"
+    "cartTitle": "Cart · {total}",
+    "fullProfile": "Full profile and every order"
   },
   "listPhotos": {
     "fill": "Fill the list",
@@ -6185,6 +6187,53 @@
       "PHONE": "Phone call",
       "OTHER": "Other"
     },
-    "filter": "Every platform"
+    "filter": "Every platform",
+    "fullProfile": "Full profile"
+  },
+  "customerProfile": {
+    "title": "Customer profile",
+    "notFound": "No customer has this phone",
+    "siteAccount": "Site account",
+    "registered": "Registered {date}",
+    "orders": "Orders",
+    "spent": "Bought for",
+    "paid": "Paid",
+    "due": "Due",
+    "average": "Average order",
+    "customerSince": "Customer since",
+    "last": "Last order {date}",
+    "cancelled": "{count} cancelled",
+    "topItems": "Items bought most",
+    "topKits": "Kits bought most",
+    "addresses": "Addresses given",
+    "times": "{count, plural, one {# time} other {# times}}",
+    "history": "Every order ({count})",
+    "items": "Items",
+    "kit": "Kit",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "deliveryFee": "Delivery fee",
+    "payment": "Paid",
+    "refund": "Refunded",
+    "address": "Address",
+    "neededBy": "Needed by",
+    "note": "Note",
+    "cancelReason": "Why cancelled",
+    "returns": "{count, plural, one {# return recorded} other {# returns recorded}}",
+    "enteredBy": "entered by",
+    "fulfilments": {
+      "DELIVERY": "Delivery",
+      "PICKUP": "Pickup"
+    },
+    "views": {
+      "accounts": "Site accounts",
+      "buyers": "Everyone who ordered"
+    },
+    "searchBuyers": "Search by name or phone, then press Enter",
+    "noBuyers": "No one yet",
+    "name": "Name",
+    "phone": "Phone",
+    "channels": "Bought through",
+    "lastOrder": "Last order"
   }
 }
