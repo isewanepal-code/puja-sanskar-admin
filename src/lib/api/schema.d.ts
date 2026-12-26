@@ -16540,10 +16540,10 @@ export interface components {
       /** @example 150 */
       deliveryFee?: string | null;
       /**
-       * @description Calendar date the customer needs it by (YYYY-MM-DD)
-       * @example 2027-01-14
+       * Format: date
+       * @example 2026-11-02
        */
-      neededBy?: Record<string, never>;
+      neededBy?: string | null;
       /** @description A pickup handed over on the spot is completed at once */
       handedOver?: boolean;
       /** @example Wants it before the puja */
