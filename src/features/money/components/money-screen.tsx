@@ -2,6 +2,8 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
+
+import { usePaymentMethods } from '@/features/payment-methods';
 import { useMemo, useState } from 'react';
 
 import { useAllowed } from '@/lib/access';
@@ -34,6 +36,7 @@ type Open =
 function MethodAccounts({ accounts }: { accounts: MoneyAccount[] }) {
   const t = useTranslations('money');
   const tf = useTranslations('forms');
+  const { label: methodLabel } = usePaymentMethods();
   const toast = useToast();
   const queryClient = useQueryClient();
   const methods = useQuery({
@@ -61,7 +64,7 @@ function MethodAccounts({ accounts }: { accounts: MoneyAccount[] }) {
     <div className="grid gap-2">
       {(methods.data ?? []).map((row) => (
         <label key={row.method} className="grid grid-cols-[10rem_1fr] items-center gap-3 text-sm">
-          <span className="font-medium">{t(`methods.${row.method}`)}</span>
+          <span className="font-medium">{methodLabel(row.method)}</span>
           <SearchSelect
             value={row.accountId ?? ''}
             required

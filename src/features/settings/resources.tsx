@@ -7,6 +7,7 @@ import { searchKey } from '@/lib/nepali-fold';
 type TaxClass = Schema<'TaxClassResponse'>;
 type Zone = Schema<'DeliveryZoneResponse'>;
 type Slot = Schema<'AdminDeliverySlotResponse'>;
+type Method = Schema<'PaymentMethodResponse'>;
 type Place = { city: string; area: string };
 
 type Name = (key: string) => string;
@@ -185,5 +186,60 @@ export const deliverySlotsResource: Resource<Slot> = {
     { name: 'endsAt', kind: 'time', required: true },
     { name: 'sortOrder', kind: 'number' },
     { name: 'isActive', kind: 'switch' },
+  ],
+};
+
+// The ways of paying the shop takes. A new one works at once and pays into each branch's first open
+// bank or wallet account; CASH and QR are needed by the shop and stay on.
+export const paymentMethodsResource: Resource<Method> = {
+  key: 'paymentMethods',
+  path: '/admin/payment-methods',
+  list: 'all',
+  rowId: (row) => row.key,
+  rowLabel: (row) => row.nameEn,
+  matches: (row, q) => searchKey(`${row.key} ${row.nameEn} ${row.nameNe}`).includes(q),
+  initialSort: { key: 'sortOrder', direction: 'asc' },
+  modalSize: 'sm',
+  columns: [
+    {
+      key: 'key',
+      cell: (row) => <span className="font-mono text-[0.8rem] font-semibold">{row.key}</span>,
+      sortValue: (row) => row.key,
+    },
+    {
+      key: 'nameEn',
+      cell: (row) => (
+        <>
+          <div>{row.nameEn}</div>
+          <div className="text-xs text-muted-foreground">{row.nameNe}</div>
+        </>
+      ),
+      sortValue: (row) => row.nameEn,
+    },
+    {
+      key: 'websiteMark',
+      cell: (row) => row.websiteMark ?? '—',
+      sortValue: (row) => row.websiteMark ?? '',
+    },
+    { key: 'sortOrder', cell: (row) => row.sortOrder, sortValue: (row) => row.sortOrder },
+    activeColumn<Method>(),
+  ],
+  fields: [
+    {
+      name: 'key',
+      kind: 'text',
+      required: true,
+      createOnly: true,
+      max: 30,
+      pattern: {
+        regex: /^[A-Z][A-Z0-9_]{1,29}$/,
+        message: 'Capital letters, digits and _, starting with a letter',
+      },
+    },
+    { name: 'nameEn', kind: 'text', required: true, max: 60 },
+    { name: 'nameNe', kind: 'text', required: true, max: 60 },
+    { name: 'websiteMark', kind: 'text', max: 30 },
+    { name: 'sortOrder', kind: 'number' },
+    { name: 'isActive', kind: 'switch', defaultValue: true },
   ],
 };

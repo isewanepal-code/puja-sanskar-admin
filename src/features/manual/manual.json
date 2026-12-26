@@ -992,6 +992,10 @@
           "VAT on prices, discounts, delivery, cash on delivery, search words and admin language."
         ],
         [
+          "Payment methods",
+          "The ways of paying the shop takes (cash, QR, eSewa, Khalti, bank, card, or any you add). Add, rename, reorder, turn off or remove one here instead of asking for a code change. Every payment box, the Day book and the website footer read this list. A new one pays into each branch's first open bank or wallet account; change that under Money."
+        ],
+        [
           "Delivery areas / times",
           "Where you deliver, the fee, and the times a customer can pick."
         ],

@@ -2,6 +2,7 @@ import type { Resource } from '@/components/resource';
 import { Link } from '@/i18n/navigation';
 import { Badge } from '@/components/ui/badge';
 import type { Schema } from '@/lib/api';
+import { choices } from '@/lib/choices';
 import { formatDate, formatDateTime, formatMoney } from '@/lib/format';
 import { routes } from '@/lib/routes';
 
@@ -125,7 +126,6 @@ export function ordersResource(filter: OrderFilter, name: Name): Resource<Order>
   };
 }
 
-const METHODS = ['CASH', 'QR', 'ESEWA', 'KHALTI', 'BANK_TRANSFER', 'CARD', 'OTHER'] as const;
 const PAN = { regex: /^\d{9}$/, message: 'A PAN is 9 digits' };
 
 // A form that only sends: an action on one order or bill.
@@ -146,11 +146,11 @@ const action = (
   ...extra,
 });
 
-const methodField = (name: Name) => ({
+const methodField = () => ({
   name: 'method',
   kind: 'select' as const,
   required: true,
-  options: METHODS.map((method) => ({ value: method, label: name(`methods.${method}`) })),
+  optionsFrom: choices.paymentMethods,
   defaultValue: 'CASH',
 });
 
@@ -191,7 +191,7 @@ export const receivePaymentResource = (order: Order, name: Name) =>
     'receivePayment',
     `/admin/orders/${order.id}/payments`,
     [
-      methodField(name),
+      methodField(),
       { name: 'amount', kind: 'money' },
       { name: 'reference', kind: 'text', max: 100 },
       { name: 'paidAt', kind: 'datetime' },
@@ -207,7 +207,7 @@ export const refundResource = (order: Order, name: Name) =>
     'refund',
     `/admin/orders/${order.id}/refunds`,
     [
-      methodField(name),
+      methodField(),
       { name: 'amount', kind: 'money' },
       { name: 'reference', kind: 'text', max: 100 },
       { name: 'note', kind: 'textarea', max: 500 },

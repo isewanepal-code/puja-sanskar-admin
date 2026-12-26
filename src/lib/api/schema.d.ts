@@ -984,6 +984,71 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/payment-methods': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * The ways of paying the shop has, in order
+     * @description Those turned off are listed too (isActive false), so an old payment can still be named; offer only the active ones.
+     */
+    get: operations['PaymentMethodController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/payment-methods': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Every way of paying, including those turned off */
+    get: operations['AdminPaymentMethodController_list'];
+    put?: never;
+    /**
+     * Add a way of paying
+     * @description It pays into each branch's first open bank or wallet account; change that on the Money page.
+     */
+    post: operations['AdminPaymentMethodController_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/payment-methods/{key}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /**
+     * Remove a way of paying that was never used
+     * @description One that has payments is turned off instead.
+     */
+    delete: operations['AdminPaymentMethodController_delete'];
+    options?: never;
+    head?: never;
+    /**
+     * Rename, reorder, hide or show a way of paying
+     * @description Payments already taken keep their method.
+     */
+    patch: operations['AdminPaymentMethodController_update'];
+    trace?: never;
+  };
   '/api/v1/site-texts': {
     parameters: {
       query?: never;
@@ -8558,6 +8623,47 @@ export interface components {
       /** @example owner@example.com */
       to: string;
     };
+    PaymentMethodResponse: {
+      /** @example ESEWA */
+      key: string;
+      /** @example eSewa */
+      nameEn: string;
+      /** @example eSewa */
+      nameNe: string;
+      /** @description The brand shown among the ways to pay in the website footer */
+      websiteMark: string | null;
+      isActive: boolean;
+      /** @description Needed by the shop: cannot be removed or turned off */
+      isSystem: boolean;
+      sortOrder: number;
+    };
+    CreatePaymentMethodDto: {
+      /**
+       * @description Capital letters, digits and _. It cannot be changed later.
+       * @example FONEPAY
+       */
+      key: string;
+      /** @example Fonepay */
+      nameEn: string;
+      /** @example फोनपे */
+      nameNe: string;
+      /** @example Fonepay */
+      websiteMark?: string | null;
+      /** @default true */
+      isActive: boolean;
+      sortOrder?: number;
+    };
+    UpdatePaymentMethodDto: {
+      /** @example Fonepay */
+      nameEn?: string;
+      /** @example फोनपे */
+      nameNe?: string;
+      /** @example Fonepay */
+      websiteMark?: string | null;
+      /** @default true */
+      isActive: boolean;
+      sortOrder?: number;
+    };
     SiteTextsResponse: {
       /** @description Changed texts by message key, English */
       en: {
@@ -14394,8 +14500,8 @@ export interface components {
       outcome: 'RESTOCK' | 'WRITE_OFF';
     };
     ReturnRefundDto: {
-      /** @enum {string} */
-      method: 'CASH' | 'QR' | 'ESEWA' | 'KHALTI' | 'BANK_TRANSFER' | 'CARD' | 'OTHER';
+      /** @example ESEWA */
+      method: string;
       /** @example 450.00 */
       amount?: string | null;
       /** @example FP2026100812345 */
@@ -14507,8 +14613,11 @@ export interface components {
       id: string;
       /** @enum {string} */
       kind: 'RECEIPT' | 'REFUND';
-      /** @enum {string} */
-      method: 'CASH' | 'QR' | 'ESEWA' | 'KHALTI' | 'BANK_TRANSFER' | 'CARD' | 'OTHER';
+      /**
+       * @description A key of the shop's ways of paying
+       * @example ESEWA
+       */
+      method: string;
       /** @enum {string} */
       status: 'RECORDED' | 'VOID';
       /** @example 1361.00 */
@@ -14680,8 +14789,8 @@ export interface components {
       share: components['schemas']['BillShareResponse'] | null;
     };
     ReceivePaymentDto: {
-      /** @enum {string} */
-      method: 'CASH' | 'QR' | 'ESEWA' | 'KHALTI' | 'BANK_TRANSFER' | 'CARD' | 'OTHER';
+      /** @example ESEWA */
+      method: string;
       /** @example 1361.00 */
       amount?: string | null;
       /** @example FP2026100812345 */
@@ -14705,8 +14814,8 @@ export interface components {
       buyerPan?: string;
     };
     RefundDto: {
-      /** @enum {string} */
-      method: 'CASH' | 'QR' | 'ESEWA' | 'KHALTI' | 'BANK_TRANSFER' | 'CARD' | 'OTHER';
+      /** @example ESEWA */
+      method: string;
       /** @example 1361.00 */
       amount?: string | null;
       /** @example FP2026100812345 */
@@ -15285,14 +15394,17 @@ export interface components {
       isActive: boolean;
     };
     MethodAccountResponse: {
-      /** @enum {string} */
-      method: 'CASH' | 'QR' | 'ESEWA' | 'KHALTI' | 'BANK_TRANSFER' | 'CARD' | 'OTHER';
+      /**
+       * @description A key of the shop's ways of paying
+       * @example ESEWA
+       */
+      method: string;
       /** Format: uuid */
       accountId: string | null;
     };
     SetMethodAccountDto: {
-      /** @enum {string} */
-      method: 'CASH' | 'QR' | 'ESEWA' | 'KHALTI' | 'BANK_TRANSFER' | 'CARD' | 'OTHER';
+      /** @example ESEWA */
+      method: string;
       /**
        * Format: uuid
        * @description One of the branch's open accounts
@@ -15548,8 +15660,11 @@ export interface components {
        * @example 31
        */
       count: number;
-      /** @enum {string} */
-      method: 'CASH' | 'QR' | 'ESEWA' | 'KHALTI' | 'BANK_TRANSFER' | 'CARD' | 'OTHER';
+      /**
+       * @description A key of the shop's ways of paying
+       * @example ESEWA
+       */
+      method: string;
     };
     CollectionsResponse: {
       /** @example 12500.00 */
@@ -16184,8 +16299,11 @@ export interface components {
        * @example 31
        */
       count: number;
-      /** @enum {string} */
-      method: 'CASH' | 'QR' | 'ESEWA' | 'KHALTI' | 'BANK_TRANSFER' | 'CARD' | 'OTHER';
+      /**
+       * @description A key of the shop's ways of paying
+       * @example ESEWA
+       */
+      method: string;
       /**
        * Format: date
        * @example 2026-10-08
@@ -22996,6 +23114,297 @@ export interface operations {
       };
       /** @description FORBIDDEN */
       403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  PaymentMethodController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['PaymentMethodResponse'][];
+          };
+        };
+      };
+    };
+  };
+  AdminPaymentMethodController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['PaymentMethodResponse'][];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminPaymentMethodController_create: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreatePaymentMethodDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['PaymentMethodResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description CONFLICT */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminPaymentMethodController_delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        key: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminPaymentMethodController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        key: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdatePaymentMethodDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['PaymentMethodResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description CONFLICT */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNPROCESSABLE_ENTITY */
+      422: {
         headers: {
           [name: string]: unknown;
         };

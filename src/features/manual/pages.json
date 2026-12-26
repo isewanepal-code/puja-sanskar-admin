@@ -554,6 +554,12 @@
       "does": [
         "Where the super admin sets how the shop sends email (mail server, from address, user, password) and the WhatsApp and Messenger tokens. Secrets are stored encrypted and never shown again; a field left empty uses the server's own value. \"Send test\" mails the settings in force to an address you give."
       ]
+    },
+    "paymentMethods": {
+      "resources": [],
+      "does": [
+        "The ways of paying the shop takes. Add one (a key in capital letters, a name in English and Nepali, and the brand to show in the website footer), rename, reorder, turn off or remove it. A new one pays into each branch's first open bank or wallet account; change that under Money. Cash and QR cannot be turned off; one with payments cannot be removed, turn it off instead."
+      ]
     }
   },
   "fields": {

@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { SearchSelect } from '@/components/controls';
@@ -17,6 +17,8 @@ import { routes } from '@/lib/routes';
 import { usePageDraft } from '@/lib/use-page-draft';
 import { cn } from '@/lib/utils';
 
+import { usePaymentMethods } from '@/features/payment-methods';
+
 import { REASONS, type Reason } from '../resources';
 
 type Order = Schema<'AdminOrderResponse'>;
@@ -24,8 +26,7 @@ type Returnable = Schema<'ReturnableResponse'>;
 type Outcome = 'RESTOCK' | 'WRITE_OFF';
 type Line = { qty: string; outcome: Outcome };
 
-const METHODS = ['CASH', 'QR', 'ESEWA', 'KHALTI', 'BANK_TRANSFER', 'CARD', 'OTHER'] as const;
-type Method = (typeof METHODS)[number];
+type Method = string;
 
 const key = (line: { variantId: string; bundleNo: number }) => `${line.variantId}:${line.bundleNo}`;
 const cents = (value: number) => Math.round(value * 100) / 100;
@@ -50,7 +51,8 @@ const orders = pagedSource<Order>('orders-return', {
 export function NewReturnPage() {
   const t = useTranslations('customerReturn');
   const tr = useTranslations('resources.salesReturns');
-  const tm = useTranslations('resources.refund.methods');
+  const { active: methodChoices } = usePaymentMethods();
+  const locale = useLocale();
   const tf = useTranslations('forms');
   const ts = useTranslations('resources.orderStatus.statuses');
   const router = useRouter();
@@ -354,7 +356,10 @@ export function NewReturnPage() {
                   <SearchSelect
                     id="return-method"
                     required
-                    options={METHODS.map((m) => ({ value: m, label: tm(m) }))}
+                    options={methodChoices.map((m) => ({
+                      value: m.key,
+                      label: locale === 'ne' ? m.nameNe : m.nameEn,
+                    }))}
                     value={method}
                     onChange={(value) => setMethod(String(value) as Method)}
                   />

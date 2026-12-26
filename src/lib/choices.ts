@@ -269,6 +269,12 @@ export const choices = {
       (source) => ({ value: source.id, label: source.name, detail: source.code }),
     ),
   ),
+  // The ways of paying on offer; the English name leads, the Nepali one follows.
+  paymentMethods: wholeSource('payment-methods', async () =>
+    (await request<Schema<'PaymentMethodResponse'>[]>('GET', '/payment-methods'))
+      .filter((method) => method.isActive)
+      .map((method) => ({ value: method.key, label: method.nameEn, detail: method.nameNe })),
+  ),
   taxClasses: wholeSource('tax-classes', async () =>
     (await request<TaxClass[]>('GET', '/admin/tax-classes')).map((tax) => ({
       value: tax.id,

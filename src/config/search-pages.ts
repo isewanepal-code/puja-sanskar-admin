@@ -95,6 +95,12 @@ export const searchPages: SearchPage[] = [
   page('taxClasses', 'taxClasses', 'vat rate', 'settings:manage'),
   page('deliveryZones', 'deliveryZones', 'area charge', 'settings:manage'),
   page('deliverySlots', 'deliverySlots', 'time', 'settings:manage'),
+  page(
+    'paymentMethods',
+    'paymentMethods',
+    'esewa khalti fonepay qr cash bank card wallet payment ways pay',
+    'settings:manage',
+  ),
   page('shopSettings', 'shopSettings', 'store', 'settings:manage'),
   page(
     'businessProfile',

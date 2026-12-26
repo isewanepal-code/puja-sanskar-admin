@@ -80,6 +80,7 @@ export type NavSection = {
     | 'media'
     | 'deliveryZones'
     | 'deliverySlots'
+    | 'paymentMethods'
     | 'shopSettings'
     | 'businessProfile'
     | 'integrations'
@@ -396,6 +397,12 @@ export const navigation: NavGroup[] = [
         key: 'deliverySlots',
         href: routes.deliverySlots(),
         icon: 'clock',
+        permission: 'settings:manage',
+      },
+      {
+        key: 'paymentMethods',
+        href: routes.paymentMethods(),
+        icon: 'coin',
         permission: 'settings:manage',
       },
       {

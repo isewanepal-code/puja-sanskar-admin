@@ -246,7 +246,8 @@
       "rules": "Rules",
       "allReports": "All reports",
       "analysis": "Sales analysis",
-      "integrations": "Integrations"
+      "integrations": "Integrations",
+      "paymentMethods": "Payment methods"
     },
     "changePassword": "Change password",
     "groups": {
@@ -360,7 +361,8 @@
       "rules": "Sign-in safety, required two-step and time limits.",
       "allReports": "Every report and list in one place, to print or save as PDF.",
       "analysis": "Sales, cost and profit by item, category, kit, customer, staff or branch, and expenses by kind.",
-      "integrations": "Mail and chat settings: email sending, WhatsApp and Messenger. Secrets are stored encrypted."
+      "integrations": "Mail and chat settings: email sending, WhatsApp and Messenger. Secrets are stored encrypted.",
+      "paymentMethods": "The ways of paying the shop takes: add, rename, hide and order them."
     },
     "sectionHint": {
       "dashboard": "Today's summary",
@@ -3232,6 +3234,21 @@
         "TOLD": "Told"
       },
       "about": "People who asked to be told when a sold-out pack is back. Contact them, then mark them told."
+    },
+    "paymentMethods": {
+      "title": "Payment methods",
+      "add": "Add a way of paying",
+      "empty": "No ways of paying yet.",
+      "none": "—",
+      "fields": {
+        "key": "Key",
+        "nameEn": "Name in English",
+        "nameNe": "Name in Nepali",
+        "websiteMark": "Shown in the website footer as",
+        "sortOrder": "Order",
+        "isActive": "Offered"
+      },
+      "about": "The ways of paying the shop takes. A new one works at once and pays into each branch's first open bank or wallet account; change that on the Money page. Cash and QR are needed by the shop and stay on. One that has payments cannot be removed, turn it off instead."
     }
   },
   "catalogue": {
@@ -4171,7 +4188,8 @@
       "returnRequests": "Return requests",
       "stockAlerts": "Stock alerts",
       "siteDisplay": "Site display",
-      "integrations": "Integrations"
+      "integrations": "Integrations",
+      "paymentMethods": "Payment methods"
     },
     "pageGroups": {
       "dashboard": "Overview",
@@ -4236,7 +4254,8 @@
       "stockAlerts": "Stock",
       "siteDisplay": "Website",
       "socialSale": "Sell",
-      "integrations": "Integrations"
+      "integrations": "Integrations",
+      "paymentMethods": "Payment methods"
     }
   },
   "kitPrice": {

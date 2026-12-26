@@ -11,6 +11,7 @@ import type { Schema } from '@/lib/api';
 import {
   deliverySlotsResource,
   deliveryZonesResource,
+  paymentMethodsResource,
   taxClassesResource,
   taxRateResource,
 } from '../resources';
@@ -50,3 +51,4 @@ export function TaxClassesScreen() {
 
 export const DeliveryZonesScreen = () => <ResourceScreen resource={deliveryZonesResource} />;
 export const DeliverySlotsScreen = () => <ResourceScreen resource={deliverySlotsResource} />;
+export const PaymentMethodsScreen = () => <ResourceScreen resource={paymentMethodsResource} />;

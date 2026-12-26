@@ -217,3 +217,12 @@ export async function getAllKits() {
 export async function getTotals() {
   return unwrap((await sessionApi()).GET('/api/v1/admin/reports/totals'));
 }
+
+// A way of paying named in the person's language, for the panel that lists how customers paid.
+export async function getPaymentMethodLabel(locale: string) {
+  const methods = await unwrap((await sessionApi()).GET('/api/v1/payment-methods')).catch(() => []);
+  return (key: string) => {
+    const method = methods.find((candidate) => candidate.key === key);
+    return method ? (locale === 'ne' ? method.nameNe : method.nameEn) : key;
+  };
+}

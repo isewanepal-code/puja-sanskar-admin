@@ -1,10 +1,10 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/navigation';
 import { formatMoney } from '@/lib/format';
 import { routes } from '@/lib/routes';
 
-import type { getSummary, getTopItems } from '../api/server';
+import { getPaymentMethodLabel, type getSummary, type getTopItems } from '../api/server';
 import { BarRow } from './bar-row';
 
 type TopItems = Awaited<ReturnType<typeof getTopItems>>;
@@ -59,6 +59,7 @@ export async function TopItems({ items }: { items: TopItems }) {
 // How customers paid in the days shown.
 export async function PaymentMethods({ methods }: { methods: Methods }) {
   const t = await getTranslations('dashboard.methods');
+  const methodLabel = await getPaymentMethodLabel(await getLocale());
   const top = Math.max(...methods.map((row) => Number(row.receipts)), 1);
   return (
     <div className="panel grid content-start gap-3">
@@ -69,7 +70,7 @@ export async function PaymentMethods({ methods }: { methods: Methods }) {
         methods.map((row) => (
           <BarRow
             key={row.method}
-            label={t(`names.${row.method}`)}
+            label={methodLabel(row.method)}
             value={Number(row.receipts)}
             max={top}
             display={formatMoney(row.receipts, 'en')}

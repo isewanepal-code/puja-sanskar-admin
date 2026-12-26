@@ -94,6 +94,7 @@ export const routes = {
   taxClasses: () => '/settings',
   deliveryZones: () => '/settings/delivery-zones',
   deliverySlots: () => '/settings/delivery-slots',
+  paymentMethods: () => '/settings/payment-methods',
   shopSettings: () => '/settings/shop',
   businessProfile: () => '/settings/business',
   integrations: () => '/settings/integrations',

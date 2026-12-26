@@ -2,6 +2,8 @@
 
 import { useTranslations } from 'next-intl';
 
+import { usePaymentMethods } from '@/features/payment-methods';
+
 import { RecordCell } from '@/components/display';
 import { Badge } from '@/components/ui/badge';
 import type { Schema } from '@/lib/api';
@@ -147,7 +149,7 @@ export function VatReport() {
 
 // Money in and out per day and payment method.
 export function DayBookReport() {
-  const t = useTranslations('reports');
+  const { label: methodLabel } = usePaymentMethods();
   const tc = useTranslations('reports.columns');
   return (
     <ReportScreen<DayBook, DayRow>
@@ -174,7 +176,7 @@ export function DayBookReport() {
         {
           key: 'method',
           header: tc('method'),
-          cell: (row) => t(`methods.${row.method}`),
+          cell: (row) => methodLabel(row.method),
           sortValue: (row) => row.method,
         },
         {

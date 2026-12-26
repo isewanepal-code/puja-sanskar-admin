@@ -15,6 +15,7 @@ import { Icon } from '@/components/icons';
 import { Link } from '@/i18n/navigation';
 import { Modal } from '@/components/ui/modal';
 import { isApiError, request, type Schema } from '@/lib/api';
+import { usePaymentMethods } from '@/features/payment-methods';
 import { formatDateTime, formatMoney } from '@/lib/format';
 import { routes } from '@/lib/routes';
 
@@ -50,6 +51,7 @@ export function OrderActions({ order }: { order: Order }) {
     allowed(form.submitMethod ?? 'POST', form.path);
   const t = useTranslations('orderActions');
   const tp = useResourceText('receivePayment');
+  const { label: methodLabel } = usePaymentMethods();
   const ts = useResourceText('orderStatus');
   const router = useRouter();
   const toast = useToast();
@@ -199,7 +201,7 @@ export function OrderActions({ order }: { order: Order }) {
                   {money(payment.amount)}
                 </span>
                 <span className="text-muted-foreground">
-                  {tp(`methods.${payment.method}`)}
+                  {methodLabel(payment.method)}
                   {payment.reference ? ` · ${payment.reference}` : ''} ·{' '}
                   {formatDateTime(payment.paidAt, 'en')}
                 </span>

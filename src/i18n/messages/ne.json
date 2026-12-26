@@ -115,7 +115,8 @@
       "rules": "नियमहरू",
       "allReports": "सबै रिपोर्ट",
       "analysis": "बिक्री विश्लेषण",
-      "integrations": "एकीकरण (Integrations)"
+      "integrations": "एकीकरण (Integrations)",
+      "paymentMethods": "भुक्तानीका तरिका"
     },
     "menu": "एडमिन खण्डहरू",
     "signOut": "साइन आउट",
@@ -231,7 +232,8 @@
       "rules": "साइन इन सुरक्षा, अनिवार्य 2-step र समयसीमा।",
       "allReports": "सबै रिपोर्ट र सूची एकै ठाउँमा, प्रिन्ट वा PDF गर्न।",
       "analysis": "सामान, category, किट, ग्राहक, कर्मचारी वा शाखा अनुसार बिक्री, लागत र नाफा; प्रकार अनुसार खर्च।",
-      "integrations": "मेल र च्याट सेटिङ: इमेल पठाउने, WhatsApp र Messenger। गोप्य कुरा encrypt गरेर राखिन्छ।"
+      "integrations": "मेल र च्याट सेटिङ: इमेल पठाउने, WhatsApp र Messenger। गोप्य कुरा encrypt गरेर राखिन्छ।",
+      "paymentMethods": "भुक्तानीका तरिका"
     },
     "sectionHint": {
       "dashboard": "आजको सारांश",
@@ -4034,6 +4036,21 @@
         "TOLD": "खबर गरियो"
       },
       "about": "स्टक सकिएको प्याक फर्किँदा खबर माग्ने मानिस। सम्पर्क गरेपछि \"खबर गरियो\" चिन्ह लगाउनुहोस्।"
+    },
+    "paymentMethods": {
+      "title": "भुक्तानीका तरिका",
+      "add": "भुक्तानीको तरिका थप्नुहोस्",
+      "empty": "अहिलेसम्म भुक्तानीको तरिका छैन।",
+      "none": "—",
+      "fields": {
+        "key": "कुञ्जी (Key)",
+        "nameEn": "अंग्रेजीमा नाम",
+        "nameNe": "नेपालीमा नाम",
+        "websiteMark": "वेबसाइटको फुटरमा यो नामले देखिने",
+        "sortOrder": "क्रम",
+        "isActive": "दिइने"
+      },
+      "about": "पसलले लिने भुक्तानीका तरिका। नयाँ तरिका तुरुन्तै चल्छ र हरेक शाखाको पहिलो खुला बैंक वा वालेट खातामा जान्छ; त्यो Money पेजमा फेर्न मिल्छ। नगद र QR पसलका लागि चाहिने भएकाले सधैँ खुला रहन्छन्। भुक्तानी भइसकेको तरिका हटाउन मिल्दैन, बन्द गर्नुहोस्।"
     }
   },
   "catalogue": {
@@ -4654,7 +4671,8 @@
       "returnRequests": "फिर्ताको अनुरोध",
       "stockAlerts": "स्टक अलर्ट",
       "siteDisplay": "साइटमा देखाउने",
-      "integrations": "एकीकरण (Integrations)"
+      "integrations": "एकीकरण (Integrations)",
+      "paymentMethods": "भुक्तानीका तरिका"
     },
     "open": "खोज",
     "pageGroups": {
@@ -4720,7 +4738,8 @@
       "stockAlerts": "स्टक",
       "siteDisplay": "वेबसाइट",
       "socialSale": "बिक्री",
-      "integrations": "एकीकरण (Integrations)"
+      "integrations": "एकीकरण (Integrations)",
+      "paymentMethods": "भुक्तानीका तरिका"
     },
     "placeholder": "पेज, सामान, किट, पूजा, अर्डर खोज्नुहोस्…",
     "hint": "जे पनि खोज्नुहोस्",
