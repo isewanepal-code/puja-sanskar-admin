@@ -264,7 +264,8 @@
     "customers": {
       "resources": ["customers"],
       "does": [
-        "View only: each customer’s orders, paid and due amounts, saved addresses and cart. Export to Excel."
+        "Two tabs: Site accounts (people with a website login) and Everyone who ordered (website, counter and social, found by phone number).",
+        "Open a person for their full profile: orders, total spent, due, channels and platforms, addresses, most bought items and kits, and every order in detail. Export to Excel."
       ]
     },
     "carts": {

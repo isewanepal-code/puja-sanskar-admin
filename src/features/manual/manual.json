@@ -1,7 +1,7 @@
 {
   "title": "Ritam Puja Mart Admin — Full Manual",
   "subtitle": "From setting up the shop to selling: every page, every box and every column, in plain words.",
-  "updated": "2026-12-16",
+  "updated": "2026-12-26",
   "chapters": [
     {
       "id": "start",
@@ -725,7 +725,7 @@
       "id": "sell",
       "title": "6 · Sell",
       "nepali": "पसलमा र वेबसाइटबाट बेच्ने।",
-      "where": "Sidebar → 6 Sell → Counter sale / Orders and bills / Customers",
+      "where": "Sidebar → 6 Sell → Counter sale / Social sales / Orders and bills / Customers",
       "fields": [
         ["Item or kit", "पूजा घिउ 250 ml", "Tap a kit or choose an item size."],
         ["Qty", "2", "How many."],
@@ -742,8 +742,9 @@
         ]
       ],
       "steps": [
-        "Orders and bills: every sale from the counter and the website; take payment and print the bill there.",
-        "Customers: people who bought, with their orders."
+        "Social sales: a sale taken through WhatsApp, Messenger, Instagram, Viber, TikTok or the phone, entered by hand (see 6.3).",
+        "Orders and bills: every sale from the counter, social chats and the website; take payment and print the bill there.",
+        "Customers: site accounts, and everyone who ever ordered (see 6.3 for the full profile)."
       ],
       "tips": [
         "Bills need the business profile: Settings → Business (shop name, address, PAN, VAT registered or not)."
@@ -808,12 +809,12 @@
       "terms": [
         [
           "Orders",
-          "Every online and counter order. Open one to confirm it, take payment, move it to delivered or cancel it. Filter by status, channel and how it was paid for."
+          "Every online, counter and social order. Open one to confirm it, take payment, move it to delivered or cancel it. Filter by status, channel, platform and how it was paid for."
         ],
         ["Bills", "Tax invoices issued for orders; open one to print it."],
         [
           "Customers / Carts",
-          "Who bought, their orders, and what is waiting in carts (view only)."
+          "Customers has two tabs: Site accounts, and Everyone who ordered (website, counter and social, found by phone). Open a person for their full profile (see 6.3). Carts shows what is waiting in carts (view only)."
         ],
         [
           "Chat and photo lists",
@@ -836,6 +837,54 @@
         "Press Move order on at each stage: Confirmed, Packed, Out for delivery, Completed. Note: the panel also lets an unpaid order be completed, so check what is due first.",
         "Photo list: Sell → Chat and photo lists → Fill the list, match each line to our item and size, Save, then Mark ready and share and send the link to the customer.",
         "Return request: Returns → Return requests → open the row, choose Approved or Declined, write a note (the buyer sees it) and Save. When the goods come back, record them under Customer returns."
+      ]
+    },
+    {
+      "id": "social-sales",
+      "title": "6.3 · Social media sales and the customer profile",
+      "nepali": "सामाजिक सञ्जालबाट आएको बिक्री र ग्राहकको पूरा विवरण।",
+      "where": "Sidebar → 6 Sell → Social sales; Sell → Customers → Everyone who ordered",
+      "intro": "When a customer orders through chat or a phone call, enter the sale here by hand. It works like the counter sale, but you must say where the customer asked, so sales can be filtered and reported by platform. A customer is found by phone number, so the same person is never added twice, whichever way they order. Their profile shows everything they ever bought.",
+      "fields": [
+        [
+          "Platform",
+          "WhatsApp",
+          "Required. WhatsApp, Messenger, Instagram, Viber, TikTok, Phone or Other."
+        ],
+        [
+          "Phone",
+          "98XXXXXXXX",
+          "Required. An old customer is recognised: name and address fill in and earlier orders show. A new one is added when you record the sale."
+        ],
+        ["Name", "Sita Sharma", "Required."],
+        [
+          "Pickup / Delivery",
+          "Delivery",
+          "Pickup can be marked \"Already handed over\". Delivery needs an address; add the delivery fee and the date it is needed by."
+        ],
+        [
+          "Items and kits",
+          "—",
+          "Tap to add, as on the counter sale. Add a coupon or a discount (with a reason) if needed."
+        ],
+        [
+          "Record sale",
+          "—",
+          "Stock goes down at once. The sale opens as an order where payment is taken and the bill issued."
+        ]
+      ],
+      "steps": [
+        "Sell → Social sales. Choose the platform first.",
+        "Type the phone. If the customer is known you see \"Existing customer\" and their earlier orders; press Full profile to open everything.",
+        "Fill name, pickup or delivery, then tap the items and kits.",
+        "Press Record sale. Open the order and press Receive payment when money arrives. Stock has already gone down.",
+        "To see a customer's whole history: Sell → Customers → Everyone who ordered, search by name or phone, and open the row. The same link, Full profile and every order, is on every order page.",
+        "The profile shows: orders, total spent, still due, first and last order, the channels and platforms used, saved addresses, the items and kits bought most, and every order with its items, kit contents, payments, address, note and who sold it."
+      ],
+      "tips": [
+        "Reports: Sales analysis → View by platform shows sales per WhatsApp, Messenger and so on; the Orders, Sales trend and Item sales reports show social sales in their own column, and can be filtered by channel.",
+        "An unpaid social sale shows Rs 0 on the dashboard until it is billed; it counts as an order straight away.",
+        "Phones are matched by their last 10 digits, so 98XXXXXXXX, +977 98XXXXXXXX and 977-98XXXXXXXX are one customer."
       ]
     },
     {
@@ -866,7 +915,7 @@
       "terms": [
         [
           "Sales analysis",
-          "Pick “View by”: item, category, kit, customer, staff, branch or expense kind. See orders, quantity, sales, cost, sales less cost, received and due for any dates."
+          "Pick “View by”: item, category, kit, customer, staff, branch, platform (WhatsApp, Messenger…) or expense kind. See orders, quantity, sales, cost, sales less cost, received and due for any dates. Channel filter: online, counter or social."
         ],
         ["Sales book", "Every bill with its VAT split."],
         [
