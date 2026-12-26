@@ -5515,6 +5515,67 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/admin/social-sales': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Record a sale taken over chat or phone
+     * @description Priced at today's prices like a counter sale; stock leaves at once. The customer is found by phone or added.
+     */
+    post: operations['AdminSocialSaleController_sell'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/social-customers': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Find chat and phone customers
+     * @description By name or any part of the phone number; newest activity first.
+     */
+    get: operations['AdminSocialSaleController_search'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/social-customers/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * One chat or phone customer with their orders
+     * @description Orders of this phone from chat, the counter and the site.
+     */
+    get: operations['AdminSocialSaleController_one'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Correct a chat or phone customer’s details */
+    patch: operations['AdminSocialSaleController_update'];
+    trace?: never;
+  };
   '/api/v1/admin/store-sales/items': {
     parameters: {
       query?: never;
@@ -7888,7 +7949,7 @@ export interface components {
        * @description Only for a role of the shop’s own
        * @example Night counter
        */
-      name?: string;
+      name: string;
     };
     SaveRoleDto: {
       permissions: (
@@ -12611,6 +12672,11 @@ export interface components {
       itemCount: number;
       /** @description Holds hawan samagri that goes with the kit */
       hasHawan: boolean;
+      /**
+       * @description One kit after its discount without its hawan samagri; null when it has none
+       * @example 1580.00
+       */
+      kitOnlyPrice: string | null;
     };
     KitPackageResponse: {
       /** Format: uuid */
@@ -14828,7 +14894,7 @@ export interface components {
       /** @example PS-000123 */
       number: string;
       /** @enum {string} */
-      channel: 'ONLINE' | 'STORE';
+      channel: 'ONLINE' | 'STORE' | 'SOCIAL';
       /** @enum {string} */
       fulfilment: 'DELIVERY' | 'PICKUP';
       /**
@@ -14838,6 +14904,14 @@ export interface components {
       checkoutMethod: 'ACCOUNT' | 'QUICK_PAY' | null;
       /** @enum {string|null} */
       quickPayChannel: 'WHATSAPP' | 'MESSENGER' | 'VIBER' | null;
+      /**
+       * @description Only a social sale: the chat or phone it came from
+       * @enum {string|null}
+       */
+      socialPlatform:
+        'WHATSAPP' | 'MESSENGER' | 'INSTAGRAM' | 'VIBER' | 'TIKTOK' | 'PHONE' | 'OTHER' | null;
+      /** Format: uuid */
+      socialCustomerId: string | null;
       /** @enum {string} */
       status:
         | 'PENDING'
@@ -15047,6 +15121,8 @@ export interface components {
       vatRegistered: boolean;
       openingHours: string | null;
       chat: components['schemas']['ShopChatResponse'];
+      /** @description Whether any order can be paid on delivery */
+      cashOnDelivery: boolean;
     };
     MoneyAccountResponse: {
       /** Format: uuid */
@@ -15278,7 +15354,7 @@ export interface components {
     };
     ChannelSalesResponse: {
       /** @enum {string} */
-      channel: 'ONLINE' | 'STORE';
+      channel: 'ONLINE' | 'STORE' | 'SOCIAL';
       /** @example 30 */
       bills: number;
       /** @example 45200.00 */
@@ -15540,6 +15616,11 @@ export interface components {
        * @example 3500.00
        */
       onlineTotal: string;
+      /**
+       * @description Sold over chat or phone
+       * @example 2000.00
+       */
+      socialTotal: string;
     };
     SalesTrendResponse: {
       period: components['schemas']['PeriodResponse'];
@@ -15634,6 +15715,8 @@ export interface components {
       total: number;
       online: number;
       counter: number;
+      /** @description Taken over chat or phone */
+      social: number;
       completed: number;
       open: number;
       cancelled: number;
@@ -15684,7 +15767,7 @@ export interface components {
     BreakdownResponse: {
       period: components['schemas']['BreakdownPeriodResponse'];
       /** @enum {string} */
-      by: 'item' | 'category' | 'kit' | 'customer' | 'staff' | 'branch' | 'expense';
+      by: 'item' | 'category' | 'kit' | 'customer' | 'staff' | 'branch' | 'platform' | 'expense';
       rows: components['schemas']['BreakdownRowResponse'][];
     };
     ItemSalesFiguresResponse: {
@@ -15707,6 +15790,16 @@ export interface components {
        * @example 6
        */
       counterInKits: number;
+      /**
+       * @description Sold over chat or phone
+       * @example 2
+       */
+      socialSingle: number;
+      /**
+       * @description Inside kits sold over chat or phone
+       * @example 1
+       */
+      socialInKits: number;
       /** @example 0 */
       returned: number;
       /** @example 1 */
@@ -15742,6 +15835,16 @@ export interface components {
        * @example 6
        */
       counterInKits: number;
+      /**
+       * @description Sold over chat or phone
+       * @example 2
+       */
+      socialSingle: number;
+      /**
+       * @description Inside kits sold over chat or phone
+       * @example 1
+       */
+      socialInKits: number;
       /** @example 0 */
       returned: number;
       /** @example 1 */
@@ -15978,7 +16081,7 @@ export interface components {
       /** @example PS-000123 */
       orderNumber: string;
       /** @enum {string} */
-      channel: 'ONLINE' | 'STORE';
+      channel: 'ONLINE' | 'STORE' | 'SOCIAL';
       /** @enum {string} */
       status:
         | 'PENDING'
@@ -16254,7 +16357,7 @@ export interface components {
       /** @example PS-000123 */
       number: string;
       /** @enum {string} */
-      channel: 'ONLINE' | 'STORE';
+      channel: 'ONLINE' | 'STORE' | 'SOCIAL';
       /** @enum {string} */
       fulfilment: 'DELIVERY' | 'PICKUP';
       /**
@@ -16264,6 +16367,14 @@ export interface components {
       checkoutMethod: 'ACCOUNT' | 'QUICK_PAY' | null;
       /** @enum {string|null} */
       quickPayChannel: 'WHATSAPP' | 'MESSENGER' | 'VIBER' | null;
+      /**
+       * @description Only a social sale: the chat or phone it came from
+       * @enum {string|null}
+       */
+      socialPlatform:
+        'WHATSAPP' | 'MESSENGER' | 'INSTAGRAM' | 'VIBER' | 'TIKTOK' | 'PHONE' | 'OTHER' | null;
+      /** Format: uuid */
+      socialCustomerId: string | null;
       /** @enum {string} */
       status:
         | 'PENDING'
@@ -16397,6 +16508,153 @@ export interface components {
       couponCode?: string;
       /** @description Taken off after any automatic discount or coupon; above the shop limit it needs discounts:override */
       discount?: components['schemas']['CounterDiscountDto'];
+    };
+    SocialAddressDto: {
+      /** @example Baneshwor-10, near the temple */
+      addressLine?: string | null;
+      /** @example Baneshwor */
+      area?: string | null;
+      /** @example Kathmandu */
+      city?: string | null;
+      /** @example Opposite the school */
+      landmark?: string | null;
+    };
+    SocialSaleDto: {
+      /**
+       * @description Where the customer asked
+       * @enum {string}
+       */
+      platform: 'WHATSAPP' | 'MESSENGER' | 'INSTAGRAM' | 'VIBER' | 'TIKTOK' | 'PHONE' | 'OTHER';
+      /** @example +9779801234567 */
+      phone: string;
+      /** @example Sita Sharma */
+      name: string;
+      lines: components['schemas']['StoreSaleLineDto'][];
+      kits?: components['schemas']['StoreSaleKitDto'][];
+      /**
+       * @description DELIVERY needs an address; PICKUP is collected at the branch
+       * @enum {string}
+       */
+      fulfilment: 'DELIVERY' | 'PICKUP';
+      address?: components['schemas']['SocialAddressDto'];
+      /** @example 150 */
+      deliveryFee?: string | null;
+      /**
+       * @description Calendar date the customer needs it by (YYYY-MM-DD)
+       * @example 2027-01-14
+       */
+      neededBy?: Record<string, never>;
+      /** @description A pickup handed over on the spot is completed at once */
+      handedOver?: boolean;
+      /** @example Wants it before the puja */
+      note?: string | null;
+      /** @example DASHAIN10 */
+      couponCode?: string;
+      discount?: components['schemas']['CounterDiscountDto'];
+    };
+    SocialCustomerListedResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @example +9779801234567 */
+      phone: string;
+      /** @example Sita Sharma */
+      name: string;
+      addressLine: string | null;
+      area: string | null;
+      city: string | null;
+      landmark: string | null;
+      /** @enum {string} */
+      firstPlatform:
+        'WHATSAPP' | 'MESSENGER' | 'INSTAGRAM' | 'VIBER' | 'TIKTOK' | 'PHONE' | 'OTHER';
+      note: string | null;
+      /** Format: date-time */
+      createdAt: string;
+      /**
+       * @description Orders made through chat or phone
+       * @example 3
+       */
+      orderCount: number;
+      /** Format: date-time */
+      lastOrderAt: string | null;
+    };
+    SocialCustomerOrderResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @example PS-000123 */
+      number: string;
+      /** @example SOCIAL */
+      channel: string;
+      /** @enum {string|null} */
+      socialPlatform:
+        'WHATSAPP' | 'MESSENGER' | 'INSTAGRAM' | 'VIBER' | 'TIKTOK' | 'PHONE' | 'OTHER' | null;
+      /** @example COMPLETED */
+      status: string;
+      /** @example 1580.00 */
+      total: string;
+      /** Format: date-time */
+      createdAt: string;
+    };
+    SocialCustomerDetailResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @example +9779801234567 */
+      phone: string;
+      /** @example Sita Sharma */
+      name: string;
+      addressLine: string | null;
+      area: string | null;
+      city: string | null;
+      landmark: string | null;
+      /** @enum {string} */
+      firstPlatform:
+        'WHATSAPP' | 'MESSENGER' | 'INSTAGRAM' | 'VIBER' | 'TIKTOK' | 'PHONE' | 'OTHER';
+      note: string | null;
+      /** Format: date-time */
+      createdAt: string;
+      /** @description Newest first; chat, counter and site orders of this phone */
+      orders: components['schemas']['SocialCustomerOrderResponse'][];
+      /**
+       * @description Every order of this phone
+       * @example 4
+       */
+      orderCount: number;
+      /**
+       * @description Spent across them, cancelled excluded
+       * @example 6320.00
+       */
+      spent: string;
+    };
+    SocialCustomerResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @example +9779801234567 */
+      phone: string;
+      /** @example Sita Sharma */
+      name: string;
+      addressLine: string | null;
+      area: string | null;
+      city: string | null;
+      landmark: string | null;
+      /** @enum {string} */
+      firstPlatform:
+        'WHATSAPP' | 'MESSENGER' | 'INSTAGRAM' | 'VIBER' | 'TIKTOK' | 'PHONE' | 'OTHER';
+      note: string | null;
+      /** Format: date-time */
+      createdAt: string;
+    };
+    UpdateSocialCustomerDto: {
+      /** @example Sita Sharma */
+      name?: string | null;
+      /** @example Baneshwor-10 */
+      addressLine?: string | null;
+      /** @example Baneshwor */
+      area?: string | null;
+      /** @example Kathmandu */
+      city?: string | null;
+      /** @example Opposite the school */
+      landmark?: string | null;
+      /** @example Prefers calls after 5pm */
+      note?: string | null;
     };
     ShelfPackResponse: {
       /** Format: uuid */
@@ -39617,6 +39875,8 @@ export interface operations {
         status?: 'ISSUED' | 'VOID';
         /** @description Bill number (2083/84-000012), buyer name or phone */
         q?: string;
+        /** @description Only the bills of this order */
+        orderId?: string;
       };
       header?: {
         /** @description Branch code to narrow to; left out, every branch the user may see */
@@ -41801,7 +42061,9 @@ export interface operations {
         fiscalYear?: string;
         from?: string | null;
         to?: string | null;
-        by: 'item' | 'category' | 'kit' | 'customer' | 'staff' | 'branch' | 'expense';
+        by: 'item' | 'category' | 'kit' | 'customer' | 'staff' | 'branch' | 'platform' | 'expense';
+        /** @description Only the sales of this channel, e.g. SOCIAL for chat and phone sales */
+        channel?: 'ONLINE' | 'STORE' | 'SOCIAL';
       };
       header?: {
         /** @description Branch code to narrow to; left out, every branch the user may see */
@@ -41871,7 +42133,9 @@ export interface operations {
         fiscalYear?: string;
         from?: string | null;
         to?: string | null;
-        by: 'item' | 'category' | 'kit' | 'customer' | 'staff' | 'branch' | 'expense';
+        by: 'item' | 'category' | 'kit' | 'customer' | 'staff' | 'branch' | 'platform' | 'expense';
+        /** @description Only the sales of this channel, e.g. SOCIAL for chat and phone sales */
+        channel?: 'ONLINE' | 'STORE' | 'SOCIAL';
       };
       header?: {
         /** @description Branch code to narrow to; left out, every branch the user may see */
@@ -43122,7 +43386,10 @@ export interface operations {
           | 'READY_FOR_PICKUP'
           | 'COMPLETED'
           | 'CANCELLED';
-        channel?: 'ONLINE' | 'STORE';
+        channel?: 'ONLINE' | 'STORE' | 'SOCIAL';
+        /** @description Only chat or phone sales from this platform */
+        socialPlatform?:
+          'WHATSAPP' | 'MESSENGER' | 'INSTAGRAM' | 'VIBER' | 'TIKTOK' | 'PHONE' | 'OTHER';
         /** @description QUICK_PAY lists orders waiting on a chat payment */
         checkoutMethod?: 'ACCOUNT' | 'QUICK_PAY';
         /** @description One customer's orders */
@@ -43200,7 +43467,10 @@ export interface operations {
           | 'READY_FOR_PICKUP'
           | 'COMPLETED'
           | 'CANCELLED';
-        channel?: 'ONLINE' | 'STORE';
+        channel?: 'ONLINE' | 'STORE' | 'SOCIAL';
+        /** @description Only chat or phone sales from this platform */
+        socialPlatform?:
+          'WHATSAPP' | 'MESSENGER' | 'INSTAGRAM' | 'VIBER' | 'TIKTOK' | 'PHONE' | 'OTHER';
         /** @description QUICK_PAY lists orders waiting on a chat payment */
         checkoutMethod?: 'ACCOUNT' | 'QUICK_PAY';
         /** @description One customer's orders */
@@ -43573,6 +43843,265 @@ export interface operations {
        *     UNPROCESSABLE_ENTITY
        */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminSocialSaleController_sell: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Branch code; may be left out when the user works at one branch only */
+        'X-Branch'?: string;
+        /** @description A new unique value per action (e.g. a UUID); retries reuse it and replay the first result */
+        'Idempotency-Key': string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SocialSaleDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['AdminOrderResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description CONFLICT */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /**
+       * @description UNPROCESSABLE_ENTITY
+       *
+       *     UNPROCESSABLE_ENTITY
+       */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminSocialSaleController_search: {
+    parameters: {
+      query?: {
+        /** @description A name, or any part of the phone number */
+        q?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['SocialCustomerListedResponse'][];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminSocialSaleController_one: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['SocialCustomerDetailResponse'];
+          };
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminSocialSaleController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateSocialCustomerDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @example true */
+            success: boolean;
+            /** @example Request successful */
+            message: string;
+            data: components['schemas']['SocialCustomerResponse'];
+          };
+        };
+      };
+      /** @description BAD_REQUEST */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description UNAUTHORIZED */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description FORBIDDEN */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description NOT_FOUND */
+      404: {
         headers: {
           [name: string]: unknown;
         };

@@ -19,7 +19,7 @@ import { formatDate } from '@/lib/format';
 
 import { sortRows } from '@/components/ui/data-table-rows';
 
-export type Filter = 'range' | 'fiscalYear' | 'kind' | 'search' | 'by';
+export type Filter = 'range' | 'fiscalYear' | 'kind' | 'search' | 'by' | 'channel';
 
 export const BREAKDOWNS = [
   'item',
@@ -29,6 +29,7 @@ export const BREAKDOWNS = [
   'staff',
   'branch',
   'expense',
+  'platform',
 ] as const;
 type Query = Record<string, string | undefined>;
 type PageMeta = { page: number; totalPages: number; total: number };
@@ -202,6 +203,21 @@ export function ReportScreen<D, R>({
                 setQuery({ ...draft, by: String(value) });
                 setPage(1);
               }}
+            />
+          </label>
+        ) : null}
+        {filters.includes('channel') ? (
+          <label className="grid gap-1 text-sm">
+            {t('channel')}
+            <SearchSelect
+              value={draft.channel ?? ''}
+              options={(['ONLINE', 'STORE', 'SOCIAL'] as const).map((channel) => ({
+                value: channel,
+                label: t(`channels.${channel}`),
+              }))}
+              placeholder={t('allChannels')}
+              className="w-56"
+              onChange={(value) => setDraft({ ...draft, channel: String(value) || undefined })}
             />
           </label>
         ) : null}

@@ -238,6 +238,15 @@
         "The sale opens as an order where you take the payment and issue the bill. \"Quick QR\" makes a QR for any amount."
       ]
     },
+    "socialSale": {
+      "resources": [],
+      "does": [
+        "First choose where the customer asked (WhatsApp, Messenger, Instagram, Viber, TikTok, Phone or Other). It is required so sales can be filtered and reported by platform.",
+        "Type the 10-digit phone. An old customer is recognised (name and address fill in and their earlier orders show); a new one is added when you record the sale, so nobody is added twice. Name is required.",
+        "Choose Pickup (optionally \"Already handed over\") or Delivery (address, delivery fee, needed by). Tap items and kits as on the counter sale, add a coupon or discount if needed, then \"Record sale\". Stock goes down at once.",
+        "The sale opens as an order where payment is taken and the bill issued. Orders show the platform and can be filtered by it; Reports can show sales through chat and phone separately, by platform and by staff."
+      ]
+    },
     "orders": {
       "resources": ["orders", "orderStatus", "receivePayment", "refund", "voidPayment"],
       "does": [

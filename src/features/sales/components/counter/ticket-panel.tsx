@@ -18,6 +18,10 @@ type TicketPanelProps = {
   form: SaleForm;
   errors: Record<string, string>;
   pending: boolean;
+  // A chat or phone sale: the customer is asked above, so not in here.
+  social?: boolean;
+  // Charged on top for a delivery.
+  deliveryFee?: string;
   onQuantity: (id: string, quantity: number) => void;
   onRemove: (id: string) => void;
   onClear: () => void;
@@ -80,6 +84,8 @@ export function TicketPanel({
   form,
   errors,
   pending,
+  social = false,
+  deliveryFee = '',
   onQuantity,
   onRemove,
   onClear,
@@ -96,7 +102,8 @@ export function TicketPanel({
   const over = lines.filter((line) => line.quantity > line.available);
   const subtotal = lines.reduce((sum, line) => sum + Number(line.price) * line.quantity, 0);
   const off = discountOf(subtotal, form);
-  const total = subtotal - off;
+  const fee = Number(deliveryFee) > 0 ? Number(deliveryFee) : 0;
+  const total = subtotal - off + fee;
   const money = (amount: number) => formatMoney(amount.toFixed(2), 'en');
 
   return (
@@ -209,25 +216,27 @@ export function TicketPanel({
           </ul>
         )}
         <div className="grid gap-2 border-t border-border p-3">
-          <Fold
-            title={t('customerSection')}
-            summary={[form.contactName, form.contactPhone].filter(Boolean).join(' · ')}
-            open={open === 'customer'}
-            onToggle={() => toggle('customer')}
-          >
-            <Label text={t('customer')} error={errors.contactName}>
-              <Input
-                value={form.contactName}
-                onChange={(e) => onForm({ contactName: e.target.value })}
-              />
-            </Label>
-            <Label text={t('phone')} error={errors.contactPhone}>
-              <PhoneInput
-                value={form.contactPhone}
-                onChange={(e) => onForm({ contactPhone: e.target.value })}
-              />
-            </Label>
-          </Fold>
+          {social ? null : (
+            <Fold
+              title={t('customerSection')}
+              summary={[form.contactName, form.contactPhone].filter(Boolean).join(' · ')}
+              open={open === 'customer'}
+              onToggle={() => toggle('customer')}
+            >
+              <Label text={t('customer')} error={errors.contactName}>
+                <Input
+                  value={form.contactName}
+                  onChange={(e) => onForm({ contactName: e.target.value })}
+                />
+              </Label>
+              <Label text={t('phone')} error={errors.contactPhone}>
+                <PhoneInput
+                  value={form.contactPhone}
+                  onChange={(e) => onForm({ contactPhone: e.target.value })}
+                />
+              </Label>
+            </Fold>
+          )}
           <Fold
             title={t('discountSection')}
             summary={[
@@ -309,6 +318,12 @@ export function TicketPanel({
             <div className="flex justify-between text-success">
               <dt>{t('discount')}</dt>
               <dd className="tabular-nums">− {money(off)}</dd>
+            </div>
+          ) : null}
+          {fee > 0 ? (
+            <div className="flex justify-between">
+              <dt className="text-muted-foreground">{t('deliveryFee')}</dt>
+              <dd className="tabular-nums">{money(fee)}</dd>
             </div>
           ) : null}
           <div className="flex items-baseline justify-between pt-1">

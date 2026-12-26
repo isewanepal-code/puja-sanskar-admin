@@ -43,7 +43,7 @@ import { formatDate, formatMoney } from '@/lib/format';
 import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
 
-const CHANNELS = ['STORE', 'ONLINE'] as const;
+const CHANNELS = ['STORE', 'ONLINE', 'SOCIAL'] as const;
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
 export async function DashboardScreen({
@@ -375,7 +375,11 @@ export async function DashboardScreen({
                       <div
                         className={cn(
                           'h-full rounded-full',
-                          channel === 'STORE' ? 'bg-primary' : 'bg-warning',
+                          channel === 'STORE'
+                            ? 'bg-primary'
+                            : channel === 'SOCIAL'
+                              ? 'bg-success'
+                              : 'bg-warning',
                         )}
                         style={{ width: `${total > 0 ? Math.round((soldNow / total) * 100) : 0}%` }}
                       />

@@ -26,6 +26,12 @@ const page = (
 export const searchPages: SearchPage[] = [
   page('dashboard', 'dashboard', 'home summary today'),
   page('counterSale', 'counterSale', 'pos shop bill quick sale', 'orders:sell'),
+  page(
+    'socialSale',
+    'socialSale',
+    'whatsapp messenger instagram viber tiktok phone chat sale',
+    'orders:sell',
+  ),
   page('orders', 'orders', 'order list online', 'orders:read'),
   page('bills', 'bills', 'invoice receipt', 'orders:read'),
   page('customers', 'customers', 'people buyers', 'customers:read'),

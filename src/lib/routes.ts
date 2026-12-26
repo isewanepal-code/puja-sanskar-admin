@@ -12,6 +12,7 @@ export const routes = {
   orders: () => '/orders',
   order: (id: string) => `/orders/${id}`,
   counterSale: () => '/counter',
+  socialSale: () => '/social-sales',
   bills: () => '/orders/bills',
   customerReturns: () => '/orders/returns',
   newCustomerReturn: (orderId?: string) => withQuery('/orders/returns/new', { order: orderId }),

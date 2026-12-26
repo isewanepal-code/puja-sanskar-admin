@@ -22,10 +22,29 @@ export const ORDER_STATUSES = [
   'COMPLETED',
   'CANCELLED',
 ] as const satisfies readonly OrderStatus[];
-export const ORDER_CHANNELS = ['ONLINE', 'STORE'] as const satisfies readonly Order['channel'][];
+export const ORDER_CHANNELS = [
+  'ONLINE',
+  'STORE',
+  'SOCIAL',
+] as const satisfies readonly Order['channel'][];
 export const CHECKOUT_METHODS = ['ACCOUNT', 'QUICK_PAY'] as const;
 
-export type OrderFilter = { status?: string; channel?: string; checkoutMethod?: string };
+export const SOCIAL_PLATFORMS = [
+  'WHATSAPP',
+  'MESSENGER',
+  'INSTAGRAM',
+  'VIBER',
+  'TIKTOK',
+  'PHONE',
+  'OTHER',
+] as const satisfies readonly NonNullable<Order['socialPlatform']>[];
+
+export type OrderFilter = {
+  status?: string;
+  channel?: string;
+  checkoutMethod?: string;
+  socialPlatform?: string;
+};
 
 const money = (amount: string) => formatMoney(amount, 'en');
 
@@ -73,7 +92,10 @@ export function ordersResource(filter: OrderFilter, name: Name): Resource<Order>
         key: 'channel',
         cell: (row) => (
           <>
-            <div>{name(`channels.${row.channel}`)}</div>
+            <div>
+              {name(`channels.${row.channel}`)}
+              {row.socialPlatform ? ` · ${name(`platforms.${row.socialPlatform}`)}` : ''}
+            </div>
             <div className="text-xs text-muted-foreground">
               {name(`fulfilments.${row.fulfilment}`)}
             </div>

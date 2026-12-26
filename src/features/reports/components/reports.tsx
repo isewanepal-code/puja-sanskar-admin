@@ -34,7 +34,7 @@ const amount = <T,>(key: keyof T & string, header: string) => ({
 function SalesTotals({ totals }: { totals: Totals }) {
   const t = useTranslations('reports.columns');
   return (
-    <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+    <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-7">
       <Figure label={t('bills')} value={String(totals.bills)} />
       <Figure label={t('grossTotal')} value={money(totals.grossTotal)} />
       <Figure label={t('discountTotal')} value={money(totals.discountTotal)} />
@@ -448,6 +448,7 @@ export function ItemSalesReport() {
             label={t('counter')}
             value={String(totals.counterSingle + totals.counterInKits)}
           />
+          <Figure label={t('social')} value={String(totals.socialSingle + totals.socialInKits)} />
           <Figure label={t('returned')} value={String(totals.returned)} />
           <Figure label={t('damaged')} value={String(totals.damaged)} />
           <Figure label={t('salesValue')} value={money(totals.salesValue)} />
@@ -474,6 +475,8 @@ export function ItemSalesReport() {
         count<ItemSalesRow>('onlineInKits', t('onlineInKits')),
         count<ItemSalesRow>('counterSingle', t('counterSingle')),
         count<ItemSalesRow>('counterInKits', t('counterInKits')),
+        count<ItemSalesRow>('socialSingle', t('socialSingle')),
+        count<ItemSalesRow>('socialInKits', t('socialInKits')),
         count<ItemSalesRow>('returned', t('returned')),
         count<ItemSalesRow>('damaged', t('damaged')),
         amount<ItemSalesRow>('salesValue', t('salesValue')),
@@ -494,6 +497,16 @@ export function ItemSalesReport() {
 type BreakdownData = Schema<'BreakdownResponse'>;
 type BreakdownLine = BreakdownData['rows'][number];
 
+const PLATFORM_LABELS = {
+  WHATSAPP: 1,
+  MESSENGER: 1,
+  INSTAGRAM: 1,
+  VIBER: 1,
+  TIKTOK: 1,
+  PHONE: 1,
+  OTHER: 1,
+} as const;
+
 // Which figures mean something for each way of looking.
 const SHOWN = {
   item: ['count', 'quantity', 'amount', 'cost', 'profit'],
@@ -503,11 +516,13 @@ const SHOWN = {
   staff: ['count', 'amount', 'received', 'due'],
   branch: ['count', 'amount', 'received', 'due'],
   expense: ['count', 'amount'],
+  platform: ['count', 'amount', 'received', 'due'],
 } as const;
 
 // Sales, cost, money and expenses by item, category, kit, customer, staff, branch or kind.
 export function AnalysisReport() {
   const t = useTranslations('reports.analysis');
+  const ts = useTranslations('socialSale.platforms');
   const figure = (key: 'amount' | 'cost' | 'profit' | 'received' | 'due') => ({
     key,
     header: t(key),
@@ -530,7 +545,7 @@ export function AnalysisReport() {
     <>
       <ReportScreen<BreakdownData, BreakdownLine>
         path="/admin/reports/breakdown"
-        filters={['by', 'range', 'fiscalYear']}
+        filters={['by', 'channel', 'range', 'fiscalYear']}
         rows={(data) => data.rows}
         rowKey={(row) => row.key}
         summary={(data) => (
@@ -548,7 +563,9 @@ export function AnalysisReport() {
             header: t('name'),
             cell: (row) => (
               <>
-                {row.name}
+                {data?.by === 'platform' && row.name in PLATFORM_LABELS
+                  ? ts(row.name as keyof typeof PLATFORM_LABELS)
+                  : row.name}
                 {row.detail ? (
                   <span className="ml-2 text-xs text-muted-foreground">{row.detail}</span>
                 ) : null}

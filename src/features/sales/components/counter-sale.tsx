@@ -12,6 +12,8 @@ import { routes } from '@/lib/routes';
 import { usePageDraft } from '@/lib/use-page-draft';
 
 import { CataloguePanel } from './counter/catalogue-panel';
+import { EMPTY_SOCIAL, type SocialForm } from './counter/social';
+import { SocialDetails } from './counter/social-details';
 import { TicketPanel } from './counter/ticket-panel';
 import { EMPTY_FORM, type Line, type Pack, type SaleForm } from './counter/types';
 
@@ -43,8 +45,11 @@ const MONEY = /^\d{1,13}(\.\d{1,2})?$/;
 const PHONE = /^9[678][0-9]{8}$/;
 
 // A sale at the shop counter: tap what is sold onto the bill, then the order it becomes takes the payment.
-export function CounterSale() {
+// With `social`, the same screen records a sale taken over chat or phone: it also asks where
+// the customer came from, who they are (found by phone) and how it reaches them.
+export function CounterSale({ social: isSocial = false }: { social?: boolean }) {
   const t = useTranslations('counterSale');
+  const ts = useTranslations('socialSale');
   const tf = useTranslations('forms');
   const toast = useToast();
   const router = useRouter();
@@ -52,6 +57,7 @@ export function CounterSale() {
 
   const [lines, setLines] = useState<Line[]>([]);
   const [form, setForm] = useState<SaleForm>(EMPTY_FORM);
+  const [social, setSocial] = useState<SocialForm>(EMPTY_SOCIAL);
   const [errors, setErrors] = useState<Record<string, string>>({});
   // One key per sale: a resend after a lost answer gives back the same order.
   const [saleKey, setSaleKey] = useState(() => crypto.randomUUID());
@@ -71,8 +77,12 @@ export function CounterSale() {
               }),
             )
             .min(1, t('noLines')),
-          contactName: z.string().max(120),
-          contactPhone: z.union([z.literal(''), z.string().regex(PHONE, t('phone'))]),
+          contactName: isSocial
+            ? z.string().trim().min(1, ts('nameNeeded')).max(120)
+            : z.string().max(120),
+          contactPhone: isSocial
+            ? z.string().regex(PHONE, ts('phoneNeeded'))
+            : z.union([z.literal(''), z.string().regex(PHONE, t('phone'))]),
           couponCode: z.string().max(40),
           discountValue: z.union([z.literal(''), z.string().regex(MONEY, t('amount'))]),
           discountReason: z.string().max(300),
@@ -96,8 +106,18 @@ export function CounterSale() {
               lines.reduce((sum, line) => sum + Number(line.price) * line.quantity, 0),
           { path: ['discountValue'], message: t('discountTooBig') },
         ),
-    [t, form.discountKind, lines],
+    [t, ts, isSocial, form.discountKind, lines],
   );
+
+  // Changing a box takes its message away.
+  function clearErrors(patch: object) {
+    setErrors((current) => {
+      const next = { ...current };
+      for (const key of Object.keys(patch)) delete next[key];
+      if ('platform' in patch) delete next.platform;
+      return next;
+    });
+  }
 
   // Tapping a thing again adds one more of it.
   function add(pack: Pack) {
@@ -115,7 +135,7 @@ export function CounterSale() {
 
   const sell = useMutation({
     mutationFn: (body: unknown) =>
-      request<Order>('POST', '/admin/store-sales', {
+      request<Order>('POST', isSocial ? '/admin/social-sales' : '/admin/store-sales', {
         body,
         headers: { 'Idempotency-Key': saleKey },
       }),
@@ -132,13 +152,17 @@ export function CounterSale() {
 
   // A sale half-made is kept as a draft in this browser: a power cut or lost connection costs nothing.
   const page = usePageDraft({
-    key: 'counter-sale',
-    value: { lines, form },
-    dirty: lines.length > 0 || JSON.stringify(form) !== JSON.stringify(EMPTY_FORM),
+    key: isSocial ? 'social-sale' : 'counter-sale',
+    value: { lines, form, social },
+    dirty:
+      lines.length > 0 ||
+      JSON.stringify(form) !== JSON.stringify(EMPTY_FORM) ||
+      JSON.stringify(social) !== JSON.stringify(EMPTY_SOCIAL),
     saved: sell.isSuccess,
     onRestore: (kept) => {
       setLines(kept.lines);
       setForm({ ...EMPTY_FORM, ...kept.form });
+      setSocial({ ...EMPTY_SOCIAL, ...kept.social });
     },
   });
   function submit() {
@@ -153,15 +177,59 @@ export function CounterSale() {
       note: form.note.trim(),
     };
     const parsed = schema.safeParse(values);
-    if (!parsed.success) {
-      setErrors(
-        Object.fromEntries(
+    const problems: Record<string, string> = parsed.success
+      ? {}
+      : Object.fromEntries(
           parsed.error.issues.map((issue) => [String(issue.path[0]), issue.message]),
-        ),
-      );
+        );
+    if (isSocial) {
+      if (!social.platform) problems.platform = ts('platformNeeded');
+      if (social.fulfilment === 'DELIVERY' && !social.addressLine.trim())
+        problems.addressLine = ts('addressNeeded');
+      if (social.deliveryFee.trim() && !MONEY.test(social.deliveryFee.trim()))
+        problems.deliveryFee = t('amount');
+    }
+    if (Object.keys(problems).length > 0) {
+      setErrors(problems);
       return;
     }
     setErrors({});
+    if (isSocial) {
+      const delivery = social.fulfilment === 'DELIVERY';
+      sell.mutate({
+        platform: social.platform,
+        phone: `+977${values.contactPhone}`,
+        name: values.contactName,
+        fulfilment: social.fulfilment,
+        lines: values.lines
+          .filter((line) => line.kind === 'pack')
+          .map((line) => ({ variantId: line.id, quantity: line.quantity })),
+        kits: values.lines
+          .filter((line) => line.kind === 'kit')
+          .map((line) => ({ kitId: line.id, quantity: line.quantity })),
+        ...(delivery && {
+          address: {
+            addressLine: social.addressLine.trim(),
+            ...(social.area.trim() && { area: social.area.trim() }),
+            ...(social.city.trim() && { city: social.city.trim() }),
+            ...(social.landmark.trim() && { landmark: social.landmark.trim() }),
+          },
+          ...(social.deliveryFee.trim() && { deliveryFee: social.deliveryFee.trim() }),
+          ...(social.neededBy && { neededBy: social.neededBy }),
+        }),
+        ...(!delivery && social.handedOver && { handedOver: true }),
+        ...(values.couponCode && { couponCode: values.couponCode.toUpperCase() }),
+        ...(values.note && { note: values.note }),
+        ...(values.discountValue && {
+          discount: {
+            kind: form.discountKind,
+            value: values.discountValue,
+            reason: values.discountReason,
+          },
+        }),
+      });
+      return;
+    }
     sell.mutate({
       lines: values.lines
         .filter((line) => line.kind === 'pack')
@@ -208,6 +276,23 @@ export function CounterSale() {
     <>
       {page.guard}
       {page.banner}
+      {isSocial ? (
+        <div className="mb-5">
+          <SocialDetails
+            social={social}
+            sale={form}
+            errors={errors}
+            onSocial={(patch) => {
+              setSocial((current) => ({ ...current, ...patch }));
+              clearErrors(patch);
+            }}
+            onSale={(patch) => {
+              setForm((current) => ({ ...current, ...patch }));
+              clearErrors(patch);
+            }}
+          />
+        </div>
+      ) : null}
       <div className="grid gap-5 lg:h-[calc(100vh-13rem)] lg:min-h-[32rem] lg:grid-cols-[minmax(0,1fr)_25rem]">
         <CataloguePanel onAdd={add} searchRef={searchRef} />
         <TicketPanel
@@ -215,6 +300,8 @@ export function CounterSale() {
           form={form}
           errors={errors}
           pending={sell.isPending}
+          social={isSocial}
+          deliveryFee={isSocial && social.fulfilment === 'DELIVERY' ? social.deliveryFee : ''}
           onQuantity={(id, quantity) =>
             setLines((current) =>
               current.map((line) => (line.id === id ? { ...line, quantity } : line)),
@@ -224,6 +311,7 @@ export function CounterSale() {
           onClear={() => {
             setLines([]);
             setForm(EMPTY_FORM);
+            setSocial(EMPTY_SOCIAL);
             setErrors({});
           }}
           onForm={(patch) => setForm((current) => ({ ...current, ...patch }))}

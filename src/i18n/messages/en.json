@@ -163,6 +163,7 @@
     "sections": {
       "dashboard": "Dashboard",
       "counterSale": "Counter sale",
+      "socialSale": "Social sales",
       "orders": "Orders",
       "customers": "Customers",
       "items": "All items",
@@ -275,7 +276,8 @@
     "sectionHelp": {
       "dashboard": "Today's sales, orders and what needs your attention, at a glance.",
       "counterSale": "Sell right at the shop counter (POS). The bill is ready at once.",
-      "orders": "Online and counter orders, and their delivery.",
+      "socialSale": "Record a sale taken over WhatsApp, Messenger, Instagram, Viber, TikTok or phone. Stock goes down at once and the customer is kept by phone number.",
+      "orders": "Online, counter and chat/phone orders, and their delivery.",
       "customers": "Customers, their carts, wishlists and messages.",
       "items": "What you sell: items, prices, packs and photos. The icons on a row open colours and sizes, offers and archive.",
       "options": "Kinds of difference such as colour, size, length and weight, and their values. Set them up once here, then tick them on an item.",
@@ -377,6 +379,7 @@
       "kits": "Puja sets",
       "pujas": "Pujas and samagri lists",
       "counterSale": "Sell at the shop",
+      "socialSale": "Chat and phone sales",
       "orders": "Orders and bills",
       "customers": "Customers",
       "money": "Cash and bank",
@@ -515,7 +518,8 @@
     "byChannel": "Online and counter",
     "channels": {
       "ONLINE": "Sold online",
-      "STORE": "Sold at the counter"
+      "STORE": "Sold at the counter",
+      "SOCIAL": "Sold on chat and phone"
     },
     "channelNote": "{bills, plural, one {# bill} other {# bills}}; one shared stock",
     "counts": {
@@ -703,7 +707,8 @@
     },
     "channel": {
       "ONLINE": "Online",
-      "STORE": "Counter"
+      "STORE": "Counter",
+      "SOCIAL": "Social"
     },
     "fulfilment": {
       "DELIVERY": "Delivery",
@@ -2452,11 +2457,13 @@
       "filters": {
         "status": "Every status",
         "channel": "Every channel",
-        "checkoutMethod": "Every checkout"
+        "checkoutMethod": "Every checkout",
+        "socialPlatform": "Every platform"
       },
       "channels": {
         "ONLINE": "Online",
-        "STORE": "Counter"
+        "STORE": "Counter",
+        "SOCIAL": "Social sales"
       },
       "fulfilments": {
         "DELIVERY": "Delivery",
@@ -2471,7 +2478,16 @@
         "CASH_ON_DELIVERY": "Cash on delivery",
         "SOMEONE_ELSE": "Someone else pays"
       },
-      "about": "Online and counter orders. Press a row to change its status."
+      "about": "Online and counter orders. Press a row to change its status.",
+      "platforms": {
+        "WHATSAPP": "WhatsApp",
+        "MESSENGER": "Messenger",
+        "INSTAGRAM": "Instagram",
+        "VIBER": "Viber",
+        "TIKTOK": "TikTok",
+        "PHONE": "Phone call",
+        "OTHER": "Other"
+      }
     },
     "branches": {
       "title": "Branches",
@@ -3454,6 +3470,7 @@
     "tabs": {
       "orders": "Orders",
       "counterSale": "Counter sale",
+      "socialSale": "Social sales",
       "bills": "Bills"
     }
   },
@@ -3582,7 +3599,8 @@
     "fixStock": "Lower the quantity or remove what is short to record the sale.",
     "notEnough": "Not enough stock at this branch: {items}",
     "discountTooBig": "The discount cannot be more than the sale.",
-    "allShort": "Every kit here has run out of something. Turn on “Show kits that are short here”, or buy the missing items."
+    "allShort": "Every kit here has run out of something. Turn on “Show kits that are short here”, or buy the missing items.",
+    "deliveryFee": "Delivery fee"
   },
   "customersSection": {
     "title": "Customers",
@@ -3724,7 +3742,10 @@
       "returned": "Returned",
       "damaged": "Damaged",
       "salesValue": "Sales value",
-      "inStock": "In stock now"
+      "inStock": "In stock now",
+      "social": "Sold on chat and phone",
+      "socialSingle": "Social",
+      "socialInKits": "Social in kits"
     },
     "searches": {
       "note": "The words customers searched for in the website search box. If a word was not found (red), add it to the \"Other names\" of the item, category, kit or puja; after that customers find it with that word too.",
@@ -3753,7 +3774,8 @@
       "customer": "Customer",
       "staff": "Staff",
       "branch": "Branch",
-      "expense": "Expense kind"
+      "expense": "Expense kind",
+      "platform": "Chat / phone platform"
     },
     "analysis": {
       "name": "Name",
@@ -3765,6 +3787,13 @@
       "received": "Received",
       "due": "Due",
       "note": "Cancelled orders are left out. Sales include VAT; cost is what the goods sold were bought for, less returns."
+    },
+    "channel": "Sold through",
+    "allChannels": "All",
+    "channels": {
+      "ONLINE": "Online",
+      "STORE": "Counter",
+      "SOCIAL": "Social (chat/phone)"
     }
   },
   "system": {
@@ -3983,6 +4012,10 @@
     "suppliers": {
       "title": "Suppliers",
       "intro": "The people and shops you buy from, and what you still owe them."
+    },
+    "socialSale": {
+      "title": "Social sales",
+      "intro": "A sale a customer made over chat or phone. Choose where it came from, find the customer by phone number (or add them), pick the items and record it. Stock goes down at once; take payment on the order."
     }
   },
   "select": {
@@ -4071,6 +4104,7 @@
     "pages": {
       "dashboard": "Dashboard",
       "counterSale": "Counter sale",
+      "socialSale": "Social sales",
       "orders": "Orders",
       "bills": "Bills",
       "customers": "Customers",
@@ -4195,7 +4229,8 @@
       "questions": "Website",
       "returnRequests": "Returns",
       "stockAlerts": "Stock",
-      "siteDisplay": "Website"
+      "siteDisplay": "Website",
+      "socialSale": "Sell"
     }
   },
   "kitPrice": {
@@ -6113,5 +6148,43 @@
     "printed": "Printed {date}",
     "rows": "{count, plural, one {# row} other {# rows}}",
     "cut": "first 5,000 rows only"
+  },
+  "socialSale": {
+    "platform": "Where did the customer ask?",
+    "platformNeeded": "Choose the platform",
+    "phone": "Customer phone",
+    "phoneNeeded": "Enter a 10-digit mobile number",
+    "name": "Customer name",
+    "nameNeeded": "Enter the customer name",
+    "looking": "Looking for this number…",
+    "existing": "Existing customer",
+    "newCustomer": "New customer: will be added",
+    "matches": "Customers with a similar number",
+    "history": "Earlier orders",
+    "orderCount": "{count, plural, =0 {No orders} one {# order} other {# orders}}",
+    "noOrders": "No orders yet.",
+    "how": "How does it reach them?",
+    "fulfilments": {
+      "PICKUP": "Pickup",
+      "DELIVERY": "Delivery"
+    },
+    "handedOver": "Already handed over",
+    "addressLine": "Address",
+    "addressNeeded": "Enter the delivery address",
+    "area": "Area",
+    "city": "City",
+    "landmark": "Landmark",
+    "deliveryFee": "Delivery fee (Rs)",
+    "neededBy": "Needed by (optional)",
+    "platforms": {
+      "WHATSAPP": "WhatsApp",
+      "MESSENGER": "Messenger",
+      "INSTAGRAM": "Instagram",
+      "VIBER": "Viber",
+      "TIKTOK": "TikTok",
+      "PHONE": "Phone call",
+      "OTHER": "Other"
+    },
+    "filter": "Every platform"
   }
 }

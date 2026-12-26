@@ -8,6 +8,7 @@ export type NavSection = {
     | 'dashboard'
     | 'manual'
     | 'counterSale'
+    | 'socialSale'
     | 'orders'
     | 'customers'
     | 'items'
@@ -270,6 +271,7 @@ export const navigation: NavGroup[] = [
     key: 'sell',
     sections: [
       { key: 'counterSale', href: routes.counterSale(), icon: 'store', permission: 'orders:sell' },
+      { key: 'socialSale', href: routes.socialSale(), icon: 'chat', permission: 'orders:sell' },
       { key: 'orders', href: routes.orders(), icon: 'bag', permission: 'orders:read' },
       { key: 'bills', href: routes.bills(), icon: 'list', permission: 'orders:read' },
       { key: 'customers', href: routes.customers(), icon: 'user', permission: 'customers:read' },

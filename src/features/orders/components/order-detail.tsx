@@ -28,6 +28,7 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
 export async function OrderDetail({ params }: Pick<PageProps<'/[locale]/orders/[id]'>, 'params'>) {
   const locale = await resolveLocale(params);
   const t = await getTranslations({ locale, namespace: 'orders' });
+  const ts = await getTranslations({ locale, namespace: 'socialSale' });
   const order = await loadOrder((await params).id);
   const money = (amount: string) => formatMoney(amount, 'en');
   const person = order.customer;
@@ -42,7 +43,8 @@ export async function OrderDetail({ params }: Pick<PageProps<'/[locale]/orders/[
         <h1 className="font-heading text-2xl font-semibold">{order.number}</h1>
         <OrderStatusBadge status={order.status} />
         <span className="text-sm text-muted-foreground">
-          {formatDateTime(order.createdAt, 'en')} · {t(`channel.${order.channel}`)} ·{' '}
+          {formatDateTime(order.createdAt, 'en')} · {t(`channel.${order.channel}`)}
+          {order.socialPlatform ? ` (${ts(`platforms.${order.socialPlatform}`)})` : ''} ·{' '}
           {t(`fulfilment.${order.fulfilment}`)}
         </span>
       </header>

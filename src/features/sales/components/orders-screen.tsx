@@ -11,6 +11,7 @@ import {
   CHECKOUT_METHODS,
   ORDER_CHANNELS,
   ORDER_STATUSES,
+  SOCIAL_PLATFORMS,
   ordersResource,
   type Order,
   type OrderFilter,
@@ -20,6 +21,7 @@ import {
 const FILTERS = [
   ['status', ORDER_STATUSES, 'statuses'],
   ['channel', ORDER_CHANNELS, 'channels'],
+  ['socialPlatform', SOCIAL_PLATFORMS, 'platforms'],
   ['checkoutMethod', CHECKOUT_METHODS, 'checkouts'],
 ] as const;
 
