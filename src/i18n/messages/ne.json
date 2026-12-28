@@ -1110,6 +1110,7 @@
       "holdsTotal": "{count} × {amount} = {total}",
       "needHolds": "लाइन {n}: एउटा बोरा, बाकस वा रोलमा कति छ र कुन एकाइमा लेख्नुहोस् (जस्तै २५ kg)",
       "sellUnit": "बेच्ने एकाइ",
+      "holdsOne": "एक {unit}मा कति {measure}",
       "holdsCol": "एउटामा कति",
       "boughtUnit": "खरिद एकाइ"
     },

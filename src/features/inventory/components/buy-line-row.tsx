@@ -109,6 +109,7 @@ export function LineRow({
     measures[0];
   const holdsUnitKnown = measures.some((u) => u.value === line.holdsUnitId);
   const holdsSymbol = measures.find((u) => u.value === line.holdsUnitId)?.detail ?? '';
+  const holdsLabel = measures.find((u) => u.value === line.holdsUnitId)?.label ?? '';
   const unitLabel = boughtIn?.label ?? '';
   // The line is a pack (3 sacks of 25 kg) when a count is given in a unit other than the one bought.
   const container = num(line.holds) > 0 && holdsUnitKnown && line.holdsUnitId !== line.unitId;
@@ -117,9 +118,10 @@ export function LineRow({
       line.container !== container ||
       line.needsHolds !== needsHolds ||
       line.unitLabel !== unitLabel ||
-      line.holdsSymbol !== holdsSymbol
+      line.holdsSymbol !== holdsSymbol ||
+      line.holdsLabel !== holdsLabel
     ) {
-      onChange({ container, needsHolds, unitLabel, holdsSymbol });
+      onChange({ container, needsHolds, unitLabel, holdsSymbol, holdsLabel });
     } else if (!holdsUnitKnown && bigMeasure && line.productId) {
       onChange({ holdsUnitId: bigMeasure.value });
     }
@@ -128,6 +130,8 @@ export function LineRow({
     needsHolds,
     unitLabel,
     holdsSymbol,
+    holdsLabel,
+    line.holdsLabel,
     line.container,
     line.needsHolds,
     line.unitLabel,
@@ -162,6 +166,7 @@ export function LineRow({
             source={choices.buyItems}
             placeholder={t('itemSearch')}
             wrapValue
+            openOnMount={line.fresh}
             value={line.productId}
             onChange={(value) =>
               onChange({
@@ -260,7 +265,11 @@ export function LineRow({
         </td>
         <td className={cn(cell, bad(needsHolds && !(num(line.holds) > 0)))}>
           <input
-            aria-label={label(t('holdsCol'))}
+            aria-label={label(
+              boughtIn && holdsLabel
+                ? t('holdsOne', { unit: unitLabel, measure: holdsLabel })
+                : t('holdsCol'),
+            )}
             inputMode="decimal"
             value={line.holds}
             disabled={!boughtIn || line.holdsUnitId === line.unitId}

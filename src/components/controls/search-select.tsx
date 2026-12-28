@@ -53,6 +53,8 @@ type Props = {
   // Packs of these items are left out too (another size of an item already chosen).
   excludeProducts?: string[];
   className?: string;
+  // Opens its list once when it first appears (a row just added, so the next thing is to pick).
+  openOnMount?: boolean;
   'aria-label'?: string;
 };
 
@@ -77,11 +79,12 @@ export function SearchSelect({
   exclude,
   excludeProducts,
   className,
+  openOnMount = false,
   'aria-label': ariaLabel,
 }: Props) {
   const t = useTranslations('select');
   const listId = useId();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(openOnMount && !disabled);
   const [text, setText] = useState('');
   const q = useDebounced(text.trim());
   const [active, setActive] = useState(0);

@@ -26,6 +26,10 @@ export type Line = {
   // The names the pack is called by: the unit bought in (बोरा) and the unit it holds (kg).
   unitLabel: string;
   holdsSymbol: string;
+  // The same unit by its full name (ग्राम), for the column heading.
+  holdsLabel: string;
+  // Added by "add another item": its item list opens by itself.
+  fresh?: boolean;
 };
 
 export const emptyLine = (productId = ''): Line => ({
@@ -46,6 +50,7 @@ export const emptyLine = (productId = ''): Line => ({
   holdsUnitId: '',
   unitLabel: '',
   holdsSymbol: '',
+  holdsLabel: '',
 });
 export const cell = 'border-r border-b border-border p-0 align-middle';
 export const th = 'border-r border-b border-border px-2 py-2 font-medium';

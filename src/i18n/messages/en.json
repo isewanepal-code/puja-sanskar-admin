@@ -5495,6 +5495,7 @@
       "holdsTotal": "{count} × {amount} = {total}",
       "needHolds": "Line {n}: write how much one sack, box or roll holds, and the unit (for example 25 kg)",
       "sellUnit": "Sell unit",
+      "holdsOne": "In one {unit}, how many {measure}",
       "holdsCol": "In one",
       "boughtUnit": "Bought in"
     },

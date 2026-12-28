@@ -108,6 +108,18 @@ export function SimpleBuyPage({ itemId, back }: { itemId?: string; back?: string
   };
   const firstProblem = lines.map(problem).find(Boolean) ?? null;
 
+  // The heading says what "in one" means when every pack on the sheet is the same kind (one sack
+  // holds how many grams); when the kinds differ it stays general.
+  const packs = new Set(
+    lines
+      .filter((l) => l.unitLabel && l.holdsLabel && l.needsHolds)
+      .map((l) => `${l.unitLabel}|${l.holdsLabel}`),
+  );
+  const [onePack] = packs.size === 1 ? [...packs] : [];
+  const [packUnit, packMeasure] = onePack ? onePack.split('|') : [];
+  const holdsHead = onePack
+    ? t('holdsOne', { unit: packUnit!, measure: packMeasure! })
+    : t('holdsCol');
   const grand = lines.reduce((sum, l) => sum + (num(l.quantity) || 0) * (num(l.rate) || 0), 0);
   const vatTotal = lines.reduce(
     (sum, l) => sum + (num(l.quantity) || 0) * (num(l.rate) || 0) * (vatOf(l) / 100),
@@ -333,7 +345,7 @@ export function SimpleBuyPage({ itemId, back }: { itemId?: string; back?: string
                 <th className={`${th} text-right`}>{t('quantity')} *</th>
                 <th className={`${th} text-left`}>{t('boughtUnit')} *</th>
                 <th className={`${th} text-left`}>{t('sellUnit')}</th>
-                <th className={`${th} text-right`}>{t('holdsCol')}</th>
+                <th className={`${th} text-right`}>{holdsHead}</th>
                 <th className={`${th} text-right`}>{t('rateCol')} *</th>
                 <th className={`${th} text-left`}>{t('vat')}</th>
                 <th className={`${th} text-left`}>{t('expires')}</th>
@@ -359,7 +371,15 @@ export function SimpleBuyPage({ itemId, back }: { itemId?: string; back?: string
           </table>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Button variant="secondary" onClick={() => setLines((all) => [...all, emptyLine()])}>
+          <Button
+            variant="secondary"
+            onClick={() =>
+              setLines((all) => [
+                ...all.map((l) => (l.fresh ? { ...l, fresh: false } : l)),
+                { ...emptyLine(), fresh: true },
+              ])
+            }
+          >
             <Icon name="plus" size={16} />
             {t('addLine')}
           </Button>
