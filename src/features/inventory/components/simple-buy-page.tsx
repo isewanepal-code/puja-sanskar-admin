@@ -319,7 +319,8 @@ export function SimpleBuyPage({ itemId, back }: { itemId?: string; back?: string
       <section className="grid gap-3">
         <h2 className="font-heading text-base font-semibold">{t('what')}</h2>
         <p className="text-xs text-muted-foreground">{t('sheetNote')}</p>
-        <div className="overflow-x-auto rounded-lg border border-border bg-card">
+        {/* The sheet scrolls inside its own box so the heading row stays in view while rows are added. */}
+        <div className="max-h-[70vh] overflow-auto rounded-lg border border-border bg-card">
           <table className="w-full min-w-[1280px] table-fixed border-separate border-spacing-0 text-sm">
             <colgroup>
               <col style={{ width: 32 }} />
@@ -336,7 +337,7 @@ export function SimpleBuyPage({ itemId, back }: { itemId?: string; back?: string
               <col style={{ width: 90 }} />
               <col style={{ width: 40 }} />
             </colgroup>
-            <thead className="bg-muted text-xs whitespace-nowrap text-muted-foreground">
+            <thead className="sticky top-0 z-10 bg-muted text-xs whitespace-nowrap text-muted-foreground">
               <tr>
                 <th className={`${th} text-center`}>#</th>
                 <th className={`${th} text-left`}>{t('item')} *</th>
