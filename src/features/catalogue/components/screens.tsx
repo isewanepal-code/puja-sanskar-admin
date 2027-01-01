@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react';
 
 import { SearchSelect } from '@/components/controls';
 import { ResourceScreen, WorkbookUploadButton } from '@/components/resource';
+import { IconButton } from '@/components/ui/button';
 import { choices } from '@/lib/choices';
 import { countryChoices } from '@/lib/countries';
 
@@ -18,6 +19,7 @@ import {
   sourcesResource,
   unitsResource,
 } from '../resources';
+import { CategoryOptionsModal } from './category-options-modal';
 
 export function CategoriesScreen() {
   const choices = useQuery({
@@ -31,7 +33,23 @@ export function CategoriesScreen() {
     );
     return categoriesResource((id) => names.get(id));
   }, [choices.data]);
-  return <ResourceScreen resource={resource} />;
+  const t = useTranslations('catalogue.categoryOptions');
+  const [kindsOf, setKindsOf] = useState<{ id: string; name: string } | null>(null);
+  return (
+    <>
+      <ResourceScreen
+        resource={resource}
+        rowActions={(row) => (
+          <IconButton
+            icon="list"
+            label={t('open')}
+            onClick={() => setKindsOf({ id: row.id, name: row.nameNe })}
+          />
+        )}
+      />
+      <CategoryOptionsModal category={kindsOf} onClose={() => setKindsOf(null)} />
+    </>
+  );
 }
 
 export const MaterialsScreen = () => <ResourceScreen resource={materialsResource} />;

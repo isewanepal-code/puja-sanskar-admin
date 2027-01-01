@@ -3273,6 +3273,16 @@
       "materials": "What a puja needs, for example camphor, kept once. Adding an item makes its samagri; pujas list their samagri from here.",
       "sources": "Where the facts about a samagri came from: a book, a website, a pandit. It is only a record and changes nothing in the shop.",
       "companies": "The parent companies that make your brands (Surya Nepal, Patanjali …). Add a company once, then pick it on its brands."
+    },
+    "categoryOptions": {
+      "open": "Kinds for entry (material, weight, colour …)",
+      "title": "Kinds of {name}",
+      "intro": "What an item of this category is entered with in Smart add. Tick a kind to offer it; Required asks for it before saving; Makes packs differ gives each value its own price and stock.",
+      "inherited": "From the parent category: {kinds}. Change those on the parent.",
+      "alsoAbove": "also on the parent",
+      "required": "Required",
+      "variant": "Makes packs differ",
+      "saved": "Saved"
     }
   },
   "contentSection": {

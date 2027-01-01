@@ -123,7 +123,10 @@
           "Off hides the category and its items from the website menu."
         ]
       ],
-      "tips": ["Do not delete a category that has items; move the items first."]
+      "tips": [
+        "Do not delete a category that has items; move the items first.",
+        "The list icon at the end of a row opens \"Kinds for entry\": tick the kinds of difference (material, weight, colour …) an item of this category is entered with in Smart add. Required asks for it before saving; Makes packs differ gives each value its own price and stock. A subcategory also gets its parent's kinds; change those on the parent."
+      ]
     },
     {
       "id": "item-groups",
