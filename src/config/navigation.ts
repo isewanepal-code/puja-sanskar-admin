@@ -16,6 +16,7 @@ export type NavSection = {
     | 'stock'
     | 'archive'
     | 'addItem'
+    | 'smartAdd'
     | 'buy'
     | 'sellPrice'
     | 'flowWork'
@@ -203,6 +204,12 @@ export const navigation: NavGroup[] = [
     key: 'items',
     sections: [
       { key: 'addItem', href: routes.addItem(), icon: 'plus', permission: 'catalogue:write' },
+      {
+        key: 'smartAdd',
+        href: routes.smartAdd(),
+        icon: 'zap',
+        permission: 'catalogue:write',
+      },
       {
         key: 'sellPrice',
         href: routes.quantityPrice(),

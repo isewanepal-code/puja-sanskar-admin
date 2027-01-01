@@ -32,6 +32,7 @@ import { cn } from '@/lib/utils';
 export function AddItemPage() {
   const t = useTranslations('inventory.addItem');
   const tf = useTranslations('forms');
+  const tq = useTranslations('inventory.quickAdd');
   const tc = useTranslations('common');
   const toast = useToast();
   const queryClient = useQueryClient();
@@ -152,6 +153,13 @@ export function AddItemPage() {
         }}
       >
         {guard}
+        <Link
+          href={routes.quickAdd()}
+          className="flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm text-primary"
+        >
+          <Icon name="plus" size={16} />
+          {tq('title')}: {tq('intro')}
+        </Link>
         {draft.found && !holding ? (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4">
             <p className="text-sm">

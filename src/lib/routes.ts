@@ -33,6 +33,8 @@ export const routes = {
   newKit: (pujaId?: string) => withQuery('/kits/new', { puja: pujaId }),
   // The inventory pages: add an item, then buy it.
   addItem: () => '/inventory/add-item',
+  quickAdd: () => '/inventory/quick-add',
+  smartAdd: () => '/inventory/smart-add',
   expiring: () => '/inventory/expiring',
   losses: () => '/inventory/losses',
   // `back` is where to return to once the stock is bought (a kit waiting for its items).

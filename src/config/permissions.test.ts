@@ -51,6 +51,7 @@ describe('can', () => {
       'patro',
       'festivals',
       'addItem',
+      'smartAdd',
       'sellPrice',
       'items',
       'reminderLists',

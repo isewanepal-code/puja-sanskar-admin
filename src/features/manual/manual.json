@@ -1,7 +1,7 @@
 {
   "title": "Ritam Puja Mart Admin — Full Manual",
   "subtitle": "From setting up the shop to selling: every page, every box and every column, in plain words.",
-  "updated": "2026-12-26",
+  "updated": "2027-01-01",
   "chapters": [
     {
       "id": "start",
@@ -289,6 +289,68 @@
         "Add another item keeps the Category and \"How do you sell it?\" you just used, because the next item is usually the same kind."
       ],
       "tips": ["Many items at once? Use All items → Upload Excel (chapter 2.4)."]
+    },
+    {
+      "id": "smart-add",
+      "title": "2.1b · Smart add",
+      "nepali": "एउटै चरणबद्ध पेजमा सामान, प्रकार, मूल्य र स्टक।",
+      "where": "Sidebar → 2 Items → Smart add  (direct link: /inventory/smart-add)",
+      "intro": "A guided way to enter an item that comes in several kinds or sizes (a kalash in copper and brass, 400 g and 1 kg), with its price and stock, in one go. For a plain item with one price use Quick add (/inventory/quick-add) or Add item. The steps are: 1 What is it? 2 What differs? (only for several kinds) 3 Price and stock 4 Review.",
+      "fields": [
+        [
+          "Name (Nepali) * / Name (English) *",
+          "कलश / Kalash",
+          "Both are needed. The item code is made from the English name."
+        ],
+        [
+          "Category *",
+          "पूजा भाँडाकुँडा",
+          "Decides which kinds of difference are offered in step 2 (see below)."
+        ],
+        ["Brand", "Patanjali", "Optional, from the Brands list."],
+        [
+          "How is it sold? *",
+          "By piece / weight / length / litre / size",
+          "Decides the units for pack sizes."
+        ],
+        [
+          "One kind only / Several kinds",
+          "Several kinds",
+          "One kind only: one price, one stock, step 2 is skipped. Several kinds: material, colour, size or pack size make separate packs."
+        ],
+        [
+          "Kinds and values (step 2)",
+          "Material: Copper, Brass",
+          "Tick every value the item comes in. Kinds marked * are required by the category."
+        ],
+        [
+          "Pack sizes (step 2)",
+          "400 g, 1 kg",
+          "Type an amount, pick the unit, press +. Not shown for items sold by piece."
+        ],
+        [
+          "Same price for all (step 3)",
+          "500",
+          "Fills the price of every ticked row; then change the few that differ."
+        ],
+        [
+          "Price * / In stock / Cost (step 3)",
+          "1200 / 10 / 800",
+          "One row per combination. Price is what the customer pays, VAT included. In stock puts that many on the shelf of the chosen branch; Cost is what one cost you (optional, used for profit)."
+        ]
+      ],
+      "steps": [
+        "Fill step 1 and choose Several kinds. Press Next.",
+        "Step 2: tick the values (for example Copper and Brass) and add pack sizes (400 g, 1 kg). The page says how many combinations will be made. Copper, Brass × 400 g, 1 kg = 4.",
+        "Press \"Remember these kinds for this category\" once, and next time this category opens with the same kinds ready.",
+        "Step 3: untick combinations you do not sell, type the prices (or use Same price for all) and the stock you have now. Each row gets its own SKU, made for you.",
+        "Step 4: check the list and press Save everything. The item and every pack are made together. If one pack fails, the others are kept and the page lists what failed, with a link to the item."
+      ],
+      "tips": [
+        "The kinds a category is entered with are kept per category; a subcategory gets its parent's kinds too. Change them by pressing Remember again with a different choice.",
+        "Photos, descriptions and search-engine fields are added afterwards on the item page, or use the full Add item form.",
+        "Nothing is saved until the last step, so you can go Back and change anything."
+      ]
     },
     {
       "id": "items-list",

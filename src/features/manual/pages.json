@@ -114,6 +114,13 @@
         "If a similar name already exists you are warned, so the same thing is not added twice."
       ]
     },
+    "smartAdd": {
+      "resources": [],
+      "does": [
+        "A guided page for an item that comes in several kinds or sizes: name and category, then the kinds and pack sizes, then a price and stock for every combination, saved together.",
+        "The kinds offered come from the category; \"Remember these kinds\" keeps a choice for next time."
+      ]
+    },
     "sellPrice": {
       "resources": [],
       "does": [
